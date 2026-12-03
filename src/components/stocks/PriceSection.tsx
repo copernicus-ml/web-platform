@@ -12,6 +12,7 @@ import PriceValues from "@stocks/PriceValues";
 import { priceChartTypes, type PriceChartType } from "@stocks/shared";
 import StockDataPlot from "@stocks/plot/StockDataPlot";
 import StockDataLegend from "./plot/StockDataLegends";
+import { cn } from "@/lib/utils";
 
 type PriceChartProps = {} & React.ComponentPropsWithoutRef<"div">;
 
@@ -31,17 +32,23 @@ export default function PriceChart({ ...props }: PriceChartProps) {
 
   const { plotSize, plotContainerRef } = usePlotSize();
   const setPlotConfig = useSetAtom(plotConfigAtom);
+  const tightLayout = plotSize.width !== 0 && plotSize.width < 730;
+  const plotInnerHeight = Math.max(plotSize.height - (tightLayout ? 72 : 48), 0);
 
   useEffect(
-    () => setPlotConfig((prev) => ({ ...prev, referenceHeight: plotSize.height })),
-    [plotSize.height, setPlotConfig],
+    () => setPlotConfig((prev) => ({ ...prev, referenceHeight: plotInnerHeight })),
+    [plotInnerHeight, setPlotConfig],
   );
 
   return (
-    <Section {...props}>
-      <Header className="justify-between">
-        <PriceValues />
-        <div className="flex gap-7">
+    <Section {...props} ref={plotContainerRef}>
+      <Header
+        className={cn("justify-between flex w-full", tightLayout && "flex-col-reverse")}
+      >
+        <PriceValues
+          className={cn(tightLayout && "border-t border-frame border-dashed")}
+        />
+        <div className="flex gap-6 h-6 w-full justify-end">
           <Selections className="border-l border-r">
             {priceChartTypes.map((currType) => (
               <Button
@@ -74,7 +81,7 @@ export default function PriceChart({ ...props }: PriceChartProps) {
             <StockDataPlot
               chartType={chartType}
               width={plotSize.width}
-              height={plotSize.height}
+              height={plotInnerHeight}
             />
           </div>
           <div>

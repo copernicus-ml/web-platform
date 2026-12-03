@@ -11,7 +11,9 @@ const valueItems: { label: string; id: string; fieldName: keyof StockPrice }[] =
   { label: "V", id: priceElementIds.valuesVol, fieldName: "volume" },
 ];
 
-export default function PriceValues() {
+export default function PriceValues({
+  className,
+}: React.ComponentPropsWithoutRef<"div">) {
   const prices = stockRouteAPI.useLoaderData({
     select: (loaderData) => loaderData.prices,
   });
@@ -19,11 +21,11 @@ export default function PriceValues() {
   const priceChange = computePriceChange(prices.at(0)?.close, prices.at(-1)?.close);
 
   return (
-    <div className="h-full flex gap-2.5 text-sm">
+    <div className={cn("flex gap-2 text-sm w-full h-6", className)}>
       <div
         id={priceElementIds.valuesPctRect}
         className={cn(
-          "h-full w-30 font-bold text-white flex items-center justify-center gap-2",
+          "h-full w-30 font-bold text-white flex items-center justify-center",
           isUp ? "bg-price-up" : "bg-price-down",
         )}
       >

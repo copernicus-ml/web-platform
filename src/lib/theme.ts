@@ -17,11 +17,11 @@ const animationConfig = {
 };
 
 const plotSizeConfig = {
-  marginTop: 10,
-  marginRight: 0,
+  marginTop: 15,
+  marginRight: 30,
   marginBottom: 45,
-  marginLeft: 40,
-  yLabelAnchor: 5,
+  marginLeft: 60,
+  yLabelAnchor: 15,
 };
 
 const svgConfig = {
