@@ -36,7 +36,7 @@ export default function FeaturesSection({ ...props }: FeaturesSectionProps) {
       <Header>
         <div className="flex gap-6">
           {featureGroup === "dema" && <DEMAPeriodSelector />}
-          <Selections className="border-l h-6">
+          <Selections className="border-l">
             {FeatureSubplots[featureGroup].map((subPlotName) => (
               <Button
                 key={`${featureGroup}-${subPlotName}`}
