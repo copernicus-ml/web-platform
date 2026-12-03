@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { StockPrice } from "@/apis";
-import { priceColors, svgConfig } from "@/lib/theme";
+import { plotSizeConfig, priceColors, svgConfig } from "@/lib/theme";
 import { priceElementIds } from "@stocks/plot/interactions/price-trend";
 import DateLine from "@/components/ui/DateLine";
 import type { PriceChartType } from "@/components/stocks/shared";
@@ -48,7 +48,7 @@ export default function StockDataIndicators({
         id={priceElementIds.valuesCurrGroup}
         transform={`translate(0, ${y(prices.at(-1)?.close || 0)})`}
       >
-        <g transform={`translate(-15, 0)`}>
+        <g transform={`translate(${plotSizeConfig.yLabelAnchor - 10}, 0)`}>
           <rect
             id={priceElementIds.valuesCurrRect}
             x={2}

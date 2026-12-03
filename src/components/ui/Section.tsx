@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-type SectionProps = {} & React.ComponentPropsWithoutRef<"div">;
+type SectionProps = {} & React.ComponentPropsWithRef<"div">;
 
 function Section({ children, className, ...props }: SectionProps) {
   return (
@@ -29,7 +29,7 @@ function Header({ children, className, ...props }: HeaderProps) {
 type BodyProps = {} & React.ComponentPropsWithRef<"div">;
 function Content({ children, className, ref, ...props }: BodyProps) {
   return (
-    <div className={cn("w-full px-6 py-1.5", className)} {...props}>
+    <div className={cn("w-full", className)} {...props}>
       <div ref={ref} className="w-full h-full">
         {children}
       </div>

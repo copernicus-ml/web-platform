@@ -44,7 +44,7 @@ export default function StockDataLegend() {
     }
   };
   return (
-    <div className="w-full flex gap-1 justify-center items-center py-1 h-6">
+    <div className="w-full flex gap-1 justify-center items-center py-1 h-6 mb-1">
       {getLegends()}
     </div>
   );

@@ -37,7 +37,7 @@ export default function StockPicker() {
   };
 
   return (
-    <div className="min-w-62 max-h-full overflow-hidden flex flex-col">
+    <div className="min-w-60 max-h-full overflow-hidden flex flex-col">
       <div className="w-full flex items-center gap-1 border-frame px-2 border-b border-dashed h-10">
         <SearchIcon className="w-4 min-w-4 stroke-accent-500" />
         <input

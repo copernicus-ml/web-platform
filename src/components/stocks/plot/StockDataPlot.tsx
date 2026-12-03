@@ -49,6 +49,7 @@ export default function StockDataPlot({
   const featureGroup = stockRouteAPI.useSearch({
     select: (search) => search.group,
   });
+
   if (!prices) return <></>;
   const { marginTop, marginRight, marginBottom, marginLeft } = plotSizeConfig;
 
