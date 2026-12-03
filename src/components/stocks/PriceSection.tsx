@@ -32,7 +32,7 @@ export default function PriceChart({ ...props }: PriceChartProps) {
 
   const { plotSize, plotContainerRef } = usePlotSize();
   const setPlotConfig = useSetAtom(plotConfigAtom);
-  const tightLayout = plotSize.width !== 0 && plotSize.width < 730;
+  const tightLayout = plotSize.width !== 0 && plotSize.width < 780;
   const plotInnerHeight = Math.max(plotSize.height - (tightLayout ? 72 : 48), 0);
 
   useEffect(
@@ -48,7 +48,7 @@ export default function PriceChart({ ...props }: PriceChartProps) {
         <PriceValues
           className={cn(tightLayout && "border-t border-frame border-dashed")}
         />
-        <div className="flex gap-6 h-6 w-full justify-end">
+        <div className="flex gap-6 w-full justify-end">
           <Selections className="border-l border-r">
             {priceChartTypes.map((currType) => (
               <Button
