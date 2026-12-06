@@ -1,0 +1,80 @@
+import z from "zod";
+import { DATA_URL, processResponse } from "./shared";
+
+const BacktestSummarySchema = z
+  .object({
+    mean_ic: z.float32(),
+    mean_rank_ic: z.float32(),
+    total_return: z.float32(),
+    anualized_return: z.float32(),
+    anualized_volatility: z.float32(),
+    max_drawdown: z.float32(),
+    total_transaction_cost: z.float32(),
+  })
+  .transform((input) => ({
+    meanIC: input.mean_ic,
+    meanRankIC: input.mean_rank_ic,
+    totalReturn: input.total_return,
+    anualizedReturn: input.anualized_return,
+    anualizedVolatility: input.anualized_volatility,
+    maxDrawdown: input.max_drawdown,
+    totalTransactionCost: input.total_transaction_cost,
+  }));
+
+const BacktestStrategySchema = z
+  .object({
+    top_k: z.int(),
+    entry_offset: z.int(),
+    exit_offset: z.int(),
+    initial_cash: z.float32(),
+    buy_cost: z.float32(),
+    sell_cost: z.float32(),
+  })
+  .transform((input) => ({
+    topK: input.top_k,
+    entryOffset: input.entry_offset,
+    exitOffset: input.exit_offset,
+    initialCash: input.initial_cash,
+    buyCost: input.buy_cost,
+    sellCost: input.sell_cost,
+  }));
+
+const ModelInfoSchema = z
+  .object({
+    experiment: z.string(),
+    training_run_id: z.string(),
+    train_segment: z.array(z.string()).length(2),
+    validate_segment: z.array(z.string()).length(2),
+    backtest_segment: z.array(z.string()).length(2),
+    strategy: BacktestStrategySchema,
+    summary: BacktestSummarySchema,
+  })
+  .transform((input) => ({
+    experiment: input.experiment,
+    trainRunID: input.training_run_id,
+    trainSegment: input.train_segment,
+    validateSegment: input.validate_segment,
+    backtestSegment: input.backtest_segment,
+    strategy: input.strategy,
+    summary: input.summary,
+  }));
+
+type ModelInfo = z.infer<typeof ModelInfoSchema>;
+
+export const ModelTypeSchema = z.enum(["main", "experimental"]);
+export type ModelType = z.infer<typeof ModelTypeSchema>;
+
+export const getModelInfo = async (
+  modelType: ModelType,
+  authToken: string,
+  signal?: AbortSignal,
+) => {
+  const url = new URL(`model/info?type=${modelType}`, DATA_URL);
+  const response = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${authToken}`,
+    },
+    signal,
+  });
+  return processResponse<ModelInfo>(response, ModelInfoSchema);
+};

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MarketRouteImport } from './routes/market'
+import { Route as ModelRouteImport } from './routes/model'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as StocksRouteImport } from './routes/stocks'
 import { Route as MarketRankRouteImport } from './routes/market.rank'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const MarketRoute = MarketRouteImport.update({
   id: '/market',
   path: '/market',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModelRoute = ModelRouteImport.update({
+  id: '/model',
+  path: '/model',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SigninRoute = SigninRouteImport.update({
@@ -50,6 +56,7 @@ const StocksSymbolRoute = StocksSymbolRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/market': typeof MarketRouteWithChildren
+  '/model': typeof ModelRoute
   '/signin': typeof SigninRoute
   '/stocks': typeof StocksRouteWithChildren
   '/market/rank': typeof MarketRankRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/market': typeof MarketRouteWithChildren
+  '/model': typeof ModelRoute
   '/signin': typeof SigninRoute
   '/stocks': typeof StocksRouteWithChildren
   '/market/rank': typeof MarketRankRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/market': typeof MarketRouteWithChildren
+  '/model': typeof ModelRoute
   '/signin': typeof SigninRoute
   '/stocks': typeof StocksRouteWithChildren
   '/market/rank': typeof MarketRankRoute
@@ -75,14 +84,27 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/market' | '/signin' | '/stocks' | '/market/rank' | '/stocks/$symbol'
+    | '/'
+    | '/market'
+    | '/model'
+    | '/signin'
+    | '/stocks'
+    | '/market/rank'
+    | '/stocks/$symbol'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/market' | '/signin' | '/stocks' | '/market/rank' | '/stocks/$symbol'
+    | '/'
+    | '/market'
+    | '/model'
+    | '/signin'
+    | '/stocks'
+    | '/market/rank'
+    | '/stocks/$symbol'
   id:
     | '__root__'
     | '/'
     | '/market'
+    | '/model'
     | '/signin'
     | '/stocks'
     | '/market/rank'
@@ -92,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MarketRoute: typeof MarketRouteWithChildren
+  ModelRoute: typeof ModelRoute
   SigninRoute: typeof SigninRoute
   StocksRoute: typeof StocksRouteWithChildren
 }
@@ -110,6 +133,13 @@ declare module '@tanstack/react-router' {
       path: '/market'
       fullPath: '/market'
       preLoaderRoute: typeof MarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/model': {
+      id: '/model'
+      path: '/model'
+      fullPath: '/model'
+      preLoaderRoute: typeof ModelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signin': {
@@ -168,6 +198,7 @@ const StocksRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MarketRoute: MarketRouteWithChildren,
+  ModelRoute: ModelRoute,
   SigninRoute: SigninRoute,
   StocksRoute: StocksRouteWithChildren,
 }
