@@ -18,10 +18,10 @@ const animationConfig = {
 
 const plotSizeConfig = {
   marginTop: 15,
-  marginRight: 30,
+  marginRight: 15,
   marginBottom: 45,
   marginLeft: 60,
-  yLabelAnchor: 15,
+  yLabelAnchor: 20,
 };
 
 const svgConfig = {

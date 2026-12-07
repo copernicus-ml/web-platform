@@ -51,7 +51,7 @@ export default function StockDataIndicators({
         <g transform={`translate(${plotSizeConfig.yLabelAnchor - 10}, 0)`}>
           <rect
             id={priceElementIds.valuesCurrRect}
-            x={2}
+            x={0}
             y={-10}
             width={48}
             height={20}
@@ -60,7 +60,7 @@ export default function StockDataIndicators({
           />
           <text
             id={priceElementIds.valuesCurrVal}
-            x={26}
+            x={24}
             y={0}
             dy={"0.33em"}
             textAnchor="middle"
