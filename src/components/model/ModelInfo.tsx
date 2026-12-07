@@ -8,9 +8,8 @@ const segmentFields = ["trainSegment", "validateSegment", "backtestSegment"] as 
 export default function ModelInfo() {
   const { t } = useTranslation("model");
   const { info } = modelRouteAPI.useLoaderData();
-
   return (
-    <div className="divide-y divide-frame divide-dashed border-b border-dashed border-frame">
+    <div className="divide-y divide-frame divide-dashed ">
       <div className="flex h-18 px-4 items-center w-full justify-between">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-baseline gap-4">
@@ -19,8 +18,8 @@ export default function ModelInfo() {
               {t(`info.run_id`)}: {info.trainRunID}
             </p>
           </div>
-          <div className="flex gap-3 text-sm">
-            <p>{`${t("info.strategy")}: T${info.strategy.exitOffset - info.strategy.entryOffset}`}</p>
+          <div className="flex gap-3 text-xs">
+            <p>{`${t("info.strategy")}: T${info.strategy.exitOffset - info.strategy.entryOffset} + Top ${info.strategy.topK}`}</p>
             <p>{`${t("info.buy")}: T+${info.strategy.entryOffset} ${t("info.open")}`}</p>
             <p>{`${t("info.sell")}: T+${info.strategy.exitOffset} ${t("info.open")}`}</p>
           </div>

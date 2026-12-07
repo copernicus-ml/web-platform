@@ -1,9 +1,11 @@
 import z from "zod";
 import { ModelTypeSchema } from "@/apis";
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
-import { modelInfoQuery } from "@/queries/model";
+import { backtestReportQuery, modelInfoQuery } from "@/queries/model";
 import { addFlashToast } from "@/components/ui/FlashToast";
 import ModelInfo from "@/components/model/ModelInfo";
+import BacktestReport from "@/components/model/BacktestReport";
+import TradeHistory from "@/components/model/TradeHistory";
 
 const ModelSearchSchema = z.object({
   type: ModelTypeSchema.catch("main"),
@@ -22,10 +24,11 @@ export const Route = createFileRoute("/model")({
       });
     }
     try {
-      const [info] = await Promise.all([
+      const [info, report] = await Promise.all([
         context.queryClient.query(modelInfoQuery(deps.type, token)),
+        context.queryClient.query(backtestReportQuery(deps.type, token)),
       ]);
-      return { info };
+      return { info, report };
     } catch (error) {
       addFlashToast({
         title: "Failed to get data",
@@ -43,8 +46,10 @@ export const modelRouteAPI = getRouteApi("/model");
 
 function ModelDashboard() {
   return (
-    <div>
+    <div className="w-full h-full flex flex-col divide-y divide-frame divide-dashed">
       <ModelInfo />
+      <BacktestReport />
+      <TradeHistory />
     </div>
   );
 }
