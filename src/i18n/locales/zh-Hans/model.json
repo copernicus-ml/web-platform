@@ -1,0 +1,16 @@
+{
+  "info": {
+    "alpha158_lgbm": "Alpha158 LightGBM",
+    "run_id": "模型ID",
+    "totalReturn": "总收益率",
+    "anualizedReturn": "年化收益率",
+    "maxDrawdown": "最大回撤",
+    "trainSegment": "训练区间",
+    "validateSegment": "验证区间",
+    "backtestSegment": "回测区间",
+    "strategy": "交易策略",
+    "buy": "买入",
+    "sell": "卖出",
+    "open": "开盘"
+  }
+}
