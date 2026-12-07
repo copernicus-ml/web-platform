@@ -7,6 +7,7 @@ import Languages from "@/components/icons/Languages";
 import clsx from "clsx";
 
 const routes = [
+  { path: "model", label: "Model", target: "/model" },
   { path: "stocks", label: "Stocks", target: "/stocks" },
   { path: "market", label: "Market", target: "/market" },
 ];
@@ -27,7 +28,7 @@ export default function Header() {
           <img src="/favicon.svg" className="py-1 w-7 min-w-7" />
           <h2 className="font-bold text-lg">Copernicus</h2>
         </div>
-        <div className="flex-1 flex h-full items-center gap-2 text-accent-500 text-sm">
+        <div className="flex-1 flex h-full items-center gap-1 text-accent-500 text-sm">
           {routes.map((route) => (
             <Link
               key={`header-${route.label}`}

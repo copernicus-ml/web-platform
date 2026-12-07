@@ -1,8 +1,9 @@
 import z from "zod";
 import { ModelTypeSchema } from "@/apis";
-import { createFileRoute, getRouteApi, Outlet, redirect } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
 import { modelInfoQuery } from "@/queries/model";
 import { addFlashToast } from "@/components/ui/FlashToast";
+import ModelInfo from "@/components/model/ModelInfo";
 
 const ModelSearchSchema = z.object({
   type: ModelTypeSchema.catch("main"),
@@ -24,7 +25,6 @@ export const Route = createFileRoute("/model")({
       const [info] = await Promise.all([
         context.queryClient.query(modelInfoQuery(deps.type, token)),
       ]);
-      console.log(info);
       return { info };
     } catch (error) {
       addFlashToast({
@@ -42,5 +42,9 @@ export const Route = createFileRoute("/model")({
 export const modelRouteAPI = getRouteApi("/model");
 
 function ModelDashboard() {
-  return <Outlet />;
+  return (
+    <div>
+      <ModelInfo />
+    </div>
+  );
 }

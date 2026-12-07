@@ -1,0 +1,16 @@
+{
+  "info": {
+    "alpha158_lgbm": "Alpha158 LightGBM",
+    "run_id": "Model ID",
+    "totalReturn": "Total Return",
+    "anualizedReturn": "Anualized Return",
+    "maxDrawdown": "Max Drawdown",
+    "trainSegment": "train segment",
+    "validateSegment": "validate segment",
+    "backtestSegment": "backtest segment",
+    "strategy": "Trade Strategy",
+    "buy": "Buy",
+    "sell": "Sell",
+    "open": "open"
+  }
+}
