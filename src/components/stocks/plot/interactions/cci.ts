@@ -9,7 +9,7 @@ import {
   updateCircleOpacity,
   updateCirclePos,
   updateTextValue,
-} from "../../../../lib/d3-utils";
+} from "@/lib/d3-utils";
 import { animationConfig } from "@/lib/theme";
 
 const cciIDPrefix = "cci";

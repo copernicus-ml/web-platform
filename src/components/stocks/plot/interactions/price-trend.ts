@@ -1,13 +1,13 @@
 import * as d3 from "d3";
 import { parseVolume, computePriceChange, parseDate, getMonthName } from "@/lib/utils";
 import type { StockPrice } from "@/apis";
-import { animationConfig, priceColors } from "../../../../lib/theme";
+import { animationConfig, priceColors } from "@/lib/theme";
 import {
   toggleElement,
   toggleLegend,
   updateCirclePos,
   updateTextValue,
-} from "../../../../lib/d3-utils";
+} from "@/lib/d3-utils";
 
 const priceElementIds = {
   indicatorGroup: "price-indicator-group",

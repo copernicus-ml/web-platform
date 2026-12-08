@@ -6,7 +6,7 @@ import {
   getLineID,
   toggleElement,
   updateTextValue,
-} from "../../../../lib/d3-utils";
+} from "@/lib/d3-utils";
 
 const volatilityIDPrefix = "volatility";
 const volatilityLogFeature = "volatilityLog";

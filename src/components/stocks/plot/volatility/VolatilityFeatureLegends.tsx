@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import PlotLegend from "@/components/ui/PlotLegend";
-import { getLegendID, getLegendValueID } from "../../../../lib/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import type { FeatureLegendProps } from "@stocks/shared";
 import {
   toggleVolatilityFeature,

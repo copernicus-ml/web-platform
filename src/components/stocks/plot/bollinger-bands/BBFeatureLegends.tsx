@@ -7,7 +7,7 @@ import {
   widthFeature,
 } from "@stocks/plot/interactions/bollinger-bands";
 import PlotLegend from "@/components/ui/PlotLegend";
-import { getLegendID, getLegendValueID } from "../../../../lib/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import { colorPalette } from "@/lib/theme";
 
 export default function BBFeatureLegends({
