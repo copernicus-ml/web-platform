@@ -31,7 +31,7 @@ export default function StockInfo() {
                 {digitToPercent(data.pctChange)}
               </p>
             </div>
-            <div className="flex items-baseline gap-5 text-sm">
+            <div className="flex items-baseline gap-4 text-sm">
               <p>{data.headquarters}</p>
               <p>{data.sector}</p>
               <p>{data.subIndustry}</p>

@@ -48,7 +48,7 @@ export default function StockDataIndicators({
         id={priceElementIds.valuesCurrGroup}
         transform={`translate(0, ${y(prices.at(-1)?.close || 0)})`}
       >
-        <g transform={`translate(${plotSizeConfig.yLabelAnchor - 10}, 0)`}>
+        <g transform={`translate(${plotSizeConfig.yLabelAnchor - 48}, 0)`}>
           <rect
             id={priceElementIds.valuesCurrRect}
             x={0}

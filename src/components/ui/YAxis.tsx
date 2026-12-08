@@ -30,7 +30,7 @@ export default function YAxis({
             x={plotSizeConfig.yLabelAnchor}
             y={y(tick)}
             dy={"0.33em"}
-            textAnchor="start"
+            textAnchor="end"
             className="fill-accent-500"
           >
             {labelPrefix && labelPrefix}
