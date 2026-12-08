@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import type { StockPrice } from "@/apis";
 import { colorPalette } from "@/lib/theme";
-import { getBarGroupID, getYScale } from "@stocks/plot/interactions/d3-utils";
+import { getBarGroupID, getYScale } from "@/lib/d3-utils";
 import { marketIDPrefix } from "@stocks/plot/interactions/market-activity";
 
 type TurnoverBarsProps = {

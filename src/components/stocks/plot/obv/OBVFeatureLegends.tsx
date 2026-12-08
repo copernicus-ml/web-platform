@@ -7,7 +7,7 @@ import {
 } from "@stocks/plot/interactions/obv";
 import { digitToPercent } from "@/lib/utils";
 import PlotLegend from "@/components/ui/PlotLegend";
-import { getLegendID, getLegendValueID } from "../interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import type { FeatureLegendProps } from "@stocks/shared";
 import { colorPalette, markColor } from "@/lib/theme";
 

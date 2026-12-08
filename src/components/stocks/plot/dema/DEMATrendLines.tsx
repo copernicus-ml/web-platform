@@ -8,12 +8,7 @@ import {
 } from "@stocks/plot/interactions/dema";
 import { useAtomValue } from "jotai";
 import { colorPalette, svgConfig } from "@/lib/theme";
-import {
-  getCircleID,
-  getCirclesGroupID,
-  getLineID,
-  getPaths,
-} from "@stocks/plot/interactions/d3-utils";
+import { getCircleID, getCirclesGroupID, getLineID, getPaths } from "@/lib/d3-utils";
 
 type DEMATrendLinesProps = {
   features: DEMAFeature[];

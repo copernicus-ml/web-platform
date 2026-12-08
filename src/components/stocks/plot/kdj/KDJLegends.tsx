@@ -5,7 +5,7 @@ import {
   kdjLowHighFeatures,
   toggleKDJElement,
 } from "@stocks/plot/interactions/kdj";
-import { getLegendID, getLegendValueID } from "@stocks/plot/interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import { colorPalette } from "@/lib/theme";
 import PlotLegend from "@/components/ui/PlotLegend";
 

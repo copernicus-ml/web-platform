@@ -6,7 +6,7 @@ import {
   toggleBand,
   toggleBBFeature,
 } from "@stocks/plot/interactions/bollinger-bands";
-import { getLegendID, getLegendValueID } from "@stocks/plot/interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import PlotLegend from "@/components/ui/PlotLegend";
 
 type BollingerBandsLegendsProps = {

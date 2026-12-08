@@ -18,7 +18,7 @@ const animationConfig = {
 
 const plotSizeConfig = {
   marginTop: 15,
-  marginRight: 15,
+  marginRight: 20,
   marginBottom: 45,
   marginLeft: 60,
   yLabelAnchor: 20,
@@ -26,6 +26,7 @@ const plotSizeConfig = {
 
 const svgConfig = {
   strokeWidth: 1.3,
+  strokeWidthThick: 1.7,
   opacity: 0.7,
   strokeDasharray: "10 4",
   markStrokeWidth: 1.3,

@@ -3,7 +3,7 @@ import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
 import { priceAndTurnoverFeatures } from "@stocks/plot/interactions/market-activity";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { getCirclesGroupID } from "@stocks/plot/interactions/d3-utils";
+import { getCirclesGroupID } from "@/lib/d3-utils";
 
 export default function PriceAndTurnover({
   features,

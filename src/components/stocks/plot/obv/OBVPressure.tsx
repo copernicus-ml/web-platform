@@ -1,11 +1,6 @@
 import YAxis from "@/components/ui/YAxis";
 import { digitToPercent } from "@/lib/utils";
-import {
-  getFeatureValues,
-  getLineID,
-  getPaths,
-  getYScale,
-} from "@stocks/plot/interactions/d3-utils";
+import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
 import { obvIDPrefix, obvPressureFeatures } from "@stocks/plot/interactions/obv";
 import type { SubplotProps } from "@/components/stocks/shared";
 import { colorPalette, plotSizeConfig, priceColors, svgConfig } from "@/lib/theme";

@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import type { MACDFeature } from "@/apis";
 import { emaFeatures, macdIDPrefix } from "@stocks/plot/interactions/macd";
 import { colorPalette, svgConfig } from "@/lib/theme";
-import { getCircleID, getLineID, getPaths } from "@stocks/plot/interactions/d3-utils";
+import { getCircleID, getLineID, getPaths } from "@/lib/d3-utils";
 import type { PriceChartType } from "@stocks/shared";
 
 type EMALinesProps = {

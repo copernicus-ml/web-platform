@@ -2,7 +2,7 @@ import { upDayRatioFeatures, pmIDPrefix } from "@stocks/plot/interactions/price-
 import YAxis from "@/components/ui/YAxis";
 import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { getLineID, getPaths, getYScale } from "@stocks/plot/interactions/d3-utils";
+import { getLineID, getPaths, getYScale } from "@/lib/d3-utils";
 
 export default function UpDayRatio({
   features,

@@ -4,7 +4,7 @@ import {
   cciTpFeatures,
   toggleCCIElement,
 } from "@stocks/plot/interactions/cci";
-import { getLegendID, getLegendValueID } from "@stocks/plot/interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import { colorPalette } from "@/lib/theme";
 import { useTranslation } from "react-i18next";
 import PlotLegend from "@/components/ui/PlotLegend";

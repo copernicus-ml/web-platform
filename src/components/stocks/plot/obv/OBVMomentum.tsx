@@ -1,9 +1,5 @@
 import YAxis from "@/components/ui/YAxis";
-import {
-  getBarGroupID,
-  getFeatureValues,
-  getYScale,
-} from "@stocks/plot/interactions/d3-utils";
+import { getBarGroupID, getFeatureValues, getYScale } from "@/lib/d3-utils";
 import { obvIDPrefix, obvMomentumFeatures } from "@stocks/plot/interactions/obv";
 import type { SubplotProps } from "@/components/stocks/shared";
 import { plotSizeConfig, priceColors } from "@/lib/theme";

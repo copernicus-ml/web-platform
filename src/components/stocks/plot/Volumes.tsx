@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import type { StockPrice } from "@/apis";
 import { priceColors } from "@/lib/theme";
-import { getYScale } from "@stocks/plot/interactions/d3-utils";
+import { getYScale } from "@/lib/d3-utils";
 import { priceElementIds } from "@stocks/plot/interactions/price-trend";
 
 type VolumesProps = {

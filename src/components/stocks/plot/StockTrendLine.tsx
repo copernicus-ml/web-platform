@@ -1,6 +1,6 @@
 import type { StockPrice } from "@/apis";
 import * as d3 from "d3";
-import { priceColors } from "../../../lib/theme";
+import { priceColors, svgConfig } from "@/lib/theme";
 
 type StockTrendLineProps = {
   prices: StockPrice[];
@@ -19,6 +19,7 @@ export default function StockTrendLine({
     .line<StockPrice>()
     .x((price) => (x(price.date) ?? 0) + x.bandwidth() / 2)
     .y((price) => y(price.close))(prices);
+  const { strokeWidthThick } = svgConfig;
 
   const strokeColor =
     prices.at(-1)!.close >= prices.at(0)!.close ? priceColors.up : priceColors.down;
@@ -54,7 +55,7 @@ export default function StockTrendLine({
         </linearGradient>
       </defs>
       {showArea && <path d={area} fill={`url(#${linearGradientID})`} />}
-      <path d={path} fill="none" stroke={strokeColor} strokeWidth={2.0} />
+      <path d={path} fill="none" stroke={strokeColor} strokeWidth={strokeWidthThick} />
     </>
   );
 }

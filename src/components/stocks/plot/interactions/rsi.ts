@@ -6,7 +6,7 @@ import {
   toggleElement,
   toggleLegend,
   updateTextValue,
-} from "./d3-utils";
+} from "@/lib/d3-utils";
 
 const rsiIDPrefix = "rsi";
 const rsiFeatures = ["rsi6", "rsi14"] as const;

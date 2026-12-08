@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { MACDFeature } from "@/apis";
 import { priceColors } from "@/lib/theme";
-import { getLegendID, getLegendValueID } from "@stocks/plot/interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import {
   emaFeatures,
   macdIDPrefix,

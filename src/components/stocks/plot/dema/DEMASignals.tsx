@@ -1,6 +1,6 @@
 import type { DEMAFeature } from "@/apis";
 import { demaPeriodAtom } from "@/atoms/plot";
-import { getCrossLinesID } from "@stocks/plot/interactions/d3-utils";
+import { getCrossLinesID } from "@/lib/d3-utils";
 import {
   demaIDPrefix,
   getDEMAFeatureNamesByPeriod,

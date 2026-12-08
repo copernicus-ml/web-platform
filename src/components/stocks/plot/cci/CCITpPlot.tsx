@@ -2,12 +2,7 @@ import * as d3 from "d3";
 import type { CCIFeature } from "@/apis";
 import type { PriceChartType } from "@/components/stocks/shared";
 import { cciIDPrefix, cciTpFeatures } from "@stocks/plot/interactions/cci";
-import {
-  getCircleID,
-  getCirclesGroupID,
-  getLineID,
-  getPaths,
-} from "@stocks/plot/interactions/d3-utils";
+import { getCircleID, getCirclesGroupID, getLineID, getPaths } from "@/lib/d3-utils";
 import { colorPalette, svgConfig } from "@/lib/theme";
 
 type CCITpPlot = {

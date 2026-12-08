@@ -1,11 +1,6 @@
 import YAxis from "@/components/ui/YAxis";
 import { cciCoreFeatures, cciIDPrefix } from "@stocks/plot/interactions/cci";
-import {
-  getFeatureValues,
-  getLineID,
-  getPaths,
-  getYScale,
-} from "@stocks/plot/interactions/d3-utils";
+import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
 import type { SubplotProps } from "@/components/stocks/shared";
 import { colorPalette, plotSizeConfig, priceColors, svgConfig } from "@/lib/theme";
 import ShadeRegion from "@/components/ui/ShadeRegion";

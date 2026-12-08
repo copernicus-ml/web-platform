@@ -1,12 +1,7 @@
 import * as d3 from "d3";
 import type { KDJFeature } from "@/apis";
 import { kdjIDPrefix, kdjLowHighFeatures } from "@stocks/plot/interactions/kdj";
-import {
-  getCircleID,
-  getCirclesGroupID,
-  getLineID,
-  getPaths,
-} from "@stocks/plot/interactions/d3-utils";
+import { getCircleID, getCirclesGroupID, getLineID, getPaths } from "@/lib/d3-utils";
 import { colorPalette, svgConfig } from "@/lib/theme";
 import type { PriceChartType } from "@/components/stocks/shared";
 

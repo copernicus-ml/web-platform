@@ -2,7 +2,7 @@ import type { CCIFeature } from "@/apis";
 import { cciCoreFeatures, cciIDPrefix, toggleCCIElement } from "../interactions/cci";
 import PlotLegend from "@/components/ui/PlotLegend";
 import { useTranslation } from "react-i18next";
-import { getLegendID, getLegendValueID } from "../interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 
 export default function CCIFeatureLegends({ features }: { features: CCIFeature[] }) {
   const { t } = useTranslation("stocks");
