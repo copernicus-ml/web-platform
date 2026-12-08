@@ -21,7 +21,7 @@ const plotSizeConfig = {
   marginRight: 20,
   marginBottom: 45,
   marginLeft: 60,
-  yLabelAnchor: 20,
+  yLabelAnchor: 50,
 };
 
 const svgConfig = {

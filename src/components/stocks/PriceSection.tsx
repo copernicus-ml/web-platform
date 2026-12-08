@@ -77,7 +77,7 @@ export default function PriceChart({ ...props }: PriceChartProps) {
       </Header>
       <Content className="flex-1">
         <div className="h-full flex flex-col">
-          <div className="flex-1" ref={plotContainerRef}>
+          <div className="flex-1">
             <StockDataPlot
               chartType={chartType}
               width={plotSize.width}

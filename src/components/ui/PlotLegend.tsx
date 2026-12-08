@@ -1,5 +1,4 @@
 import { colorPalette } from "@/lib/theme";
-import { cn } from "@/lib/utils";
 
 type PlotLegendProps = {
   legendId: string;
@@ -32,13 +31,13 @@ export default function PlotLegend({
         onClick={onClick}
       >
         <div
-          className={cn("w-2 h-2 rounded-full")}
+          className="w-2 h-2 rounded-full"
           style={{
             background: legendColor,
             opacity: legendOpacity,
           }}
         />
-        <div className="flex gap-2">
+        <div className="flex gap-2 align-super">
           <p style={{ color: legendColor, opacity: legendOpacity }}>{label}</p>
           {value !== undefined && (
             <p id={valueId} className="text-primary">
