@@ -65,7 +65,7 @@ export default function NavTrend({ width, frameHeight }: NavTrendProps) {
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         onPointerMove={getHoverFn(x, navY, drawdownY, dates, navValues, drawdownValues)}
-        onPointerLeave={getLeaveFn()}
+        onPointerLeave={getLeaveFn(navValues.at(-1)!, drawdownValues.at(-1)!)}
         className="cursor-crosshair flex-1 overflow-visible"
       >
         <defs>

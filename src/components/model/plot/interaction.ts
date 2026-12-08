@@ -54,9 +54,11 @@ export const getHoverFn = (
   };
 };
 
-export const getLeaveFn = () => {
+export const getLeaveFn = (lastNavValue: number, lastDrawdownValue: number) => {
   return () => {
     updateDateLine(false);
+    updateTextValue(backtestIDs.navLegendTextID, lastNavValue.toFixed(2));
+    updateTextValue(backtestIDs.drawdownLegendTextID, digitToPercent(lastDrawdownValue));
   };
 };
 
