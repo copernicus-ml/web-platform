@@ -1,4 +1,4 @@
-import { getLegendID, getLegendValueID } from "@stocks/plot/interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import {
   maBiasFeatures,
   pmIDPrefix,

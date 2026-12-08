@@ -2,7 +2,7 @@ import { bbIDPrefix, positionFeature } from "@stocks/plot/interactions/bollinger
 import type { SubplotProps } from "@/components/stocks/shared";
 import { colorPalette, plotSizeConfig, priceColors, svgConfig } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
-import { getLineID, getPaths, getYScale } from "@stocks/plot/interactions/d3-utils";
+import { getLineID, getPaths, getYScale } from "@/lib/d3-utils";
 import ShadeRegion from "@/components/ui/ShadeRegion";
 
 export default function BBPosition({

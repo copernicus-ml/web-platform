@@ -2,12 +2,7 @@ import * as d3 from "d3";
 import type { FeatureByGroup } from "@/apis";
 import { colorPalette, svgConfig } from "@/lib/theme";
 import { maFeatures, pmIDPrefix } from "@stocks/plot/interactions/price-momentum";
-import {
-  getCircleID,
-  getCirclesGroupID,
-  getLineID,
-  getPaths,
-} from "@stocks/plot/interactions/d3-utils";
+import { getCircleID, getCirclesGroupID, getLineID, getPaths } from "@/lib/d3-utils";
 import type { PriceChartType } from "@stocks/shared";
 
 type PriceMomentumFeature = FeatureByGroup["pricemomentum"];

@@ -4,7 +4,7 @@ import type { SubplotProps } from "@/components/stocks/shared";
 import { bbIDPrefix, widthFeature } from "@stocks/plot/interactions/bollinger-bands";
 import type { BollingerBandsFeature } from "@/apis";
 import YAxis from "@/components/ui/YAxis";
-import { getLineID } from "@stocks/plot/interactions/d3-utils";
+import { getLineID } from "@/lib/d3-utils";
 
 export default function BBWidth({
   features,

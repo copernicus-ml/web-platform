@@ -10,7 +10,7 @@ import {
   updateCircleOpacity,
   updateCirclePos,
   updateTextValue,
-} from "./d3-utils";
+} from "../../../../lib/d3-utils";
 import { animationConfig } from "@/lib/theme";
 
 const kdjLowHighFeatures = ["kdjHigh9", "kdjLow9"] as const;

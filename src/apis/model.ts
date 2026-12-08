@@ -76,7 +76,7 @@ const BacktestRecordSchema = z
     netReturn: net_return,
     ...input,
   }));
-type BacktestRecord = z.infer<typeof BacktestRecordSchema>;
+export type BacktestRecord = z.infer<typeof BacktestRecordSchema>;
 
 type ModelInfo = z.infer<typeof ModelInfoSchema>;
 

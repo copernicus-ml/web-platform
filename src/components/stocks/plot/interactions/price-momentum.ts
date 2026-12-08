@@ -14,7 +14,7 @@ import {
   updateCirclePos,
   updateLegendColor,
   updateTextValue,
-} from "@stocks/plot/interactions/d3-utils";
+} from "@/lib/d3-utils";
 import { digitToPercent } from "@/lib/utils";
 type PriceMomentumFeature = FeatureByGroup["pricemomentum"];
 

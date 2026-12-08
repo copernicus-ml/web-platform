@@ -7,7 +7,7 @@ import {
   toggleElement,
   toggleLegend,
   updateTextValue,
-} from "./d3-utils";
+} from "../../../../lib/d3-utils";
 import { digitToPercent } from "@/lib/utils";
 
 const volBiasFeatures = ["vol5Bias", "vol10Bias", "vol20Bias", "vol60Bias"] as const;

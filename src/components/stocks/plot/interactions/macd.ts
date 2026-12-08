@@ -12,7 +12,7 @@ import {
   updateCircleOpacity,
   updateCirclePos,
   updateTextValue,
-} from "@stocks/plot/interactions/d3-utils";
+} from "@/lib/d3-utils";
 import { animationConfig } from "@/lib/theme";
 
 const crossSignalFeatures = ["gold", "dead"] as const;

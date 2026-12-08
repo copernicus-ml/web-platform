@@ -1,11 +1,6 @@
 import YAxis from "@/components/ui/YAxis";
 import { digitToPercent } from "@/lib/utils";
-import {
-  getFeatureValues,
-  getLineID,
-  getPaths,
-  getYScale,
-} from "@stocks/plot/interactions/d3-utils";
+import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
 import {
   vmIDPrefix,
   volChangesFeatures,

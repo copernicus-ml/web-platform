@@ -8,7 +8,7 @@ import type { SubplotProps } from "@/components/stocks/shared";
 import DEMASignals from "@stocks/plot/dema/DEMASignals";
 import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
-import { getLineID, getPaths, getYScale } from "@stocks/plot/interactions/d3-utils";
+import { getLineID, getPaths, getYScale } from "@/lib/d3-utils";
 
 export default function DEMASpread({ features, width, height, x }: SubplotProps<"dema">) {
   const { marginLeft, marginRight, marginTop, marginBottom } = plotSizeConfig;

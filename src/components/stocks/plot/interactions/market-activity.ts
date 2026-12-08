@@ -8,7 +8,7 @@ import {
   toggleElement,
   toggleLegend,
   updateTextValue,
-} from "@stocks/plot/interactions/d3-utils";
+} from "@/lib/d3-utils";
 
 const activityScoreFeatures = [
   "tradingActivityScore",

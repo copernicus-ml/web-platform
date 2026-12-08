@@ -7,7 +7,7 @@ import {
   toggleLegend,
   updateCirclePos,
   updateTextValue,
-} from "./d3-utils";
+} from "../../../../lib/d3-utils";
 
 const priceElementIds = {
   indicatorGroup: "price-indicator-group",

@@ -7,7 +7,7 @@ import {
   volMARatioFeatures,
 } from "@stocks/plot/interactions/volume-momentum";
 import PlotLegend from "@/components/ui/PlotLegend";
-import { getLegendID, getLegendValueID } from "@stocks/plot/interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import { digitToPercent } from "@/lib/utils";
 import type { FeatureLegendProps } from "@stocks/shared";
 

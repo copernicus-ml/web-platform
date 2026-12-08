@@ -126,6 +126,47 @@ const getPaths = <G extends FeatureGroupOpt>(
   return paths;
 };
 
+export const getPath = (
+  xs: string[],
+  ys: number[],
+  x: d3.ScaleBand<string>,
+  y: d3.ScaleLinear<number, number>,
+) => {
+  const pairs: [string, number][] = xs.map((val, i) => [val, ys[i]]);
+  return d3
+    .line<[string, number]>()
+    .x((val) => (x(val[0]) || 0) + x.bandwidth() / 2)
+    .y((val) => y(val[1]))(pairs);
+};
+
+export const getArea = (
+  xs: string[],
+  ys: number[],
+  x: d3.ScaleBand<string>,
+  y: d3.ScaleLinear<number, number>,
+  y0?: number,
+) => {
+  const pairs: [string, number][] = xs.map((val, i) => [val, ys[i]]);
+  return d3
+    .area<[string, number]>()
+    .x((val) => (x(val[0]) || 0) + x.bandwidth() / 2)
+    .y0(y0 === undefined ? y.range()[0] : y(y0))
+    .y1((val) => y(val[1]))(pairs);
+};
+
+export const getXScaleAndLabel = (
+  vals: string[],
+  startPos: number,
+  endPos: number,
+  padding: number = 0.2,
+  numTicks: number = 30,
+): [d3.ScaleBand<string>, string[]] => {
+  const x = d3.scaleBand(vals, [startPos, endPos]).paddingInner(padding);
+  const xSteps = Math.floor(vals.length / numTicks);
+  const labels: string[] = vals.filter((_, i) => (vals.length - 1 - i) % xSteps === 0);
+  return [x, labels];
+};
+
 export {
   updateCirclePos,
   updateCircleOpacity,

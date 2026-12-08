@@ -11,7 +11,7 @@ import {
   updateCircleOpacity,
   updateCirclePos,
   updateTextValue,
-} from "./d3-utils";
+} from "../../../../lib/d3-utils";
 import { animationConfig } from "@/lib/theme";
 
 const bandFeatures = ["bbUpper", "bbLower", "bbMid"] as const;

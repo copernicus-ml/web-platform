@@ -5,7 +5,7 @@ import {
   toggleRSIFeature,
 } from "@stocks/plot/interactions/rsi";
 import { useTranslation } from "react-i18next";
-import { getLegendID, getLegendValueID } from "@stocks/plot/interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import type { RSIFeature } from "@/apis";
 
 export default function RSILegends({ features }: { features: RSIFeature[] }) {

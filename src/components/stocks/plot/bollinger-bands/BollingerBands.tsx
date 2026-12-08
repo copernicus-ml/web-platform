@@ -7,12 +7,7 @@ import {
   bbIDPrefix,
   getBBGroupID,
 } from "@stocks/plot/interactions/bollinger-bands";
-import {
-  getCircleID,
-  getCirclesGroupID,
-  getLineID,
-  getPaths,
-} from "@stocks/plot/interactions/d3-utils";
+import { getCircleID, getCirclesGroupID, getLineID, getPaths } from "@/lib/d3-utils";
 
 type BollingerBandsProps = {
   features: BollingerBandsFeature[];

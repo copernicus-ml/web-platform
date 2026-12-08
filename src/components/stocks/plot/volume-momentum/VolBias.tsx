@@ -2,12 +2,7 @@ import { vmIDPrefix, volBiasFeatures } from "@stocks/plot/interactions/volume-mo
 import type { SubplotProps } from "@/components/stocks/shared";
 import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
-import {
-  getFeatureValues,
-  getLineID,
-  getPaths,
-  getYScale,
-} from "@stocks/plot/interactions/d3-utils";
+import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
 import { digitToPercent } from "@/lib/utils";
 
 export default function VolBias({

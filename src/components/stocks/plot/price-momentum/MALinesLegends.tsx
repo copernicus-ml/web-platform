@@ -4,7 +4,7 @@ import {
   pmIDPrefix,
   toggleFeature,
 } from "@stocks/plot/interactions/price-momentum";
-import { getLegendID, getLegendValueID } from "@stocks/plot/interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import PlotLegend from "@/components/ui/PlotLegend";
 
 type MAIndicatorsProps = {

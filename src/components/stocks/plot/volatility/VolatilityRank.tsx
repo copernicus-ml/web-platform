@@ -1,9 +1,5 @@
 import YAxis from "@/components/ui/YAxis";
-import {
-  getCircleID,
-  getCirclesGroupID,
-  getYScale,
-} from "@stocks/plot/interactions/d3-utils";
+import { getCircleID, getCirclesGroupID, getYScale } from "@/lib/d3-utils";
 import {
   volatilityIDPrefix,
   volatilityRankFeature,

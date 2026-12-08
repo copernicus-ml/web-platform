@@ -3,7 +3,7 @@ import * as d3 from "d3";
 import type { MACDFeature } from "@/apis";
 import { priceColors } from "@/lib/theme";
 
-import { getCrossLinesID } from "@stocks/plot/interactions/d3-utils";
+import { getCrossLinesID } from "@/lib/d3-utils";
 import { macdIDPrefix } from "@stocks/plot/interactions/macd";
 
 type CrossoverSignalsProps = {

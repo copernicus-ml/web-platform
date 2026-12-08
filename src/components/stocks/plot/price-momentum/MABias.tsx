@@ -1,11 +1,6 @@
 import YAxis from "@/components/ui/YAxis";
 import { maBiasFeatures, pmIDPrefix } from "@stocks/plot/interactions/price-momentum";
-import {
-  getFeatureValues,
-  getLineID,
-  getPaths,
-  getYScale,
-} from "@stocks/plot/interactions/d3-utils";
+import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
 import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
 import type { SubplotProps } from "@/components/stocks/shared";
 

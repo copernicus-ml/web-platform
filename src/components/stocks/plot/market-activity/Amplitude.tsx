@@ -11,7 +11,7 @@ import {
   getLineID,
   getPaths,
   getYScale,
-} from "@stocks/plot/interactions/d3-utils";
+} from "@/lib/d3-utils";
 
 export default function Amplitude({
   features,

@@ -2,11 +2,7 @@ import { pmIDPrefix, returnFeatures } from "@stocks/plot/interactions/price-mome
 import { plotSizeConfig, priceColors } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
 import type { SubplotProps } from "@/components/stocks/shared";
-import {
-  getBarGroupID,
-  getFeatureValues,
-  getYScale,
-} from "@stocks/plot/interactions/d3-utils";
+import { getBarGroupID, getFeatureValues, getYScale } from "@/lib/d3-utils";
 
 export default function Returns({
   features,

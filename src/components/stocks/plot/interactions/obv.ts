@@ -7,7 +7,7 @@ import {
   toggleElement,
   toggleLegend,
   updateTextValue,
-} from "./d3-utils";
+} from "../../../../lib/d3-utils";
 import { digitToPercent } from "@/lib/utils";
 
 const obvIDPrefix = "obv";

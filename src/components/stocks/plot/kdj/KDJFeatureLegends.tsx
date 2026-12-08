@@ -4,7 +4,7 @@ import {
   kdjIDPrefix,
   toggleKDJElement,
 } from "@stocks/plot/interactions/kdj";
-import { getLegendID, getLegendValueID } from "@stocks/plot/interactions/d3-utils";
+import { getLegendID, getLegendValueID } from "@/lib/d3-utils";
 import type { KDJFeature } from "@/apis";
 import { useTranslation } from "react-i18next";
 

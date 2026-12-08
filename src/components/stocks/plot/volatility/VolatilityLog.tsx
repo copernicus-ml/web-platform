@@ -1,5 +1,5 @@
 import YAxis from "@/components/ui/YAxis";
-import { getLineID, getPaths, getYScale } from "@stocks/plot/interactions/d3-utils";
+import { getLineID, getPaths, getYScale } from "@/lib/d3-utils";
 import {
   volatilityIDPrefix,
   volatilityLogFeature,

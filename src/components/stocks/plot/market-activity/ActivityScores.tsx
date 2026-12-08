@@ -5,7 +5,7 @@ import {
 import { colorPalette, plotSizeConfig } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { getLineID, getPaths, getYScale } from "@stocks/plot/interactions/d3-utils";
+import { getLineID, getPaths, getYScale } from "@/lib/d3-utils";
 
 export default function ActivityScores({
   features,
