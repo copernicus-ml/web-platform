@@ -6,8 +6,19 @@ import { plotSizeConfig, priceColors } from "@/lib/theme";
 import { useBacktestMetricsQuery } from "@/queries/useBacktestMetricsQuery";
 import { modelRouteAPI } from "@/routes/model";
 import { useRouteContext } from "@tanstack/react-router";
-import { getICHoverFn, getICLeaveFn, icIDs, modelPlotIDs } from "./interaction";
+import {
+  getICHoverFn,
+  getICLeaveFn,
+  icIDs,
+  modelPlotIDs,
+  onLegendClick,
+} from "./interaction";
 import DateLine from "@/components/ui/DateLine";
+import PlotLegend from "@/components/ui/PlotLegend";
+import { useTranslation } from "react-i18next";
+
+const icOpacity = 0.6;
+const rankICOpacity = 0.8;
 
 type ICProps = {
   width: number;
@@ -27,6 +38,7 @@ export default function IC({ width, height }: ICProps) {
     isError,
     error,
   } = useBacktestMetricsQuery(getToken, modelType);
+  const { t } = useTranslation("model");
 
   if (isLoading || isError) {
     if (isError) {
@@ -60,34 +72,34 @@ export default function IC({ width, height }: ICProps) {
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         className="cursor-crosshair flex-1 overflow-visible"
-        onPointerMove={getICHoverFn(x, dates, ic)}
-        onPointerLeave={getICLeaveFn()}
+        onPointerMove={getICHoverFn(x, dates, ic, rankIC)}
+        onPointerLeave={getICLeaveFn(ic.at(-1)!, rankIC.at(-1)!)}
       >
         <XAxis labels={xLabels} x={x} xPos={0} yPos={height - marginBottom} />
         <YAxis y={y} width={width} />
-        <g>
+        <g id={icIDs.icPlotGroup}>
           {ic.map((val, i) => (
             <rect
-              id={`${icIDs.icIDPrefix}-${dates[i]}`}
+              key={`${icIDs.icIDPrefix}-${dates[i]}`}
               x={x(dates[i])}
               y={y(Math.max(val, 0))}
               width={x.bandwidth()}
               height={Math.abs(y(0) - y(val))}
               fill={val > 0 ? priceColors.up : priceColors.down}
-              opacity={0.5}
+              opacity={icOpacity}
             />
           ))}
         </g>
-        <g>
+        <g id={icIDs.rankICPlotGroup}>
           {rankIC.map((val, i) => (
             <rect
-              id={`${icIDs.rankICIDPrefix}-${dates[i]}`}
+              key={`${icIDs.rankICIDPrefix}-${dates[i]}`}
               x={x(dates[i])}
               y={y(Math.max(val, 0))}
               width={x.bandwidth()}
               height={Math.abs(y(0) - y(val))}
               fill={val > 0 ? priceColors.up : priceColors.down}
-              opacity={0.7}
+              opacity={rankICOpacity}
             />
           ))}
         </g>
@@ -100,6 +112,28 @@ export default function IC({ width, height }: ICProps) {
           />
         </g>
       </svg>
+      <div className="h-6 flex w-full items-center justify-center mb-1">
+        <PlotLegend
+          legendId={icIDs.icLegendID}
+          valueId={icIDs.icLegendTextID}
+          index={0}
+          label={t("plot.ic")}
+          color={"var(--color-primary)"}
+          opacity={icOpacity}
+          value={ic.at(-1)?.toFixed(2)}
+          onClick={() => onLegendClick("ic")}
+        />
+        <PlotLegend
+          legendId={icIDs.rankICLegendID}
+          valueId={icIDs.rankICLegendTextID}
+          index={0}
+          label={t("plot.rankIC")}
+          color={"var(--color-primary)"}
+          opacity={rankICOpacity}
+          value={rankIC.at(-1)?.toFixed(2)}
+          onClick={() => onLegendClick("rankic")}
+        />
+      </div>
     </>
   );
 }

@@ -1,10 +1,11 @@
 {
   "info": {
     "alpha158_lgbm": "Alpha158 LightGBM",
-    "run_id": "Model ID",
+    "run_id": "ID",
     "totalReturn": "Total Return",
-    "anualizedReturn": "Anualized Return",
+    "anualizedReturn": "Annualized Return",
     "maxDrawdown": "Max Drawdown",
+    "anualizedVolatility": "Annualized Volatility",
     "trainSegment": "train segment",
     "validateSegment": "validate segment",
     "backtestSegment": "backtest segment",
@@ -15,6 +16,10 @@
   },
   "plot": {
     "nav": "Growth",
-    "drawdown": "Drawdown"
+    "drawdown": "Drawdown",
+    "ic": "IC",
+    "rankIC": "Rank IC",
+    "meanIC": "Mean IC",
+    "meanRankIC": "Mean Rank IC"
   }
 }
