@@ -9,7 +9,6 @@ const BacktestSummarySchema = z
     anualized_return: z.float32(),
     anualized_volatility: z.float32(),
     max_drawdown: z.float32(),
-    total_transaction_cost: z.float32(),
   })
   .transform((input) => ({
     meanIC: input.mean_ic,
@@ -18,7 +17,6 @@ const BacktestSummarySchema = z
     anualizedReturn: input.anualized_return,
     anualizedVolatility: input.anualized_volatility,
     maxDrawdown: input.max_drawdown,
-    totalTransactionCost: input.total_transaction_cost,
   }));
 
 const BacktestStrategySchema = z
@@ -80,6 +78,18 @@ export type BacktestRecord = z.infer<typeof BacktestRecordSchema>;
 
 type ModelInfo = z.infer<typeof ModelInfoSchema>;
 
+const BacktestMetricsSchema = z
+  .object({
+    date: z.string(),
+    ic: z.float32(),
+    rank_ic: z.float32(),
+  })
+  .transform(({ rank_ic, ...input }) => ({
+    rankIC: rank_ic,
+    ...input,
+  }));
+export type BacktestMetrics = z.infer<typeof BacktestMetricsSchema>;
+
 export const ModelTypeSchema = z.enum(["main", "experimental"]);
 export type ModelType = z.infer<typeof ModelTypeSchema>;
 
@@ -111,4 +121,19 @@ export const getBacktestRecords = async (
     signal,
   });
   return processResponse<BacktestRecord[]>(response, z.array(BacktestRecordSchema));
+};
+
+export const getBacktestMetrics = async (
+  modelType: ModelType,
+  authToken: string,
+  signal?: AbortSignal,
+) => {
+  const url = new URL(`model/metrics?type=${modelType}`, DATA_URL);
+  const response = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${authToken}`,
+    },
+    signal,
+  });
+  return processResponse<BacktestMetrics[]>(response, z.array(BacktestMetricsSchema));
 };

@@ -12,5 +12,9 @@
     "buy": "Buy",
     "sell": "Sell",
     "open": "open"
+  },
+  "plot": {
+    "nav": "Growth",
+    "drawdown": "Drawdown"
   }
 }

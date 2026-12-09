@@ -19,7 +19,12 @@ export const backtestIDs = {
   drawdownLegendTextID: "backtest-drawdown-legend-text",
 };
 
-export const getHoverFn = (
+export const icIDs = {
+  icIDPrefix: "backtest-ic",
+  rankICIDPrefix: "backtest-rankic",
+};
+
+export const getNavHoverFn = (
   x: d3.ScaleBand<string>,
   navY: d3.ScaleLinear<number, number>,
   drawdownY: d3.ScaleLinear<number, number>,
@@ -54,11 +59,54 @@ export const getHoverFn = (
   };
 };
 
-export const getLeaveFn = (lastNavValue: number, lastDrawdownValue: number) => {
+export const getNavLeaveFn = (lastNavValue: number, lastDrawdownValue: number) => {
   return () => {
     updateDateLine(false);
     updateTextValue(backtestIDs.navLegendTextID, lastNavValue.toFixed(2));
     updateTextValue(backtestIDs.drawdownLegendTextID, digitToPercent(lastDrawdownValue));
+  };
+};
+
+export const getICHoverFn = (
+  x: d3.ScaleBand<string>,
+  // navY: d3.ScaleLinear<number, number>,
+  // drawdownY: d3.ScaleLinear<number, number>,
+  dates: string[],
+  icValues: number[],
+  // drawdownValues: number[],
+) => {
+  const { marginLeft } = plotSizeConfig;
+  // const { duration } = animationConfig;
+  return (event: React.PointerEvent<SVGSVGElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const pointerPos = event.clientX - rect.x - marginLeft;
+    const xIdx = Math.min(
+      Math.max(0, Math.floor(pointerPos / x.step())),
+      icValues.length - 1,
+    );
+    const date = dates[xIdx];
+    const xPos = x(date)! + x.bandwidth() / 2;
+    updateDateLine(true, date, xPos);
+    // updateCirclePos(backtestIDs.navCircleID, duration, 0, navY(navValues[xIdx]));
+    // updateCirclePos(
+    //   backtestIDs.drawdownCircleID,
+    //   duration,
+    //   0,
+    //   drawdownY(drawdownValues[xIdx]),
+    // );
+    // updateTextValue(backtestIDs.navLegendTextID, navValues[xIdx].toFixed(2));
+    // updateTextValue(
+    //   backtestIDs.drawdownLegendTextID,
+    //   digitToPercent(drawdownValues[xIdx]),
+    // );
+  };
+};
+
+export const getICLeaveFn = () => {
+  return () => {
+    updateDateLine(false);
+    // updateTextValue(backtestIDs.navLegendTextID, lastNavValue.toFixed(2));
+    // updateTextValue(backtestIDs.drawdownLegendTextID, digitToPercent(lastDrawdownValue));
   };
 };
 
