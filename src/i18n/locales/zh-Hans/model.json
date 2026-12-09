@@ -1,10 +1,11 @@
 {
   "info": {
     "alpha158_lgbm": "Alpha158 LightGBM",
-    "run_id": "模型ID",
+    "run_id": "ID",
     "totalReturn": "总收益率",
     "anualizedReturn": "年化收益率",
     "maxDrawdown": "最大回撤",
+    "anualizedVolatility": "年化波动率",
     "trainSegment": "训练区间",
     "validateSegment": "验证区间",
     "backtestSegment": "回测区间",
@@ -15,6 +16,10 @@
   },
   "plot": {
     "nav": "增长",
-    "drawdown": "回撤"
+    "drawdown": "回撤",
+    "ic": "IC",
+    "rankIC": "排序 IC",
+    "meanIC": "IC均值",
+    "meanRankIC": "排序IC均值"
   }
 }

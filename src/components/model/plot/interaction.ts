@@ -1,7 +1,12 @@
 import * as d3 from "d3";
 import { animationConfig, plotSizeConfig } from "@/lib/theme";
 import { digitToPercent, getMonthName, parseDate } from "@/lib/utils";
-import { updateCirclePos, updateTextValue } from "@/lib/d3-utils";
+import {
+  toggleElement,
+  toggleLegend,
+  updateCirclePos,
+  updateTextValue,
+} from "@/lib/d3-utils";
 
 export const modelPlotIDs = {
   indicatorGroup: "model-indicator-group",
@@ -22,6 +27,12 @@ export const backtestIDs = {
 export const icIDs = {
   icIDPrefix: "backtest-ic",
   rankICIDPrefix: "backtest-rankic",
+  icPlotGroup: "backtest-ic-group",
+  icLegendID: "backtest-ic-legend",
+  icLegendTextID: "backtest-ic-legend-text",
+  rankICPlotGroup: "backtest-rankic-group",
+  rankICLegendID: "backtest-rankic-legend",
+  rankICLegendTextID: "backtest-rankic-legend-text",
 };
 
 export const getNavHoverFn = (
@@ -69,14 +80,11 @@ export const getNavLeaveFn = (lastNavValue: number, lastDrawdownValue: number) =
 
 export const getICHoverFn = (
   x: d3.ScaleBand<string>,
-  // navY: d3.ScaleLinear<number, number>,
-  // drawdownY: d3.ScaleLinear<number, number>,
   dates: string[],
   icValues: number[],
-  // drawdownValues: number[],
+  rankICValues: number[],
 ) => {
   const { marginLeft } = plotSizeConfig;
-  // const { duration } = animationConfig;
   return (event: React.PointerEvent<SVGSVGElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const pointerPos = event.clientX - rect.x - marginLeft;
@@ -87,27 +95,24 @@ export const getICHoverFn = (
     const date = dates[xIdx];
     const xPos = x(date)! + x.bandwidth() / 2;
     updateDateLine(true, date, xPos);
-    // updateCirclePos(backtestIDs.navCircleID, duration, 0, navY(navValues[xIdx]));
-    // updateCirclePos(
-    //   backtestIDs.drawdownCircleID,
-    //   duration,
-    //   0,
-    //   drawdownY(drawdownValues[xIdx]),
-    // );
-    // updateTextValue(backtestIDs.navLegendTextID, navValues[xIdx].toFixed(2));
-    // updateTextValue(
-    //   backtestIDs.drawdownLegendTextID,
-    //   digitToPercent(drawdownValues[xIdx]),
-    // );
+    updateTextValue(icIDs.icLegendTextID, icValues[xIdx].toFixed(2));
+    updateTextValue(icIDs.rankICLegendTextID, rankICValues[xIdx].toFixed(2));
   };
 };
 
-export const getICLeaveFn = () => {
+export const getICLeaveFn = (lastICValue: number, lastRankICValue: number) => {
   return () => {
     updateDateLine(false);
-    // updateTextValue(backtestIDs.navLegendTextID, lastNavValue.toFixed(2));
-    // updateTextValue(backtestIDs.drawdownLegendTextID, digitToPercent(lastDrawdownValue));
+    updateTextValue(icIDs.icLegendTextID, lastICValue.toFixed(2));
+    updateTextValue(icIDs.rankICLegendTextID, lastRankICValue.toFixed(2));
   };
+};
+
+export const onLegendClick = (element: "ic" | "rankic") => {
+  const elementID = element === "ic" ? icIDs.icPlotGroup : icIDs.rankICPlotGroup;
+  const legendID = element === "ic" ? icIDs.icLegendID : icIDs.rankICLegendID;
+  toggleElement(elementID);
+  toggleLegend(legendID);
 };
 
 // update the vertical date line
