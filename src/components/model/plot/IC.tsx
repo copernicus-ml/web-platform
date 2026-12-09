@@ -51,7 +51,7 @@ export default function IC({ width, height }: ICProps) {
     rankIC.push(d.rankIC);
   });
   const [x, xLabels] = getXScaleAndLabel(dates, marginLeft, width - marginRight);
-  const y = getYScale([...ic, ...rankIC], height - marginBottom, marginTop);
+  const y = getYScale([...ic, ...rankIC, 0], height - marginBottom, marginTop);
 
   return (
     <>
