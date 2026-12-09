@@ -3,11 +3,11 @@ import { modelRouteAPI } from "@/routes/model";
 import XAxis from "@/components/ui/XAxis";
 import YAxis from "@/components/ui/YAxis";
 import { getArea, getPath, getXScaleAndLabel, getYScale } from "@/lib/d3-utils";
-import { backtestIDs, getHoverFn, getLeaveFn, modelPlotIDs } from "./interaction";
+import { backtestIDs, getNavHoverFn, getNavLeaveFn, modelPlotIDs } from "./interaction";
 import DateLine from "@/components/ui/DateLine";
-import { useMemo } from "react";
 import PlotLegend from "@/components/ui/PlotLegend";
 import { digitToPercent } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 const plotsRatio = 2 / 3;
 const plotsGap = 5;
@@ -18,12 +18,16 @@ const drawdownGradientID = "model-drawdown-gradient";
 
 type NavTrendProps = {
   width: number;
-  frameHeight: number;
+  height: number;
 };
 
-export default function NavTrend({ width, frameHeight }: NavTrendProps) {
-  const height = Math.max(frameHeight - 28, 0);
+export default function NavTrend({ width, height }: NavTrendProps) {
   const { report } = modelRouteAPI.useLoaderData();
+  const { t } = useTranslation("model");
+  if (!report || report.length == 0) {
+    console.error("failed to get model report");
+    return <></>;
+  }
 
   // calculate plots' dimensions
   const { marginLeft, marginRight, marginBottom, marginTop } = plotSizeConfig;
@@ -32,17 +36,14 @@ export default function NavTrend({ width, frameHeight }: NavTrendProps) {
   const navDomain = [marginTop, plotSplitY];
   const drawdownDomain = [plotSplitY + plotsGap, height - marginBottom];
 
-  const [dates, navValues, drawdownValues] = useMemo(() => {
-    const dates: string[] = [];
-    const navValues: number[] = [];
-    const drawdownValues: number[] = [];
-    report.forEach((d) => {
-      dates.push(d.date);
-      navValues.push(d.nav);
-      drawdownValues.push(d.drawdown);
-    });
-    return [dates, navValues, drawdownValues];
-  }, [report]);
+  const dates: string[] = [];
+  const navValues: number[] = [];
+  const drawdownValues: number[] = [];
+  report.forEach((d) => {
+    dates.push(d.date);
+    navValues.push(d.nav);
+    drawdownValues.push(d.drawdown);
+  });
 
   // create plot elements
   const [x, xLabels] = getXScaleAndLabel(dates, marginLeft, width - marginRight);
@@ -53,19 +54,21 @@ export default function NavTrend({ width, frameHeight }: NavTrendProps) {
   const drawdownPath = getPath(dates, drawdownValues, x, drawdownY);
   const drawdownArea = getArea(dates, drawdownValues, x, drawdownY, 0.0);
 
-  if (!navPath || navPath.length === 0 || !drawdownPath || drawdownPath.length == 0) {
-    console.error("failed to create nav path");
-    return <></>;
-  }
-
   return (
     <>
       <svg
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        onPointerMove={getHoverFn(x, navY, drawdownY, dates, navValues, drawdownValues)}
-        onPointerLeave={getLeaveFn(navValues.at(-1)!, drawdownValues.at(-1)!)}
+        onPointerMove={getNavHoverFn(
+          x,
+          navY,
+          drawdownY,
+          dates,
+          navValues,
+          drawdownValues,
+        )}
+        onPointerLeave={getNavLeaveFn(navValues.at(-1)!, drawdownValues.at(-1)!)}
         className="cursor-crosshair flex-1 overflow-visible"
       >
         <defs>
@@ -101,9 +104,9 @@ export default function NavTrend({ width, frameHeight }: NavTrendProps) {
         />
         <path d={navArea!} fill={`url(#${navGradientID})`} />
         <path d={drawdownArea!} fill={`url(#${drawdownGradientID})`} />
-        <path d={navPath} fill="none" stroke={navColor} strokeWidth={strokeWidthThick} />
+        <path d={navPath!} fill="none" stroke={navColor} strokeWidth={strokeWidthThick} />
         <path
-          d={drawdownPath}
+          d={drawdownPath!}
           fill="none"
           stroke={drawdownColor}
           strokeWidth={strokeWidthThick}
@@ -149,7 +152,7 @@ export default function NavTrend({ width, frameHeight }: NavTrendProps) {
           legendId={backtestIDs.navLegendID}
           valueId={backtestIDs.navLegendTextID}
           index={0}
-          label="nav"
+          label={t("plot.nav")}
           color={navColor}
           value={navValues.at(-1)?.toFixed(2)}
         />
@@ -157,7 +160,7 @@ export default function NavTrend({ width, frameHeight }: NavTrendProps) {
           legendId={backtestIDs.drawdownLegendID}
           valueId={backtestIDs.drawdownLegendTextID}
           index={0}
-          label="drawdown"
+          label={t("plot.drawdown")}
           color={drawdownColor}
           value={digitToPercent(drawdownValues.at(-1)!)}
         />
