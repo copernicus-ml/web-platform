@@ -21,5 +21,13 @@
     "rankIC": "Rank IC",
     "meanIC": "Mean IC",
     "meanRankIC": "Mean Rank IC"
+  },
+  "table": {
+    "date": "Trade Date",
+    "instrument": "Symbol",
+    "signal_date": "Signal Date",
+    "side": "Side",
+    "price": "Price",
+    "quantity": "Quantity"
   }
 }
