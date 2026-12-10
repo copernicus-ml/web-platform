@@ -17,26 +17,22 @@ export default function FeatureGroupCard({
   return (
     <div
       className={cn(
-        "hover:cursor-pointer hover:bg-accent-200 px-4 transition-all duration-100 flex flex-col gap-1",
-        "py-4",
+        "hover:cursor-pointer hover:bg-accent-200 px-3 py-4 transition-all duration-100 flex flex-col gap-1",
         active && "bg-accent-200",
       )}
       onClick={onClick}
     >
       <h2
         className={cn(
-          "flex items-end overflow-clip transition-all duration-100 text-[15px]",
+          "flex items-end overflow-clip transition-all duration-100 text-sm",
           active && "font-bold",
         )}
       >
         {t(`featureGroupName.${featureGroup}`)}
       </h2>
-      <div className="flex-1 leading-tight text-sm opacity-40 overflow-clip">
-        <p>
-          {active
-            ? t(`featureGroupDescription.${featureGroup}`)
-            : t(`featureGroupBrief.${featureGroup}`)}
-        </p>
+      <div className="flex-1 leading-tight text-xs opacity-40 overflow-clip space-y-2">
+        <p> {t(`featureGroupBrief.${featureGroup}`)}</p>
+        {active && <p>{t(`featureGroupDescription.${featureGroup}`)}</p>}
       </div>
     </div>
   );

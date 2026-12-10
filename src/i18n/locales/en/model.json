@@ -28,6 +28,10 @@
     "signal_date": "Signal Date",
     "side": "Side",
     "price": "Price",
-    "quantity": "Quantity"
+    "quantity": "Quantity",
+    "30days": "30D",
+    "60days": "60D",
+    "120days": "120D",
+    "all": "All"
   }
 }
