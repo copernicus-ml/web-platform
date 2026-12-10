@@ -28,6 +28,10 @@
     "signal_date": "信号日期",
     "side": "买卖方向",
     "price": "成交价格",
-    "quantity": "成交数量"
+    "quantity": "成交数量",
+    "30days": "30日",
+    "60days": "60日",
+    "120days": "120日",
+    "all": "全部"
   }
 }
