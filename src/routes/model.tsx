@@ -46,7 +46,7 @@ export const modelRouteAPI = getRouteApi("/model");
 
 function ModelDashboard() {
   return (
-    <div className="w-full h-full flex flex-col divide-y divide-frame divide-dashed">
+    <div className="w-full h-full flex flex-col divide-y divide-frame divide-dashed pb-3">
       <ModelInfo />
       <BacktestReport />
       <TradeHistory />

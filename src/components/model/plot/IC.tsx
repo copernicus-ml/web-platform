@@ -3,7 +3,7 @@ import XAxis from "@/components/ui/XAxis";
 import YAxis from "@/components/ui/YAxis";
 import { getXScaleAndLabel, getYScale } from "@/lib/d3-utils";
 import { plotSizeConfig, priceColors } from "@/lib/theme";
-import { useBacktestMetricsQuery } from "@/queries/useBacktestMetricsQuery";
+import { useBacktestMetricsQuery } from "@/queries/model_hooks";
 import { modelRouteAPI } from "@/routes/model";
 import { useRouteContext } from "@tanstack/react-router";
 import {

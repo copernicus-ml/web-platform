@@ -21,5 +21,13 @@
     "rankIC": "排序 IC",
     "meanIC": "IC均值",
     "meanRankIC": "排序IC均值"
+  },
+  "table": {
+    "date": "交易日期",
+    "instrument": "股票代码",
+    "signal_date": "信号日期",
+    "side": "买卖方向",
+    "price": "成交价格",
+    "quantity": "成交数量"
   }
 }

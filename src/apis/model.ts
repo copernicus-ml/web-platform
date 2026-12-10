@@ -1,6 +1,9 @@
 import z from "zod";
 import { DATA_URL, processResponse } from "./shared";
 
+export const tradeHistoryWindows = ["30days", "60days", "120days", "all"] as const;
+export type TradeHistoryWindowOpt = (typeof tradeHistoryWindows)[number];
+
 const BacktestSummarySchema = z
   .object({
     mean_ic: z.float32(),
@@ -90,6 +93,19 @@ const BacktestMetricsSchema = z
   }));
 export type BacktestMetrics = z.infer<typeof BacktestMetricsSchema>;
 
+const BacktestTradeRecordSchema = z.object({
+  date: z.string(),
+  signal_date: z.string(),
+  instrument: z.string(),
+  side: z.string(),
+  quantity: z.float32(),
+  price: z.float32(),
+  notional: z.float32(),
+  cost: z.float32(),
+});
+
+type BacktestTradeRecord = z.infer<typeof BacktestTradeRecordSchema>;
+
 export const ModelTypeSchema = z.enum(["main", "experimental"]);
 export type ModelType = z.infer<typeof ModelTypeSchema>;
 
@@ -136,4 +152,23 @@ export const getBacktestMetrics = async (
     signal,
   });
   return processResponse<BacktestMetrics[]>(response, z.array(BacktestMetricsSchema));
+};
+
+export const getBacktestTradeHistory = async (
+  modelType: ModelType,
+  window: TradeHistoryWindowOpt,
+  authToken: string,
+  signal?: AbortSignal,
+) => {
+  const url = new URL(`model/trades?type=${modelType}&window=${window}`, DATA_URL);
+  const response = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${authToken}`,
+    },
+    signal,
+  });
+  return processResponse<BacktestTradeRecord[]>(
+    response,
+    z.array(BacktestTradeRecordSchema),
+  );
 };
