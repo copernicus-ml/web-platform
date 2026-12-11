@@ -2,9 +2,11 @@ import { useBacktestTradeHistoryQuery } from "@/queries/model_hooks";
 import { Table, TBody, THead, TRow } from "@/components/ui/Table";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
-import { Button, Content, Header, Section, Selections } from "../ui/Section";
+import { Button, Content, Header, Section, Selections } from "@/components/ui/Section";
 import { tradeHistoryWindows, type TradeHistoryWindowOpt } from "@/apis";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import { usePagination } from "@/hooks/usePagination";
+import Pagination from "@/components/ui/Pagination";
 
 const tableFields = [
   "date",
@@ -18,9 +20,19 @@ const tableFields = [
 export default function TradeHistory() {
   const { t } = useTranslation("model");
   const [currWindow, setCurrWindow] = useState<TradeHistoryWindowOpt>("30days");
-  const { data } = useBacktestTradeHistoryQuery("main", currWindow);
+  const { data, isLoading } = useBacktestTradeHistoryQuery("main", currWindow);
+  const { page, numPages, toNext, toPrev, toPage } = usePagination(
+    data ? data.length : 1,
+    48,
+  );
+  const filteredData = data && data.slice(page.startIdx, page.endIdx + 1);
+  useLayoutEffect(() => {
+    toPage(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currWindow]);
+
   return (
-    <Section className="flex-1 flex flex-col">
+    <Section className="flex-1 flex flex-col h-full overflow-hidden">
       <Header>
         <Selections className="border-l border-frame border-dashed">
           {tradeHistoryWindows.map((window) => (
@@ -46,9 +58,14 @@ export default function TradeHistory() {
               ))}
             </TRow>
           </THead>
-          <TBody className="divide-y divide-frame/70 divide-dashed">
-            {data &&
-              data.map((record, i) => (
+          <TBody
+            className={cn(
+              "divide-y divide-frame/70 divide-dashed",
+              isLoading && "opacity-60",
+            )}
+          >
+            {filteredData &&
+              filteredData.map((record, i) => (
                 <TRow
                   key={`trade-history-row-${i}`}
                   className="w-full flex items-center text-center"
@@ -71,6 +88,13 @@ export default function TradeHistory() {
           </TBody>
         </Table>
       </Content>
+      <Pagination
+        numPages={numPages}
+        currPage={page.currPage}
+        toNextPage={toNext}
+        toPrevPage={toPrev}
+        toPage={toPage}
+      />
     </Section>
   );
 }

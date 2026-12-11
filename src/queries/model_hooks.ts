@@ -4,7 +4,7 @@ import {
   type ModelType,
   type TradeHistoryWindowOpt,
 } from "@/apis";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRouteContext } from "@tanstack/react-router";
 
 export function useBacktestMetricsQuery(
@@ -42,5 +42,6 @@ export function useBacktestTradeHistoryQuery(
       return getBacktestTradeHistory(modelType, window, authToken, signal);
     },
     staleTime: Infinity,
+    placeholderData: keepPreviousData,
   });
 }
