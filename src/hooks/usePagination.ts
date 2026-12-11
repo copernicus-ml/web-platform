@@ -19,7 +19,7 @@ export const usePagination = (size: number, numPerPage: number) => {
       if (targetPage === prev.currPage) return prev;
       const validPage = Math.max(Math.min(targetPage, numPages), 1);
       const startIdx = (validPage - 1) * numPerPage;
-      const endIdx = startIdx + numPerPage - 1;
+      const endIdx = startIdx + numPerPage;
       return { currPage: validPage, startIdx, endIdx };
     });
   };
@@ -29,7 +29,7 @@ export const usePagination = (size: number, numPerPage: number) => {
       const validPage = Math.max(Math.min(prev.currPage + 1, numPages), 1);
       if (validPage === prev.currPage) return prev;
       const startIdx = (validPage - 1) * numPerPage;
-      const endIdx = startIdx + numPerPage - 1;
+      const endIdx = startIdx + numPerPage;
       return { currPage: validPage, startIdx, endIdx };
     });
   };
@@ -39,7 +39,7 @@ export const usePagination = (size: number, numPerPage: number) => {
       const validPage = Math.max(Math.min(prev.currPage - 1, numPages), 1);
       if (validPage === prev.currPage) return prev;
       const startIdx = (validPage - 1) * numPerPage;
-      const endIdx = startIdx + numPerPage - 1;
+      const endIdx = startIdx + numPerPage;
       return { currPage: validPage, startIdx, endIdx };
     });
   };

@@ -25,7 +25,7 @@ export default function TradeHistory() {
     data ? data.length : 1,
     48,
   );
-  const filteredData = data && data.slice(page.startIdx, page.endIdx + 1);
+  const filteredData = data && data.slice(page.startIdx, page.endIdx);
   useLayoutEffect(() => {
     toPage(1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
