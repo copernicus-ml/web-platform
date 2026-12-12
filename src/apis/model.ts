@@ -93,18 +93,40 @@ const BacktestMetricsSchema = z
   }));
 export type BacktestMetrics = z.infer<typeof BacktestMetricsSchema>;
 
-const BacktestTradeRecordSchema = z.object({
-  date: z.string(),
-  signal_date: z.string(),
-  instrument: z.string(),
-  side: z.string(),
-  quantity: z.float32(),
-  price: z.float32(),
-  notional: z.float32(),
-  cost: z.float32(),
-});
+const BacktestTradeRecordSchema = z
+  .object({
+    date: z.string(),
+    signal_date: z.string(),
+    instrument: z.string(),
+    side: z.string(),
+    quantity: z.float32(),
+    price: z.float32(),
+    notional: z.float32(),
+    cost: z.float32(),
+  })
+  .transform(({ signal_date, ...input }) => ({
+    signalDate: signal_date,
+    ...input,
+  }));
 
 type BacktestTradeRecord = z.infer<typeof BacktestTradeRecordSchema>;
+
+const PredictionSchema = z
+  .object({
+    signal_date: z.string(),
+    entry_date: z.string(),
+    exit_date: z.string(),
+    instrument: z.string(),
+    score: z.float32(),
+  })
+  .transform(({ signal_date, entry_date, exit_date, ...input }) => ({
+    signalDate: signal_date,
+    entryDate: entry_date,
+    exitDate: exit_date,
+    ...input,
+  }));
+
+export type Prediction = z.infer<typeof PredictionSchema>;
 
 export const ModelTypeSchema = z.enum(["main", "experimental"]);
 export type ModelType = z.infer<typeof ModelTypeSchema>;
@@ -171,4 +193,19 @@ export const getBacktestTradeHistory = async (
     response,
     z.array(BacktestTradeRecordSchema),
   );
+};
+
+export const getPredictions = async (
+  modelType: ModelType,
+  authToken: string,
+  signal?: AbortSignal,
+) => {
+  const url = new URL(`model/predictions?type=${modelType}`, DATA_URL);
+  const response = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${authToken}`,
+    },
+    signal,
+  });
+  return processResponse<Prediction[]>(response, z.array(PredictionSchema));
 };

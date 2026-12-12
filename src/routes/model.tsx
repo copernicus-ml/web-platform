@@ -6,6 +6,7 @@ import { addFlashToast } from "@/components/ui/FlashToast";
 import ModelInfo from "@/components/model/ModelInfo";
 import BacktestReport from "@/components/model/BacktestReport";
 import TradeHistory from "@/components/model/TradeHistory";
+import ModelOutput from "@/components/model/ModelOutput";
 
 const ModelSearchSchema = z.object({
   type: ModelTypeSchema.catch("main"),
@@ -46,10 +47,15 @@ export const modelRouteAPI = getRouteApi("/model");
 
 function ModelDashboard() {
   return (
-    <div className="w-full h-full flex flex-col divide-y divide-frame divide-dashed pb-3">
+    <div className="w-full h-full flex flex-col divide-y divide-frame divide-dashed">
       <ModelInfo />
-      <BacktestReport />
-      <TradeHistory />
+      <div className="flex w-full flex-1 divide-x divide-frame divide-dashed">
+        <ModelOutput />
+        <div className="h-full flex-1 flex flex-col divide-y divide-frame divide-dashed min-w-0">
+          <BacktestReport />
+          <TradeHistory />
+        </div>
+      </div>
     </div>
   );
 }

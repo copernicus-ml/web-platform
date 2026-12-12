@@ -1,7 +1,8 @@
 {
   "info": {
     "alpha158_lgbm": "Alpha158 LightGBM",
-    "run_id": "ID",
+    "run_id": "模型ID",
+    "model_signal": "模型信号",
     "totalReturn": "总收益率",
     "anualizedReturn": "年化收益率",
     "maxDrawdown": "最大回撤",
@@ -12,7 +13,11 @@
     "strategy": "交易策略",
     "buy": "买入",
     "sell": "卖出",
-    "open": "开盘"
+    "open": "开盘",
+    "hold": "持有",
+    "days": "交易日",
+    "selections": "筛选",
+    "tFootNote": "* T 为信号日期，T 后的天数按交易日计算。"
   },
   "plot": {
     "nav": "增长",
@@ -25,7 +30,8 @@
   "table": {
     "date": "交易日期",
     "instrument": "股票代码",
-    "signal_date": "信号日期",
+    "score": "评分",
+    "signalDate": "信号日期",
     "side": "买卖方向",
     "price": "成交价格",
     "quantity": "成交数量",

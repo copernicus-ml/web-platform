@@ -1,0 +1,87 @@
+import type { Prediction } from "@/apis";
+import { usePredictionsQuery } from "@/queries/model_hooks";
+import { modelRouteAPI } from "@/routes/model";
+import { useTranslation } from "react-i18next";
+
+export default function ModelOutput() {
+  const { t } = useTranslation("model");
+  const strategy = modelRouteAPI.useLoaderData({
+    select: (loaderData) => loaderData.info.strategy,
+  });
+  const { data } = usePredictionsQuery("main");
+  let signalDates: string[] = [];
+  const organizedPredictions: Record<string, Prediction[]> = {};
+  data?.forEach((prediction) => {
+    const signalDate = prediction.signalDate;
+    if (!signalDates.includes(signalDate)) signalDates.push(signalDate);
+    if (signalDate in organizedPredictions) {
+      organizedPredictions[signalDate].push(prediction);
+    } else {
+      organizedPredictions[signalDate] = [prediction];
+    }
+  });
+  signalDates = signalDates.sort((a, b) => b.localeCompare(a));
+
+  return (
+    <div className="w-64 divide-y divide-frame divide-dashed flex flex-col">
+      <h2 className="py-1 text-sm text-center bg-accent-100">{t("info.strategy")}</h2>
+      <div className="px-3 py-2 flex flex-col gap-1">
+        <div className="flex text-sm justify-between">
+          <p>{t("info.selections")}</p>
+          <p>Top {strategy.topK}</p>
+        </div>
+        <div className="flex text-sm justify-between">
+          <p>{t("info.buy")}</p>
+          <p>
+            T+{strategy.entryOffset} {t("info.open")}
+          </p>
+        </div>
+        <div className="flex text-sm justify-between">
+          <p>{t("info.sell")}</p>
+          <p>
+            T+{strategy.exitOffset} {t("info.open")}
+          </p>
+        </div>
+        <div className="flex text-sm justify-between">
+          <p>{t("info.hold")}</p>
+          <p>
+            {strategy.exitOffset - strategy.entryOffset} {t("info.days")}
+          </p>
+        </div>
+        <div className="text-xs text-accent-400 mt-2">
+          <p>{t("info.tFootNote")}</p>
+        </div>
+      </div>
+      <h2 className="py-1 text-sm text-center bg-accent-100">{t("info.model_signal")}</h2>
+      <div className="flex flex-col flex-1 overflow-auto divide-y divide-frame divide-dashed">
+        {signalDates.map((date) => (
+          <div key={`prediction-${date}`} className="px-4 py-2 flex flex-col gap-1">
+            <div className="text-xs font-semibold flex gap-3">
+              <p className="text-price-down">
+                {t("info.buy")}: {organizedPredictions[date][0].entryDate}
+              </p>
+              <p className="text-blue">
+                {t("info.sell")}: {organizedPredictions[date][0].exitDate}
+              </p>
+            </div>
+            <div>
+              <div className="flex w-full justify-between items-center text-sm text-accent-400 pb-1">
+                <p>{t("table.instrument")}</p>
+                <p>{t("table.score")}</p>
+              </div>
+              {organizedPredictions[date].map((prediction) => (
+                <div
+                  key={`prediction-${date}-${prediction.instrument}`}
+                  className="flex w-full justify-between items-center text-sm"
+                >
+                  <p className="font-semibold">{prediction.instrument}</p>
+                  <p>{(prediction.score * 100).toFixed(3)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
