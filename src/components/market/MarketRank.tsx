@@ -56,7 +56,7 @@ export default function MarketRank() {
           ))}
         </Selections>
       </Header>
-      <Content className="flex-1 w-full overflow-y-auto scrollbar-thin p-0">
+      <Content className="flex-1 w-full overflow-y-auto p-0">
         <MarketTable
           headers={headers}
           rank={rank}

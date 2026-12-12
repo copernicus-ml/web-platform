@@ -37,7 +37,7 @@ export default function StockPicker() {
   };
 
   return (
-    <div className="min-w-60 max-h-full overflow-hidden flex flex-col">
+    <div className="min-w-60 flex flex-col">
       <div className="w-full flex items-center gap-1 border-frame px-2 border-b border-dashed h-10">
         <SearchIcon className="w-4 min-w-4 stroke-accent-500" />
         <input
@@ -53,11 +53,13 @@ export default function StockPicker() {
       </div>
       <div
         className={cn(
-          expand ? "max-h-100 border-b border-frame border-dashed pt-2 pb-6" : "h-0",
           "px-1 transition-all duration-100",
+          expand
+            ? "max-h-100 overflow-auto border-b border-frame border-dashed pt-2 pb-4"
+            : "h-0",
         )}
       >
-        <div className="max-h-full overflow-y-auto text-sm scrollbar-thumb-accent-200 scrollbar-thin">
+        <div className="overflow-y-auto text-sm">
           {expand &&
             filteredList.length > 0 &&
             filteredList.map((item) => (
