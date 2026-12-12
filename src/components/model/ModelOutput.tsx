@@ -65,7 +65,10 @@ export default function ModelOutput() {
       <h2 className="py-1 text-sm text-center bg-accent-100">{t("info.model_signal")}</h2>
       <div className="flex flex-col flex-1 overflow-auto divide-y divide-frame divide-dashed">
         {signalDates.map((date) => (
-          <div key={`prediction-${date}`} className="px-4 py-2 flex flex-col gap-1">
+          <div
+            key={`prediction-${date}`}
+            className="px-4 py-2 flex flex-col gap-1 min-h-fit!"
+          >
             {/* signal card */}
             <div className="text-xs font-semibold flex gap-3">
               <p className="text-price-down">

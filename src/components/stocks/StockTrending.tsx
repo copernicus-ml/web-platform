@@ -49,11 +49,11 @@ export default function StockTrending({ currSymbol, selectStock }: StockTrending
   }, []);
 
   return (
-    <div>
+    <div className="flex flex-col flex-1">
       <p className="text-center text-sm py-1 border-b border-dashed border-frame bg-accent-100">
         {t("ui.trending")}
       </p>
-      <div className="overflow-y-auto max-h-full scrollbar-thin scrollbar-thumb-accent-200 p-1 border-b border-dashed border-frame">
+      <div className="overflow-y-auto p-1 border-b border-dashed border-frame">
         {dayRunnersList.length > 0 &&
           dayRunnersList.map((runner) => (
             <button

@@ -14,8 +14,16 @@
   --max-width: 1920px;
 }
 
-html {
-  @apply scrollbar-thin scrollbar-thumb-accent-400;
+@layer base {
+  * {
+    @apply scrollbar-thin scrollbar-thumb-accent-200;
+  }
+
+  @media (hover: hover) {
+    *:hover {
+      @apply scrollbar-thumb-accent-300;
+    }
+  }
 }
 
 /* :root {

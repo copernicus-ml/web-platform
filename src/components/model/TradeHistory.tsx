@@ -72,7 +72,7 @@ export default function TradeHistory() {
           ))}
         </Selections>
       </Header>
-      <Content className="w-full flex-1 h-full overflow-y-auto scrollbar-thin scrollbar-thumb-accent-200 hover:scrollbar-thumb-accent-300">
+      <Content className="w-full flex-1 h-full overflow-y-auto">
         <Table className="w-full">
           <THead className="h-fit">
             <TRow className="w-full flex items-center text-center py-1.5">
