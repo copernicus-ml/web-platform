@@ -12,7 +12,7 @@ import SearchIcon from "../icons/SearchIcon";
 const tableFields = [
   "date",
   "instrument",
-  "signal_date",
+  "signalDate",
   "side",
   "price",
   "quantity",

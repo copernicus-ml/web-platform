@@ -1,7 +1,8 @@
 {
   "info": {
     "alpha158_lgbm": "Alpha158 LightGBM",
-    "run_id": "ID",
+    "run_id": "Run ID",
+    "model_signal": "Model Signal",
     "totalReturn": "Total Return",
     "anualizedReturn": "Annualized Return",
     "maxDrawdown": "Max Drawdown",
@@ -12,7 +13,11 @@
     "strategy": "Trade Strategy",
     "buy": "Buy",
     "sell": "Sell",
-    "open": "open"
+    "open": "open",
+    "hold": "Hold",
+    "days": "trade days",
+    "selections": "Selections",
+    "tFootNote": "* T is the signal date. Offsets are measured in trading days."
   },
   "plot": {
     "nav": "Growth",
@@ -25,9 +30,10 @@
   "table": {
     "date": "Trade Date",
     "instrument": "Symbol",
-    "signal_date": "Signal Date",
+    "signalDate": "Signal Date",
     "side": "Side",
     "price": "Price",
+    "score": "Score",
     "quantity": "Quantity",
     "30days": "30D",
     "60days": "60D",

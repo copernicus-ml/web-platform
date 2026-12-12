@@ -1,6 +1,7 @@
 import {
   getBacktestMetrics,
   getBacktestTradeHistory,
+  getPredictions,
   type ModelType,
   type TradeHistoryWindowOpt,
 } from "@/apis";
@@ -40,6 +41,25 @@ export function useBacktestTradeHistoryQuery(
         throw new Error("failed to auth user");
       }
       return getBacktestTradeHistory(modelType, window, authToken, signal);
+    },
+    staleTime: Infinity,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function usePredictionsQuery(modelType: ModelType) {
+  const getToken = useRouteContext({
+    from: "__root__",
+    select: (context) => context.auth.getToken,
+  });
+  return useQuery({
+    queryKey: ["model", "predictions", modelType],
+    queryFn: async ({ signal }) => {
+      const authToken = await getToken();
+      if (authToken === null) {
+        throw new Error("failed to auth user");
+      }
+      return getPredictions(modelType, authToken, signal);
     },
     staleTime: Infinity,
     placeholderData: keepPreviousData,
