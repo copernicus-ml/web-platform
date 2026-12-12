@@ -1,14 +1,22 @@
 import type { Prediction } from "@/apis";
 import { usePredictionsQuery } from "@/queries/model_hooks";
 import { modelRouteAPI } from "@/routes/model";
+import { useNavigate } from "@tanstack/react-router";
+import clsx from "clsx";
 import { useTranslation } from "react-i18next";
+
+const styles = {
+  strategyLine: clsx("flex text-sm justify-between"),
+};
 
 export default function ModelOutput() {
   const { t } = useTranslation("model");
+  const navigate = useNavigate();
   const strategy = modelRouteAPI.useLoaderData({
     select: (loaderData) => loaderData.info.strategy,
   });
   const { data } = usePredictionsQuery("main");
+  // organize data into {signalDate: Prediction} object
   let signalDates: string[] = [];
   const organizedPredictions: Record<string, Prediction[]> = {};
   data?.forEach((prediction) => {
@@ -24,25 +32,26 @@ export default function ModelOutput() {
 
   return (
     <div className="w-64 divide-y divide-frame divide-dashed flex flex-col">
+      {/* strategy section */}
       <h2 className="py-1 text-sm text-center bg-accent-100">{t("info.strategy")}</h2>
       <div className="px-3 py-2 flex flex-col gap-1">
-        <div className="flex text-sm justify-between">
+        <div className={styles.strategyLine}>
           <p>{t("info.selections")}</p>
           <p>Top {strategy.topK}</p>
         </div>
-        <div className="flex text-sm justify-between">
+        <div className={styles.strategyLine}>
           <p>{t("info.buy")}</p>
           <p>
             T+{strategy.entryOffset} {t("info.open")}
           </p>
         </div>
-        <div className="flex text-sm justify-between">
+        <div className={styles.strategyLine}>
           <p>{t("info.sell")}</p>
           <p>
             T+{strategy.exitOffset} {t("info.open")}
           </p>
         </div>
-        <div className="flex text-sm justify-between">
+        <div className={styles.strategyLine}>
           <p>{t("info.hold")}</p>
           <p>
             {strategy.exitOffset - strategy.entryOffset} {t("info.days")}
@@ -52,10 +61,12 @@ export default function ModelOutput() {
           <p>{t("info.tFootNote")}</p>
         </div>
       </div>
+      {/* model signal section */}
       <h2 className="py-1 text-sm text-center bg-accent-100">{t("info.model_signal")}</h2>
       <div className="flex flex-col flex-1 overflow-auto divide-y divide-frame divide-dashed">
         {signalDates.map((date) => (
           <div key={`prediction-${date}`} className="px-4 py-2 flex flex-col gap-1">
+            {/* signal card */}
             <div className="text-xs font-semibold flex gap-3">
               <p className="text-price-down">
                 {t("info.buy")}: {organizedPredictions[date][0].entryDate}
@@ -72,7 +83,8 @@ export default function ModelOutput() {
               {organizedPredictions[date].map((prediction) => (
                 <div
                   key={`prediction-${date}-${prediction.instrument}`}
-                  className="flex w-full justify-between items-center text-sm"
+                  className="flex w-full justify-between items-center text-sm hover:underline hover:cursor-pointer"
+                  onClick={() => navigate({ to: `/stocks/${prediction.instrument}` })}
                 >
                   <p className="font-semibold">{prediction.instrument}</p>
                   <p>{(prediction.score * 100).toFixed(3)}</p>

@@ -8,6 +8,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { usePagination } from "@/hooks/usePagination";
 import Pagination from "@/components/ui/Pagination";
 import SearchIcon from "../icons/SearchIcon";
+import { useNavigate } from "@tanstack/react-router";
 
 const tableFields = [
   "date",
@@ -20,6 +21,7 @@ const tableFields = [
 
 export default function TradeHistory() {
   const { t } = useTranslation("model");
+  const navigate = useNavigate();
   const [currWindow, setCurrWindow] = useState<TradeHistoryWindowOpt>("30days");
   const [searchText, setSearchText] = useState<string>("");
   const timeoutRef = useRef<number>(null);
@@ -98,10 +100,15 @@ export default function TradeHistory() {
                       key={`trade-history-row-${i}-${field}`}
                       className={cn(
                         "flex-1 text-sm py-1",
+                        field === "instrument" && "hover:cursor-pointer hover:underline",
                         (field === "instrument" || field === "side") && "font-semibold",
                         field === "side" &&
                           (record[field] === "sell" ? "text-blue" : "text-price-down"),
                       )}
+                      onClick={() =>
+                        field === "instrument" &&
+                        navigate({ to: `/stocks/${record.instrument}` })
+                      }
                     >
                       {field === "price" ? record[field].toFixed(2) : record[field]}
                     </td>
