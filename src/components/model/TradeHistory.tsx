@@ -72,10 +72,10 @@ export default function TradeHistory() {
           ))}
         </Selections>
       </Header>
-      <Content className="w-full flex-1 h-full overflow-y-auto">
+      <Content className="flex-1 h-full overflow-y-auto">
         <Table className="w-full">
           <THead className="h-fit">
-            <TRow className="w-full flex items-center text-center py-1.5">
+            <TRow className="flex items-center text-center py-1.5">
               {tableFields.map((field) => (
                 <td key={`trade-history-${field}`} className="flex-1 text-xs">
                   {t(`table.${field}`)}
@@ -83,17 +83,12 @@ export default function TradeHistory() {
               ))}
             </TRow>
           </THead>
-          <TBody
-            className={cn(
-              "divide-y divide-frame/70 divide-dashed",
-              isLoading && "opacity-60",
-            )}
-          >
+          <TBody className={cn("divide-y divide-frame/70", isLoading && "opacity-60")}>
             {segment &&
               segment.map((record, i) => (
                 <TRow
                   key={`trade-history-row-${i}`}
-                  className="w-full flex items-center text-center"
+                  className="flex items-center text-center"
                 >
                   {tableFields.map((field) => (
                     <td

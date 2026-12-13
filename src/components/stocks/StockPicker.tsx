@@ -38,7 +38,7 @@ export default function StockPicker() {
 
   return (
     <div className="min-w-60 flex flex-col">
-      <div className="w-full flex items-center gap-1 border-frame px-2 border-b border-dashed h-10">
+      <div className="w-full flex items-center gap-1 px-2 h-10">
         <SearchIcon className="w-4 min-w-4 stroke-accent-500" />
         <input
           name={"stock search"}
@@ -55,7 +55,7 @@ export default function StockPicker() {
         className={cn(
           "px-1 transition-all duration-100",
           expand
-            ? "max-h-100 overflow-auto border-b border-frame border-dashed pt-2 pb-4"
+            ? "max-h-100 overflow-auto border-t border-frame border-dashed pt-2 pb-4"
             : "h-0",
         )}
       >
@@ -66,7 +66,7 @@ export default function StockPicker() {
               <button
                 key={`search-item-${item[0]}`}
                 className={cn(
-                  "w-full flex text-left py-1 hover:cursor-pointer hover:bg-accent-100 px-2.5 items-center",
+                  "w-full flex text-left py-1 hover:bg-accent-100 px-2.5 items-center",
                   item[0].toLowerCase() === currSymbol.toLowerCase() && "bg-accent-200",
                 )}
                 onMouseDown={(e) => {

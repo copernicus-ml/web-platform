@@ -53,10 +53,7 @@ export default function FeatureGroupSidebar() {
         <h2 className="text-sm">{t("ui.basicfeatures")}</h2>
       </div>
       <div className="relative flex-1 overflow-hidden">
-        <div
-          ref={sidebarRef}
-          className="h-full overflow-y-auto scrollbar-none scroll-smooth divide-y divide-frame divide-dashed last:rounded-b-md"
-        >
+        <div ref={sidebarRef} className="h-full overflow-y-auto scrollbar-none divide-y">
           {FeatureGroups.map((group) => (
             <FeatureGroupCard
               key={`sidebar-${group}`}

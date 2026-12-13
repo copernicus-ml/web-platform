@@ -110,7 +110,7 @@ export default function MarketTable({
             key={`tbody-row-${i}`}
             className={cn(
               "flex justify-between",
-              "border-b last:border-none border-dashed border-frame divide-x divide-frame hover:bg-accent-100",
+              "border-b last:border-none border-dashed border-frame divide-x hover:bg-accent-100",
             )}
           >
             {headers.map((key, j) => {

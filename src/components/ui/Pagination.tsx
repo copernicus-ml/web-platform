@@ -23,19 +23,17 @@ export default function Pagination({
   const getButtonStyle = (page?: number) =>
     cn(
       "w-6 h-6 leading-6",
-      page !== undefined &&
-        currPage !== page &&
-        "hover:cursor-pointer hover:bg-accent-100",
+      page !== undefined && currPage !== page && "hover:bg-accent-100",
       currPage === page ? "font-semibold text-primary" : "font-normal text-accent-400",
     );
 
   return (
     <div className="flex w-full items-center justify-center gap-3 h-9 transition-colors duration-100">
-      <button onClick={toPrevPage}>
+      <button onClick={toPrevPage} className={cn(currPage === 1 && "cursor-default")}>
         <Chevron
           className={cn(
             "-rotate-90 w-5 h-5",
-            currPage !== 1 && "hover:cursor-pointer hover:bg-accent-100",
+            currPage !== 1 && "hover:bg-accent-100",
             currPage === 1 && "text-accent-300",
           )}
         />
@@ -65,11 +63,14 @@ export default function Pagination({
           </button>
         )}
       </div>
-      <button onClick={toNextPage}>
+      <button
+        onClick={toNextPage}
+        className={cn(currPage === numPages && "cursor-default")}
+      >
         <Chevron
           className={cn(
             "rotate-90 w-5 h-5",
-            currPage !== numPages && "hover:cursor-pointer hover:bg-accent-100",
+            currPage !== numPages && "hover:bg-accent-100",
             currPage === numPages && "text-accent-300",
           )}
         />

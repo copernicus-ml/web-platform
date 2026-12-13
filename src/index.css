@@ -10,13 +10,16 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-variant-numeric: tabular-nums;
-
+  scroll-behavior: smooth;
   --max-width: 1920px;
 }
 
 @layer base {
   * {
-    @apply scrollbar-thin scrollbar-thumb-accent-200;
+    @apply scrollbar-thin scrollbar-thumb-accent-200 min-h-0 divide-frame divide-dashed min-w-0;
+  }
+  button:hover {
+    cursor: pointer;
   }
 
   @media (hover: hover) {

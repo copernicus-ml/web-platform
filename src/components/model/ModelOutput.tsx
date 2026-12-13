@@ -31,7 +31,7 @@ export default function ModelOutput() {
   signalDates = signalDates.sort((a, b) => b.localeCompare(a));
 
   return (
-    <div className="w-64 divide-y divide-frame divide-dashed flex flex-col">
+    <div className="w-64 divide-y flex flex-col">
       {/* strategy section */}
       <h2 className="py-1 text-sm text-center bg-accent-100">{t("info.strategy")}</h2>
       <div className="px-3 py-2 flex flex-col gap-1">
@@ -63,11 +63,11 @@ export default function ModelOutput() {
       </div>
       {/* model signal section */}
       <h2 className="py-1 text-sm text-center bg-accent-100">{t("info.model_signal")}</h2>
-      <div className="flex flex-col flex-1 overflow-auto divide-y divide-frame divide-dashed">
+      <div className="flex flex-col flex-1 overflow-auto divide-y">
         {signalDates.map((date) => (
           <div
             key={`prediction-${date}`}
-            className="px-4 py-2 flex flex-col gap-1 min-h-fit!"
+            className="px-4 py-2 flex flex-col gap-1 min-h-fit"
           >
             {/* signal card */}
             <div className="text-xs font-semibold flex gap-3">
@@ -79,14 +79,14 @@ export default function ModelOutput() {
               </p>
             </div>
             <div>
-              <div className="flex w-full justify-between items-center text-sm text-accent-400 pb-1">
+              <div className="flex justify-between items-center text-sm text-accent-400 pb-1">
                 <p>{t("table.instrument")}</p>
                 <p>{t("table.score")}</p>
               </div>
               {organizedPredictions[date].map((prediction) => (
                 <div
                   key={`prediction-${date}-${prediction.instrument}`}
-                  className="flex w-full justify-between items-center text-sm hover:underline hover:cursor-pointer"
+                  className="flex justify-between items-center text-sm hover:underline hover:cursor-pointer"
                   onClick={() => navigate({ to: `/stocks/${prediction.instrument}` })}
                 >
                   <p className="font-semibold">{prediction.instrument}</p>

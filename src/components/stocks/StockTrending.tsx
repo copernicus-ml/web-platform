@@ -49,7 +49,7 @@ export default function StockTrending({ currSymbol, selectStock }: StockTrending
   }, []);
 
   return (
-    <div className="flex flex-col flex-1">
+    <div className="flex flex-col flex-1 border-t border-frame border-dashed">
       <p className="text-center text-sm py-1 border-b border-dashed border-frame bg-accent-100">
         {t("ui.trending")}
       </p>
@@ -59,7 +59,7 @@ export default function StockTrending({ currSymbol, selectStock }: StockTrending
             <button
               key={`dayrunner-${runner.symbol}`}
               className={cn(
-                "flex w-full justify-between items-center text-sm py-1 px-2.5 hover:bg-accent-100 hover:cursor-pointer",
+                "flex w-full justify-between items-center text-sm py-1 px-2.5 hover:bg-accent-100",
                 currSymbol === runner.symbol && "bg-accent-200",
               )}
               onMouseDown={() => selectStock(runner.symbol)}
