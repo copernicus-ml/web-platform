@@ -1,10 +1,9 @@
 .Viewport {
   position: fixed;
   z-index: 1;
-  width: calc(100vw - 2rem);
-  max-width: 22.5rem;
+  width: 100vw;
   margin: 0 auto;
-  top: 1rem;
+  top: 0;
   right: 0;
   left: 0;
   bottom: auto;
@@ -113,7 +112,6 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.75rem;
   overflow: hidden;
   transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -127,8 +125,12 @@
 }
 
 .Text {
+  height: 2.5rem;
+  width: 100%;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
   min-width: 0;
   flex: 1;
 }

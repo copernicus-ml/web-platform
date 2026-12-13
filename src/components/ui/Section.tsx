@@ -4,13 +4,7 @@ type SectionProps = {} & React.ComponentPropsWithRef<"div">;
 
 function Section({ children, className, ...props }: SectionProps) {
   return (
-    <div
-      className={cn(
-        "w-full border-dashed divide-y divide-frame divide-dashed",
-        className,
-      )}
-      {...props}
-    >
+    <div className={cn("w-full border-dashed divide-y", className)} {...props}>
       {children}
     </div>
   );
@@ -43,7 +37,7 @@ function Selections({ children, className, ...props }: SelectionsProps) {
   return (
     <div
       className={cn(
-        "flex items-center text-sm divide-x divide-frame border-frame divide-dashed border-dashed overflow-hidden",
+        "flex items-center text-sm divide-x border-frame border-dashed overflow-hidden",
         className,
       )}
       {...props}

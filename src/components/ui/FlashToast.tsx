@@ -44,13 +44,15 @@ function ToastList() {
       key={toast.id}
       toast={toast}
       swipeDirection="up"
-      className={cn(toastStyles.Toast, "border rounded-md shadow-xl border-frame")}
+      className={cn(toastStyles.Toast, "shadow-xl")}
     >
       <Toast.Content className={toastStyles.Content}>
         <div
           className={cn(
             toastStyles.Text,
-            toast.type === "error" ? `text-price-down` : "text-primary",
+            toast.type === "error"
+              ? `bg-price-down text-background`
+              : "bg-background text-primary",
           )}
         >
           <Toast.Title className="text-sm font-bold" />

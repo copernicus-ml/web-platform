@@ -41,8 +41,8 @@ export default function LanguageSelector({
                 className={cn(
                   "px-4 py-1.5 w-full text-center focus:outline-0",
                   activeLanguage === langCode
-                    ? "font-bold"
-                    : "hover:cursor-pointer hover:bg-accent-200",
+                    ? "font-bold hover:cursor-default"
+                    : "hover:bg-accent-200",
                 )}
                 disabled={activeLanguage === langCode}
                 onClick={() => selectLanguage(langCode as AppLanguage)}

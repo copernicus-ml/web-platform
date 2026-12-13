@@ -41,7 +41,7 @@ function RootLayout() {
   const isLoading = useRouterState({ select: (state) => state.isLoading });
   if (publicPaths.has(pathname)) return <Outlet />;
   return (
-    <div className="w-full h-full flex flex-col items-center min-h-200 [&_div]:min-h-0">
+    <div className="w-full h-full flex flex-col items-center min-h-200">
       <Header />
       <div
         className={cn(
