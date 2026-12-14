@@ -6,6 +6,7 @@ import { defineConfig } from "vite";
 import { analyzer } from "vite-bundle-analyzer";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import { cloudflare } from "@cloudflare/vite-plugin";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -13,6 +14,7 @@ export default defineConfig({
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     react(),
     tailwindcss(),
+    cloudflare(),
     analyzer({ analyzerMode: "static" }),
   ],
   test: {
@@ -32,8 +34,10 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
-  css: {
-    devSourcemap: true,
+  dev: {
+    sourcemap: {
+      css: true,
+    },
   },
   server: {
     port: 5173,

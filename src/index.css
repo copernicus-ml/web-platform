@@ -149,3 +149,20 @@ code {
     transform: translateY(0);
   }
 }
+
+/* Sign in element */
+.cl-cardBox * {
+  border-radius: 0px;
+}
+
+.cl-cardBox {
+  box-shadow: none;
+}
+
+.cl-formButtonPrimary {
+  background-color: var(--color-primary);
+}
+
+.cl-footer {
+  display: none;
+}
