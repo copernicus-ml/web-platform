@@ -60,23 +60,11 @@ const ModelInfoSchema = z
     summary: input.summary,
   }));
 
-const BacktestRecordSchema = z
-  .object({
-    date: z.string(),
-    cash: z.float32(),
-    market_value: z.float32(),
-    equity: z.float32(),
-    transaction_cost: z.float32(),
-    net_return: z.float32(),
-    nav: z.float32(),
-    drawdown: z.float32(),
-  })
-  .transform(({ market_value, transaction_cost, net_return, ...input }) => ({
-    marketValue: market_value,
-    transactionCost: transaction_cost,
-    netReturn: net_return,
-    ...input,
-  }));
+const BacktestRecordSchema = z.object({
+  date: z.string(),
+  nav: z.float32(),
+  drawdown: z.float32(),
+});
 export type BacktestRecord = z.infer<typeof BacktestRecordSchema>;
 
 type ModelInfo = z.infer<typeof ModelInfoSchema>;
@@ -101,8 +89,6 @@ const BacktestTradeRecordSchema = z
     side: z.string(),
     quantity: z.float32(),
     price: z.float32(),
-    notional: z.float32(),
-    cost: z.float32(),
   })
   .transform(({ signal_date, ...input }) => ({
     signalDate: signal_date,
