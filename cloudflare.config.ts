@@ -7,6 +7,6 @@ export default defineConfig({
     observability: {
       enabled: true,
     },
-    // assets: { notFoundHandling: "single-page-application" },
+    assets: { notFoundHandling: "single-page-application" },
   },
 });
