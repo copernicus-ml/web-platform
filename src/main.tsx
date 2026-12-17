@@ -9,7 +9,7 @@ import FlashToast from "./components/ui/FlashToast.tsx";
 import { QueryClientProvider } from "@tanstack/react-query";
 
 function AppRouter() {
-  const { isLoaded, isSignedIn, getToken } = useAuth();
+  const { isLoaded, isSignedIn, getToken, signOut } = useAuth();
   useEffect(() => {
     if (isLoaded && !isSignedIn) router.invalidate();
   }, [isSignedIn, isLoaded]);
@@ -22,7 +22,7 @@ function AppRouter() {
       router={router}
       context={{
         queryClient: queryClient,
-        auth: { isSignedIn: Boolean(isSignedIn), getToken },
+        auth: { isSignedIn: Boolean(isSignedIn), getToken, signOut },
       }}
     />
   );

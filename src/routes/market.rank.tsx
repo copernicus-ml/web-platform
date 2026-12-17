@@ -1,7 +1,7 @@
 import { marketRankScopes, type IndustryPctChange, type StockPctChange } from "@/apis";
 import MarketRank from "@/components/market/MarketRank";
-import { addFlashToast } from "@/components/ui/FlashToast";
 import { industryPctChangeQuery, stockPctChangeQuery } from "@/queries/stock";
+import { handleLoaderError } from "@/router";
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
 import z from "zod";
 
@@ -36,12 +36,7 @@ export const Route = createFileRoute("/market/rank")({
       }
       return { rank };
     } catch (error) {
-      addFlashToast({
-        title: "Failed to get data",
-        description: String(error),
-        type: "error",
-        timeout: 3000,
-      });
+      throw handleLoaderError(context, error);
     }
   },
 });

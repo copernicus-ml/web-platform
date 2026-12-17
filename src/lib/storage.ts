@@ -2,7 +2,7 @@ import type { DataWindowOpt, FeatureGroupOpt } from "@/apis";
 import type { AppLanguage } from "@/i18n/i18n";
 
 const localStorageKey = "copernicus";
-const maxRecords = 10;
+const maxRecords = 3;
 
 type SearchRecord = {
   symbol: string;

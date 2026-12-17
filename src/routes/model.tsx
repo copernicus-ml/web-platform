@@ -2,11 +2,11 @@ import z from "zod";
 import { ModelTypeSchema } from "@/apis";
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
 import { backtestReportQuery, modelInfoQuery } from "@/queries/model";
-import { addFlashToast } from "@/components/ui/FlashToast";
 import ModelInfo from "@/components/model/ModelInfo";
 import BacktestReport from "@/components/model/BacktestReport";
 import TradeHistory from "@/components/model/TradeHistory";
 import ModelOutput from "@/components/model/ModelOutput";
+import { handleLoaderError } from "@/router";
 
 const ModelSearchSchema = z.object({
   type: ModelTypeSchema.catch("main"),
@@ -31,13 +31,7 @@ export const Route = createFileRoute("/model")({
       ]);
       return { info, report };
     } catch (error) {
-      addFlashToast({
-        title: "Failed to get data",
-        description: String(error),
-        type: "error",
-        timeout: 3000,
-      });
-      throw redirect({ to: "/stocks" }); // redirect to the stocks page
+      throw handleLoaderError(context, error);
     }
   },
   component: ModelDashboard,

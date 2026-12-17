@@ -6,7 +6,7 @@ const flashToastManager = Toast.createToastManager();
 export const addFlashToast = ({
   title,
   description,
-  timeout = 2000,
+  timeout = 3000,
   type = "normal",
 }: {
   title: string;
