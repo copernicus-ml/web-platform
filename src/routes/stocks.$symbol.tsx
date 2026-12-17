@@ -12,8 +12,8 @@ import PriceSection from "@/components/stocks/PriceSection";
 import FeaturesSection from "@/components/stocks/FeaturesSection";
 import FeatureGroupSidebar from "@/components/stocks/FeatureGroupSidebar";
 import { addSearchHistory } from "@/lib/storage";
-import { addFlashToast } from "@/components/ui/FlashToast";
 import StockPicker from "@stocks/StockPicker";
+import { handleLoaderError } from "@/router";
 
 const searchSchema = z.object({
   window: z.enum(dataWindows).catch("60D"),
@@ -49,13 +49,7 @@ export const Route = createFileRoute("/stocks/$symbol")({
       addSearchHistory(params.symbol, deps.window, deps.group);
       return { info, list, prices, features };
     } catch (error) {
-      addFlashToast({
-        title: "Failed to get data",
-        description: String(error),
-        type: "error",
-        timeout: 3000,
-      });
-      throw redirect({ to: "/stocks" });
+      throw handleLoaderError(context, error);
     }
   },
   component: StocksDashboard,

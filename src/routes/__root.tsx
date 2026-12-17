@@ -14,6 +14,7 @@ export type AppRouterContext = {
   auth: {
     isSignedIn: boolean;
     getToken: () => Promise<string | null>;
+    signOut: (signOutCallback?: () => void | Promise<void>) => Promise<void>;
   };
 };
 

@@ -15,8 +15,8 @@ export const processResponse = async <T>(
   if (!response.ok) {
     const errorData = (await response.json()) as DataServiceError;
     const errorMessage =
-      errorData.error.message ||
-      `Failed to fetch stocks pct changes. Status ${response.status}`;
+      (errorData.error.message || "failed to get response.") +
+      `, status ${response.status}`;
     throw new Error(errorMessage);
   }
   const responseData = await response.json();

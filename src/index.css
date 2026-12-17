@@ -151,7 +151,10 @@ code {
 }
 
 /* Sign in element */
-.cl-cardBox * {
+.cl-cardBox,
+.cl-formButtonPrimary,
+.cl-lastAuthenticationStrategyBadge,
+.cl-formFieldInput {
   border-radius: 0px;
 }
 
