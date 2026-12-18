@@ -7,6 +7,12 @@ const localeModules = import.meta.glob("./locales/*/*.json");
 
 export const supportedLanguages = ["zh-Hans", "en"] as const;
 export type AppLanguage = (typeof supportedLanguages)[number];
+export const DEFAULT_LANGUAGE: AppLanguage = "en";
+
+export const languageList: Record<AppLanguage, string> = {
+  en: "English",
+  "zh-Hans": "简体中文",
+};
 
 const updateDocumentLanguage = (language: string) => {
   document.documentElement.lang = language;
@@ -14,7 +20,7 @@ const updateDocumentLanguage = (language: string) => {
 
 i18n.on("languageChanged", updateDocumentLanguage);
 
-let appLanguage = "en";
+let appLanguage: AppLanguage = DEFAULT_LANGUAGE;
 const preference = readPreference();
 if (!preference || !preference.language) {
   setLanguagePreference(appLanguage);

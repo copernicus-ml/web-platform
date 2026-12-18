@@ -1,4 +1,4 @@
-import type { AppLanguage } from "@/i18n/i18n";
+import { languageList, type AppLanguage } from "@/i18n/i18n";
 import { setLanguagePreference } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 import { Content, Portal, Root, Trigger } from "@radix-ui/react-popover";
@@ -10,11 +10,6 @@ const styles = {
   content: clsx(
     "origin-top flex flex-col gap-3 mt-1 z-2 bg-background shadow-[0_2px_5px] shadow-accent-300 px-1 py-1 data-[state=open]:animate-[slideUp_100ms_ease-out]",
   ),
-};
-
-const languageList: Record<AppLanguage, string> = {
-  en: "English",
-  "zh-Hans": "简体中文",
 };
 
 export default function LanguageSelector({

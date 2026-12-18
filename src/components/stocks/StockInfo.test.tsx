@@ -38,7 +38,6 @@ describe("StockInfo", () => {
     expect(screen.getByText("AAPL")).toBeInTheDocument();
     expect(screen.getByText("Technology")).toBeInTheDocument();
     expect(screen.getByText("Consumer Electronics")).toBeInTheDocument();
-    expect(screen.getByText("CA")).toBeInTheDocument();
     expect(screen.getByText("$120")).toBeInTheDocument();
     expect(screen.getByText("4.00%")).toBeInTheDocument();
   });

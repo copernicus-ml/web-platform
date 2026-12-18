@@ -154,10 +154,15 @@ code {
 .cl-cardBox,
 .cl-formButtonPrimary,
 .cl-lastAuthenticationStrategyBadge,
-.cl-formFieldInput {
+.cl-formFieldInput,
+.cl-socialButtonsIconButton,
+.cl-socialButtonsBlockButton {
   border-radius: 0px;
 }
 
+.cl-card {
+  padding: 1.5rem 2rem;
+}
 .cl-cardBox {
   box-shadow: none;
 }
