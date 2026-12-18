@@ -17,6 +17,24 @@ export default defineConfig({
     cloudflare(),
     analyzer({ analyzerMode: "static" }),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: "clerk-localization",
+              test: "/node_modules[\\/]@clerk/localizations/",
+            },
+            {
+              name: "ui-providers",
+              test: "/node_modules[\\/]@(?:radix-ui|base-ui)/",
+            },
+          ],
+        },
+      },
+    },
+  },
   test: {
     globals: true,
     environment: "jsdom",
