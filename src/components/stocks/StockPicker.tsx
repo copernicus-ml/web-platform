@@ -37,7 +37,13 @@ export default function StockPicker() {
   };
 
   return (
-    <div className="min-w-60 flex flex-col">
+    <div
+      className={cn(
+        "absolute top-0 left-0 min-w-60 flex flex-col transition-all duration-100",
+        "-translate-x-full bg-background",
+        "lg:static lg:translate-x-0",
+      )}
+    >
       <div className="w-full flex items-center gap-1 px-2 h-10">
         <SearchIcon className="w-4 min-w-4 stroke-accent-500" />
         <input

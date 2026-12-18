@@ -27,17 +27,19 @@ export default function PlotLegend({
     <div className="hover:bg-accent-100 hover:cursor-pointer hover:transition-colors hover:duration-100">
       <div
         id={legendId}
-        className={"select-none flex gap-1 items-center text-[13px] px-4"}
+        className={
+          "select-none flex gap-1 items-center text-xs md:text-[calc(var(--text-xs)+1px)] px-1 md:px-4"
+        }
         onClick={onClick}
       >
         <div
-          className="w-2 h-2 rounded-full"
+          className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full"
           style={{
             background: legendColor,
             opacity: legendOpacity,
           }}
         />
-        <div className="flex gap-2 align-super">
+        <div className="flex gap-1 md:gap-2 align-super">
           <p style={{ color: legendColor, opacity: legendOpacity }}>{label}</p>
           {value !== undefined && (
             <p id={valueId} className="text-primary">

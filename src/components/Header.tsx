@@ -22,11 +22,11 @@ export default function Header() {
   const location = useLocation();
   const path = location.pathname;
   return (
-    <div className="w-full flex items-center justify-center h-11 border-b border-frame border-dashed">
+    <div className="w-full flex items-center justify-center md:h-11 h-10 border-b border-frame border-dashed">
       <div className="max-w-(--max-width) flex justify-between w-full h-full px-4 gap-10">
         <div className="h-full flex items-center gap-2">
           <img src="/favicon.svg" className="py-1 w-7 min-w-7" />
-          <h2 className="font-bold text-lg">Copernicus</h2>
+          <h2 className="font-bold text-lg hidden sm:block">Copernicus</h2>
         </div>
         <div className="flex-1 flex h-full items-center gap-1 text-accent-500 text-sm">
           {routes.map((route) => (
@@ -34,7 +34,7 @@ export default function Header() {
               key={`header-${route.label}`}
               to={route.target}
               className={cn(
-                "px-3 py-2 rounded-sm hover:bg-background hover:cursor-pointer hover:text-primary",
+                "px-2 md:px-3 py-2 rounded-sm hover:bg-background hover:cursor-pointer hover:text-primary",
                 "transition-colors duration-100",
                 path.startsWith(route.target) && "font-bold text-primary",
               )}

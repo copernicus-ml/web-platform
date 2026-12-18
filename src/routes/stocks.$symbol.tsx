@@ -59,11 +59,11 @@ export const stockRouteAPI = getRouteApi("/stocks/$symbol");
 
 function StocksDashboard() {
   return (
-    <div className="w-full h-full flex divide-x">
+    <div className="relative w-full h-full flex divide-x overflow-x-hidden">
       <StockPicker />
       <div className="w-full h-full flex flex-col justify-center divide-y">
         <StockInfo />
-        <div className="flex-1 flex divide-x">
+        <div className="relative flex-1 flex md:divide-x">
           <div className="w-full flex-1 flex flex-col divide-y pb-2">
             <PriceSection className="flex flex-col flex-3" />
             <FeaturesSection className="flex flex-col flex-2" />

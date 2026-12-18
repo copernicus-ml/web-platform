@@ -16,7 +16,7 @@ export default function YAxis({
   labelFormatter,
 }: YAxisProps) {
   return (
-    <g fontSize={12} className="select-none">
+    <g className="select-none text-xs">
       {y.ticks(6).map((tick) => (
         <g key={`stock-${tick}`}>
           <line

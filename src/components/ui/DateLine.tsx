@@ -24,7 +24,7 @@ export default function DateLine({ height, dateGroupId, dayId, monthId }: DateLi
       <g
         id={dateGroupId}
         transform={`translate(0 ${height - marginBottom})`}
-        fontSize={12}
+        className="text-xs"
       >
         <rect
           x={-18}

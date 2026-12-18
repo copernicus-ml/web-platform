@@ -48,8 +48,8 @@ export default function PriceChart({ ...props }: PriceChartProps) {
         <PriceValues
           className={cn(tightLayout && "border-t border-frame border-dashed")}
         />
-        <div className="flex gap-6 w-full justify-end">
-          <Selections className="border-l border-r">
+        <div className="flex gap-6 w-full justify-between sm:justify-end">
+          <Selections className="md:border-l border-r">
             {priceChartTypes.map((currType) => (
               <Button
                 key={`selector-button-${currType}`}
