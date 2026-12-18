@@ -48,8 +48,15 @@ export default function FeatureGroupSidebar() {
   }, []);
 
   return (
-    <div className="w-full h-full flex flex-col max-w-60">
-      <div className="h-10 flex justify-center items-center border-b border-frame border-dashed">
+    <div
+      className={cn(
+        "absolute top-0 right-0 w-full h-full flex flex-col max-w-60 bg-background",
+        "transition-transform duration-100",
+        "translate-x-full",
+        "md:static md:translate-x-0",
+      )}
+    >
+      <div className="h-8 flex justify-center items-center border-b border-frame border-dashed">
         <h2 className="text-sm">{t("ui.basicfeatures")}</h2>
       </div>
       <div className="relative flex-1 overflow-hidden">

@@ -64,8 +64,7 @@ export default function StockDataIndicators({
             y={0}
             dy={"0.33em"}
             textAnchor="middle"
-            fontSize={12}
-            className="fill-background"
+            className="fill-background text-xs"
           >
             {prices.at(-1)?.close}
           </text>

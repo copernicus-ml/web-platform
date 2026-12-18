@@ -25,7 +25,7 @@ export default function PriceValues({
       <div
         id={priceElementIds.valuesPctRect}
         className={cn(
-          "h-full w-30 font-bold text-white flex items-center justify-center",
+          "h-full w-20 md:w-30 font-bold text-white flex items-center justify-center",
           isUp ? "bg-price-up" : "bg-price-down",
         )}
       >
@@ -38,7 +38,7 @@ export default function PriceValues({
         return (
           <div
             key={item.id}
-            className="flex justify-center items-center text-xs gap-1 w-14"
+            className="flex justify-center items-center text-xs gap-1 w-12 md:w-14"
           >
             <p className="text-accent-400">{item.label}</p>
             <p id={item.id}>{val}</p>
