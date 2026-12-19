@@ -24,6 +24,7 @@ const priceElementIds = {
   valuesPctRect: "price-pct-rect",
   valuesCurrGroup: "price-curr-group",
   valuesCurrRect: "price-curr-rect",
+  valuesCurrLine: "price-curr-line",
   valuesCurrVal: "price-curr-val",
   volumeBarGroup: "price-vol_group",
   volumeLegend: "price-vol-legend",
@@ -67,6 +68,9 @@ const updateHoverValueTag = (
   currPriceGroup
     .select("rect")
     .attr("fill", currClose >= beginClose ? priceColors.up : priceColors.down);
+  currPriceGroup
+    .select("line")
+    .attr("stroke", currClose >= beginClose ? priceColors.up : priceColors.down);
   currPriceGroup.select("text").text(`${currClose.toFixed(2)}`);
 };
 

@@ -16,6 +16,7 @@ type StockDataIndicatorsProps = {
 export default function StockDataIndicators({
   prices,
   chartType,
+  width,
   height,
   y,
 }: StockDataIndicatorsProps) {
@@ -48,15 +49,23 @@ export default function StockDataIndicators({
         id={priceElementIds.valuesCurrGroup}
         transform={`translate(0, ${y(prices.at(-1)?.close || 0)})`}
       >
-        <g transform={`translate(${plotSizeConfig.yLabelAnchor - 48}, 0)`}>
+        <g transform={`translate(${plotSizeConfig.yLabelAnchor - 38}, 0)`}>
           <rect
-            id={priceElementIds.valuesCurrRect}
+            // id={priceElementIds.valuesCurrRect}
             x={0}
             y={-10}
             width={48}
             height={20}
             rx={svgConfig.rectCorner}
             fill={isUp ? priceColors.up : priceColors.down}
+          />
+          <line
+            // id={priceElementIds.valuesCurrLine}
+            x1={48}
+            x2={width}
+            strokeWidth={svgConfig.strokeWidthThin}
+            stroke={isUp ? priceColors.up : priceColors.down}
+            strokeDasharray={svgConfig.dotDasharray}
           />
           <text
             id={priceElementIds.valuesCurrVal}

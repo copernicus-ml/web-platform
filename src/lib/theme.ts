@@ -17,18 +17,29 @@ const animationConfig = {
 };
 
 export const plotSizeConfig = {
-  marginTop: 15,
-  marginRight: 20,
-  marginBottom: 45,
-  marginLeft: 60,
-  yLabelAnchor: 50,
+  marginTop: 5,
+  marginRight: 15,
+  marginBottom: 43,
+  marginLeft: 45,
+  yLabelAnchor: 40,
 };
 
+// backup
+// export const plotSizeConfig = {
+//   marginTop: 15,
+//   marginRight: 20,
+//   marginBottom: 45,
+//   marginLeft: 60,
+//   yLabelAnchor: 50,
+// };
+
 const svgConfig = {
+  strokeWidthThin: 1.0,
   strokeWidth: 1.3,
   strokeWidthThick: 1.7,
   opacity: 0.7,
   strokeDasharray: "10 4",
+  dotDasharray: "2 4",
   markStrokeWidth: 1.3,
   markStrokeDasharray: "6 4",
   shadeOpacity: 0.15,

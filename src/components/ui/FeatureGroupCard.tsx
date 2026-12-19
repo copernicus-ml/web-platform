@@ -30,7 +30,12 @@ export default function FeatureGroupCard({
       >
         {t(`featureGroupName.${featureGroup}`)}
       </h2>
-      <div className="flex-1 leading-tight text-xs opacity-40 overflow-clip space-y-2">
+      <div
+        className={cn(
+          "flex-1 leading-tight text-xs text-accent-400 overflow-clip space-y-2",
+          active && "text-accent-500",
+        )}
+      >
         <p> {t(`featureGroupBrief.${featureGroup}`)}</p>
         {active && <p>{t(`featureGroupDescription.${featureGroup}`)}</p>}
       </div>
