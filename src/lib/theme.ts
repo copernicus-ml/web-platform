@@ -16,7 +16,7 @@ const animationConfig = {
   duration: 50,
 };
 
-const plotSizeConfig = {
+export const plotSizeConfig = {
   marginTop: 15,
   marginRight: 20,
   marginBottom: 45,
@@ -37,11 +37,4 @@ const svgConfig = {
   rectCorner: 0,
 };
 
-export {
-  markColor,
-  priceColors,
-  animationConfig,
-  plotSizeConfig,
-  svgConfig,
-  colorPalette,
-};
+export { markColor, priceColors, animationConfig, svgConfig, colorPalette };

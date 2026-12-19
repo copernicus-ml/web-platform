@@ -50,13 +50,14 @@ export default function TradeHistory() {
 
   return (
     <Section className="flex-1 flex flex-col h-full overflow-hidden">
-      <Header className="justify-between h-7">
-        <div className="flex pl-3 items-center gap-2 border-r border-frame border-dashed h-full">
+      <Header className="justify-end min-h-7 flex-wrap-reverse md:justify-between">
+        <div className="flex pl-3 items-center gap-2 border-t md:border-r md:border-t-0 border-frame border-dashed h-7 w-full md:w-fit">
           <SearchIcon className="stroke-accent-400 w-4 h-4" />
           <input
             onChange={(e) => lazyUpdateSearchText(e.target.value)}
-            placeholder="search by symbol"
-            className="text-sm focus-visible:outline-none"
+            placeholder={t("table.searchPlaceholder")}
+            // put 16px (the minimum font size) to avoid ios safari auto zoom
+            className="text-[16px] placeholder:text-sm md:text-sm focus-visible:outline-none"
           />
         </div>
         <Selections className="border-l border-frame border-dashed">
@@ -72,8 +73,8 @@ export default function TradeHistory() {
           ))}
         </Selections>
       </Header>
-      <Content className="flex-1 h-full overflow-y-auto">
-        <Table className="w-full">
+      <Content className="flex-1 h-full overflow-y-auto overflow-x-auto">
+        <Table className="w-full min-w-110">
           <THead className="h-fit">
             <TRow className="flex items-center text-center py-1.5">
               {tableFields.map((field) => (

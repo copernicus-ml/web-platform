@@ -37,6 +37,7 @@ export default function NavTrend({ width, height }: NavTrendProps) {
 
   // calculate plots' dimensions
   const { marginLeft, marginRight, marginBottom, marginTop } = plotSizeConfig;
+
   const { strokeWidthThick, markStrokeDasharray, markStrokeWidth } = svgConfig;
   const plotSplitY = (height - marginBottom) * plotsRatio;
   const navDomain = [marginTop, plotSplitY];

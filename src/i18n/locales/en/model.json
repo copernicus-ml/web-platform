@@ -38,6 +38,7 @@
     "30days": "30D",
     "60days": "60D",
     "120days": "120D",
-    "all": "All"
+    "all": "All",
+    "searchPlaceholder": "search by symbol"
   }
 }
