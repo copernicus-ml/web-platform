@@ -47,6 +47,10 @@ vi.mock("@stocks/StockPicker", () => ({
   toggleStockPicker: () => {},
 }));
 
+vi.mock("@/components/model/ModelOutput", () => ({
+  toggleModelOutput: () => {},
+}));
+
 describe("Header", () => {
   beforeEach(() => {
     vi.clearAllMocks();

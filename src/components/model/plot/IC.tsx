@@ -1,7 +1,7 @@
 import { addFlashToast } from "@/components/ui/FlashToast";
 import XAxis from "@/components/ui/XAxis";
 import YAxis from "@/components/ui/YAxis";
-import { getXScaleAndLabel, getYScale } from "@/lib/d3-utils";
+import { getXScaleAndLabel, getXTickNumber, getYScale } from "@/lib/d3-utils";
 import { plotSizeConfig, priceColors } from "@/lib/theme";
 import { useBacktestMetricsQuery } from "@/queries/model_hooks";
 import { modelRouteAPI } from "@/routes/model";
@@ -62,7 +62,13 @@ export default function IC({ width, height }: ICProps) {
     ic.push(d.ic);
     rankIC.push(d.rankIC);
   });
-  const [x, xLabels] = getXScaleAndLabel(dates, marginLeft, width - marginRight);
+  const numXTicks = getXTickNumber(width);
+  const [x, xLabels] = getXScaleAndLabel(
+    dates,
+    marginLeft,
+    width - marginRight,
+    numXTicks,
+  );
   const y = getYScale([...ic, ...rankIC, 0], height - marginBottom, marginTop);
 
   return (

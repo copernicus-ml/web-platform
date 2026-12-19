@@ -158,8 +158,8 @@ export const getXScaleAndLabel = (
   vals: string[],
   startPos: number,
   endPos: number,
-  padding: number = 0.2,
   numTicks: number = 30,
+  padding: number = 0.2,
 ): [d3.ScaleBand<string>, string[]] => {
   const x = d3.scaleBand(vals, [startPos, endPos]).paddingInner(padding);
   const xSteps = Math.floor(vals.length / numTicks);

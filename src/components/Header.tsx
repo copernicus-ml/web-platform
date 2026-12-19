@@ -8,6 +8,7 @@ import clsx from "clsx";
 import Panel from "./icons/Panel";
 import { toggleFeatureSidebar } from "@stocks/FeatureGroupSidebar";
 import { toggleStockPicker } from "@stocks/StockPicker";
+import { toggleModelOutput } from "./model/ModelOutput";
 
 const routes = [
   { path: "model", label: "Model", target: "/model" },
@@ -16,8 +17,10 @@ const routes = [
 ];
 
 const getLeftPanelOptions = (path: string) => {
-  const show = path.startsWith("/stock");
-  const toggleFunc = toggleStockPicker;
+  const show = path.startsWith("/stock") || path.startsWith("/model");
+  let toggleFunc = undefined;
+  if (path.startsWith("/stock")) toggleFunc = toggleStockPicker;
+  if (path.startsWith("/model")) toggleFunc = toggleModelOutput;
   return { show, toggleFunc };
 };
 

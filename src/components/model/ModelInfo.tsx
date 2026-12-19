@@ -15,9 +15,11 @@ export default function ModelInfo() {
   const { info } = modelRouteAPI.useLoaderData();
   return (
     <div className="divide-y">
-      <div className="flex h-17 px-4 items-center w-full justify-between">
-        <div className="flex flex-col">
-          <h1 className="text-xl font-semibold">{t(`info.${info.experiment}`)}</h1>
+      <div className="flex flex-col gap-2 md:gap-0 sm:flex-row min-h-17 px-4 items-center w-full justify-between py-2 md:py-0">
+        <div className="flex flex-col md:items-start items-center">
+          <h1 className="text-lg md:text-xl font-semibold">
+            {t(`info.${info.experiment}`)}
+          </h1>
           <p className="text-xs text-accent-500">
             {t(`info.run_id`)}: {info.trainRunID}
           </p>
@@ -26,12 +28,12 @@ export default function ModelInfo() {
           {statFields.map((field) => (
             <div
               key={`model-info-${field}`}
-              className="flex flex-col justify-center items-center w-26 h-full"
+              className="flex flex-col justify-center items-center w-22 md:w-26 h-full"
             >
-              <p className="text-xs text-accent-400">{t(`info.${field}`)}</p>
+              <p className="text-xs text-accent-400 text-nowrap">{t(`info.${field}`)}</p>
               <h2
                 className={cn(
-                  "text-xl font-semibold",
+                  "text-lg md:text-xl font-semibold",
                   info.summary[field] > 0 ? "text-price-up" : "text-price-down",
                   field === "anualizedVolatility" && "text-accent-500",
                 )}

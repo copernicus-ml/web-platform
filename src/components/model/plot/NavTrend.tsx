@@ -2,7 +2,13 @@ import { colorPalette, plotSizeConfig, priceColors, svgConfig } from "@/lib/them
 import { modelRouteAPI } from "@/routes/model";
 import XAxis from "@/components/ui/XAxis";
 import YAxis from "@/components/ui/YAxis";
-import { getArea, getPath, getXScaleAndLabel, getYScale } from "@/lib/d3-utils";
+import {
+  getArea,
+  getPath,
+  getXScaleAndLabel,
+  getXTickNumber,
+  getYScale,
+} from "@/lib/d3-utils";
 import { backtestIDs, getNavHoverFn, getNavLeaveFn, modelPlotIDs } from "./interaction";
 import DateLine from "@/components/ui/DateLine";
 import PlotLegend from "@/components/ui/PlotLegend";
@@ -46,7 +52,14 @@ export default function NavTrend({ width, height }: NavTrendProps) {
   });
 
   // create plot elements
-  const [x, xLabels] = getXScaleAndLabel(dates, marginLeft, width - marginRight);
+
+  const numXTicks = getXTickNumber(width);
+  const [x, xLabels] = getXScaleAndLabel(
+    dates,
+    marginLeft,
+    width - marginRight,
+    numXTicks,
+  );
   const navY = getYScale(navValues, navDomain[1], navDomain[0]);
   const drawdownY = getYScale(drawdownValues, drawdownDomain[1], drawdownDomain[0]);
   const navPath = getPath(dates, navValues, x, navY);
