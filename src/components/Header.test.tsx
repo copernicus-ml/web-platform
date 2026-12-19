@@ -39,6 +39,14 @@ vi.mock("@/components/LanguageSelector", () => ({
   ),
 }));
 
+vi.mock("@stocks/FeatureGroupSidebar", () => ({
+  toggleFeatureSidebar: () => {},
+}));
+
+vi.mock("@stocks/StockPicker", () => ({
+  toggleStockPicker: () => {},
+}));
+
 describe("Header", () => {
   beforeEach(() => {
     vi.clearAllMocks();

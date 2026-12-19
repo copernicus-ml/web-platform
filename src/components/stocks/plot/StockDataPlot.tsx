@@ -28,20 +28,15 @@ import KDJLowHigh from "@stocks/plot/kdj/KDJLowHigh";
 import CCITpPlot from "@stocks/plot/cci/CCITpPlot";
 import { stockRouteAPI } from "@/routes/stocks.$symbol";
 import type { PriceChartType } from "@/components/stocks/shared";
+import { getXTickNumber } from "@/lib/d3-utils";
 
 type StockDataPlotProps = {
   chartType: PriceChartType;
   width: number;
   height: number;
-  maxXTickNum?: number;
 };
 
-export default function StockDataPlot({
-  chartType,
-  width,
-  height,
-  maxXTickNum = 30,
-}: StockDataPlotProps) {
+export default function StockDataPlot({ chartType, width, height }: StockDataPlotProps) {
   const plotConfig = useAtomValue(plotConfigAtom);
   const { prices, features } = stockRouteAPI.useLoaderData({
     select: (loaderData) => loaderData,
@@ -60,7 +55,9 @@ export default function StockDataPlot({
       [marginLeft, width - marginRight],
     )
     .paddingInner(0.2);
-  const xSteps = Math.floor(prices.length / maxXTickNum);
+
+  const tickNumber = getXTickNumber(width);
+  const xSteps = Math.floor(prices.length / tickNumber);
   const xLabels = prices
     .filter((_, i) => (prices.length - 1 - i) % xSteps == 0)
     .map((d) => d.date);

@@ -39,7 +39,7 @@ export default function PlotLegend({
             opacity: legendOpacity,
           }}
         />
-        <div className="flex gap-1 md:gap-2 align-super">
+        <div className="flex gap-1 md:gap-2 items-center">
           <p style={{ color: legendColor, opacity: legendOpacity }}>{label}</p>
           {value !== undefined && (
             <p id={valueId} className="text-primary">

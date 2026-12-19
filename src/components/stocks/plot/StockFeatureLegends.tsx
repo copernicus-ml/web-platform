@@ -97,7 +97,7 @@ export default function StockFeatureLegends({
     }
   };
   return (
-    <div className="w-full flex gap-1 justify-center items-center py-1 h-6">
+    <div className="w-full flex flex-wrap gap-1 justify-center items-center py-1 h-6">
       {getLegends()}
     </div>
   );
