@@ -8,8 +8,8 @@ export default function ExitIcon({ ...props }: React.SVGProps<SVGSVGElement>) {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
       {...props}
     >
       <path d="m16 17 5-5-5-5" />

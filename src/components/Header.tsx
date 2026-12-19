@@ -5,12 +5,27 @@ import { cn } from "@/lib/utils";
 import LanguageSelector from "@/components/LanguageSelector";
 import Languages from "@/components/icons/Languages";
 import clsx from "clsx";
+import Panel from "./icons/Panel";
+import { toggleFeatureSidebar } from "@stocks/FeatureGroupSidebar";
+import { toggleStockPicker } from "@stocks/StockPicker";
 
 const routes = [
   { path: "model", label: "Model", target: "/model" },
   { path: "stocks", label: "Stocks", target: "/stocks" },
   { path: "market", label: "Market", target: "/market" },
 ];
+
+const getLeftPanelOptions = (path: string) => {
+  const show = path.startsWith("/stock");
+  const toggleFunc = toggleStockPicker;
+  return { show, toggleFunc };
+};
+
+const getRightPanelOptions = (path: string) => {
+  const show = path.startsWith("/stock");
+  const toggleFunc = toggleFeatureSidebar;
+  return { show, toggleFunc };
+};
 
 const styles = {
   headerIcon: clsx(
@@ -21,20 +36,29 @@ const styles = {
 export default function Header() {
   const location = useLocation();
   const path = location.pathname;
+  const { show: showLeftPanelControl, toggleFunc: leftControlFn } =
+    getLeftPanelOptions(path);
+  const { show: showRightPanelControl, toggleFunc: rightControlFn } =
+    getRightPanelOptions(path);
   return (
-    <div className="w-full flex items-center justify-center md:h-11 h-10 border-b border-frame border-dashed">
-      <div className="max-w-(--max-width) flex justify-between w-full h-full px-4 gap-10">
+    <div className="max-w-(--max-width) w-full flex items-center justify-center md:h-11 h-10 border-b border-frame border-dashed px-4 gap-3">
+      {showLeftPanelControl && (
+        <button className={"lg:hidden block"} onClick={leftControlFn}>
+          <Panel className={cn(styles.headerIcon, "rotate-180")} />
+        </button>
+      )}
+      <div className=" flex justify-between items-center w-full h-full sm:gap-10">
         <div className="h-full flex items-center gap-2">
           <img src="/favicon.svg" className="py-1 w-7 min-w-7" />
           <h2 className="font-bold text-lg hidden sm:block">Copernicus</h2>
         </div>
-        <div className="flex-1 flex h-full items-center gap-1 text-accent-500 text-sm">
+        <div className="flex-1 flex h-full items-center justify-center sm:justify-start gap-1 text-accent-500 text-sm">
           {routes.map((route) => (
             <Link
               key={`header-${route.label}`}
               to={route.target}
               className={cn(
-                "px-2 md:px-3 py-2 rounded-sm hover:bg-background hover:cursor-pointer hover:text-primary",
+                "px-2 md:px-3 rounded-sm hover:bg-background hover:cursor-pointer hover:text-primary",
                 "transition-colors duration-100",
                 path.startsWith(route.target) && "font-bold text-primary",
               )}
@@ -52,6 +76,11 @@ export default function Header() {
           </SignOutButton>
         </div>
       </div>
+      {showRightPanelControl && (
+        <button className={"md:hidden block"} onClick={rightControlFn}>
+          <Panel className={styles.headerIcon} />
+        </button>
+      )}
     </div>
   );
 }

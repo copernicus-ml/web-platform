@@ -31,6 +31,7 @@ import KDJCorePlot from "@stocks/plot/kdj/KDJCorePlot";
 import CCICorePlot from "@stocks/plot/cci/CCICorePlot";
 import VolatilityFeaturesPlot from "@stocks/plot/volatility/VolatilityFeaturesPlot";
 import { stockRouteAPI } from "@/routes/stocks.$symbol";
+import { getXTickNumber } from "@/lib/d3-utils";
 
 type StockFeaturePlotProps = {
   width: number;
@@ -45,7 +46,6 @@ export default function StockFeaturePlot({
   featureGroup,
   featureSubPlot,
   height,
-  maxXTickNum = 30,
 }: StockFeaturePlotProps) {
   const { marginRight, marginBottom, marginLeft } = plotSizeConfig;
   const { referenceHeight } = useAtomValue(plotConfigAtom);
@@ -58,7 +58,9 @@ export default function StockFeaturePlot({
       [marginLeft, width - marginRight],
     )
     .paddingInner(0.2);
-  const xSteps = Math.floor(features.length / maxXTickNum);
+
+  const tickNumber = getXTickNumber(width);
+  const xSteps = Math.floor(features.length / tickNumber);
   const xLabels = features
     .filter((_, i) => (features.length - 1 - i) % xSteps == 0)
     .map((d) => d.date);

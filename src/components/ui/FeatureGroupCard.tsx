@@ -17,7 +17,7 @@ export default function FeatureGroupCard({
   return (
     <div
       className={cn(
-        "hover:cursor-pointer hover:bg-accent-200 px-3 py-4 transition-all duration-100 flex flex-col gap-1",
+        "hover:cursor-pointer hover:bg-accent-200 px-2.5 lg:px-3 py-3 transition-all duration-100 flex flex-col gap-1",
         active && "bg-accent-200",
       )}
       onClick={onClick}

@@ -167,6 +167,14 @@ export const getXScaleAndLabel = (
   return [x, labels];
 };
 
+export const getXTickNumber = (width: number) => {
+  if (width <= 512) return 14;
+  if (width <= 640) return 16;
+  if (width <= 896) return 22;
+  if (width <= 1024) return 30;
+  return 34;
+};
+
 export {
   updateCirclePos,
   updateCircleOpacity,

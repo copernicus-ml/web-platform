@@ -10,8 +10,8 @@ export default function CandleIcon({ ...props }: React.SVGProps<SVGSVGElement>) 
       fill="none"
       stroke="currentColor"
       strokeWidth="1.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
       {...props}
     >
       <path d="M7 7v4" />

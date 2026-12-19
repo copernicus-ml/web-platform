@@ -77,9 +77,9 @@
     "cci": "CCI"
   },
   "featureName": {
-    "ma5Bias": "5日均线偏离",
-    "ma20Bias": "20日均线偏离",
-    "ma60Bias": "60日均线偏离",
+    "ma5Bias": "5日偏离",
+    "ma20Bias": "20日偏离",
+    "ma60Bias": "60日偏离",
     "return5d": "5日收益率",
     "return20d": "20日收益率",
     "return60d": "60日收益率",
