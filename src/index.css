@@ -11,7 +11,7 @@
   -moz-osx-font-smoothing: grayscale;
   font-variant-numeric: tabular-nums;
   scroll-behavior: smooth;
-  --max-width: 1920px;
+  --max-width: 1740px;
 }
 
 @layer base {

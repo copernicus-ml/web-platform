@@ -14,7 +14,7 @@ export default function ModelInfo() {
   const { t } = useTranslation("model");
   const { info } = modelRouteAPI.useLoaderData();
   return (
-    <div className="divide-y">
+    <div className="sm:divide-y">
       <div className="flex flex-col gap-2 md:gap-0 sm:flex-row min-h-17 px-4 items-center w-full justify-between py-2 md:py-0">
         <div className="flex flex-col md:items-start items-center">
           <h1 className="text-lg md:text-xl font-semibold">
@@ -44,7 +44,7 @@ export default function ModelInfo() {
           ))}
         </div>
       </div>
-      <div className="flex text-xs px-4 items-center divide-x">
+      <div className="sm:flex text-xs px-4 items-center divide-x hidden">
         {segmentFields.map((field) => (
           <div
             key={`info-segment-${field}`}

@@ -44,13 +44,13 @@ export default function Header() {
   const { show: showRightPanelControl, toggleFunc: rightControlFn } =
     getRightPanelOptions(path);
   return (
-    <div className="max-w-(--max-width) w-full flex items-center justify-center md:h-11 h-10 border-b border-frame border-dashed px-4 gap-3">
+    <div className="w-full flex items-center justify-center md:h-11 h-10 border-b border-frame border-dashed gap-3 px-4">
       {showLeftPanelControl && (
         <button className={"lg:hidden block"} onClick={leftControlFn}>
           <Panel className={cn(styles.headerIcon, "rotate-180")} />
         </button>
       )}
-      <div className=" flex justify-between items-center w-full h-full sm:gap-10">
+      <div className="max-w-(--max-width) flex justify-between items-center w-full h-full sm:gap-10 md:px-4 ">
         <div className="h-full flex items-center gap-2">
           <img src="/favicon.svg" className="py-1 w-7 min-w-7" />
           <h2 className="font-bold text-lg hidden sm:block">Copernicus</h2>

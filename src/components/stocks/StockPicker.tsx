@@ -68,7 +68,7 @@ export default function StockPicker() {
             onChange={updateKeyword}
             onFocus={() => setExpand(true)}
             onBlur={() => setExpand(false)}
-            className="py-1 px-2 focus-visible:outline-0 text-sm flex-1"
+            className="py-1 px-2 focus-visible:outline-0 text-[16px] placeholder:text-sm md:text-sm flex-1"
             autoComplete="off"
             placeholder={t(`ui.searchPlaceholder`)}
           />
