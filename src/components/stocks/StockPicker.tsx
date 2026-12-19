@@ -55,7 +55,7 @@ export default function StockPicker() {
       <div
         id={STOCK_PICKER_ID}
         className={cn(
-          "absolute peer top-0 left-0 h-full min-w-60 flex flex-col transition-all duration-100",
+          "absolute peer top-0 left-0 h-full min-w-60 flex flex-col transition-transform duration-100",
           "-translate-x-full bg-background z-30 lg:static lg:translate-x-0 lg:data-[visible=true]:shadow-none",
           "data-[visible=true]:translate-x-0 data-[visible=true]:shadow-2xl",
         )}

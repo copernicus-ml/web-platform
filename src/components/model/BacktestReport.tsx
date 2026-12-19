@@ -33,14 +33,14 @@ export default function BacktestReport() {
         )}
         <Selections className="border-l border-frame border-dashed">
           <Button
-            className="min-w-20"
+            className="md:min-w-20 min-w-16"
             onClick={() => setCurrPlot("nav")}
             active={currPlot === "nav"}
           >
             {t("plot.nav")}
           </Button>
           <Button
-            className="min-w-24"
+            className="md:min-w-20 min-w-16"
             onClick={() => setCurrPlot("ic")}
             active={currPlot === "ic"}
           >
