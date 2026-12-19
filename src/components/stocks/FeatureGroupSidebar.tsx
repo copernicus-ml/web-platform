@@ -72,7 +72,7 @@ export default function FeatureGroupSidebar() {
         )}
         id={FEATURE_SIDEBAR_ID}
       >
-        <div className="h-8 flex justify-center items-center border-b border-frame border-dashed">
+        <div className="h-8 flex justify-center items-center border-b border-frame bg-accent-100 border-dashed">
           <h2 className="text-sm">{t("ui.basicfeatures")}</h2>
         </div>
         <div className="relative flex-1 overflow-hidden">

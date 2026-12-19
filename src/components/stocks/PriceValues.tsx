@@ -26,8 +26,8 @@ export default function PriceValues({
         id={priceElementIds.valuesPctRect}
         className={cn(
           "h-full w-20 md:w-30 font-bold text-white flex items-center justify-center",
-          isUp ? "bg-price-up" : "bg-price-down",
         )}
+        style={{ background: isUp ? "var(--color-price-up)" : "var(--color-price-down)" }}
       >
         <p id={priceElementIds.valuesPctChange}>{priceChange}</p>
       </div>

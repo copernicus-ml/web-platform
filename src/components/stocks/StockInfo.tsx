@@ -33,8 +33,8 @@ export default function StockInfo() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-4 text-sm text-accent-400">
-              {/* <p>{data.headquarters}</p> */}
+            <div className="flex items-center gap-4 text-sm text-accent-500">
+              <p className="xl:block hidden">{data.headquarters}</p>
               <p>{data.sector}</p>
               <p>{data.subIndustry}</p>
             </div>
