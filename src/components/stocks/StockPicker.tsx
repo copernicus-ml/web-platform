@@ -109,7 +109,7 @@ export default function StockPicker() {
         <StockTrending currSymbol={currSymbol} selectStock={selectStock} />
       </div>
       <div
-        className="absolute z-20 left-0 top-0 w-full h-full hidden peer-data-[visible=true]:block md:peer-data-[visible=true]:hidden backdrop-blur-[2px]"
+        className="absolute z-20 left-0 top-0 w-full h-full hidden peer-data-[visible=true]:block lg:peer-data-[visible=true]:hidden backdrop-blur-[2px]"
         onClick={hideStockPicker}
       />
     </>
