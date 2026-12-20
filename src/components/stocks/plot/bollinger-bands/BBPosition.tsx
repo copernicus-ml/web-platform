@@ -11,7 +11,6 @@ export default function BBPosition({
   x,
   y,
 }: SubplotProps<"bollingerbands">) {
-  if (y === undefined) return <></>;
   const { strokeWidth } = svgConfig;
   const path = getPaths<"bollingerbands">(features, [positionFeature], x, y)[
     positionFeature
