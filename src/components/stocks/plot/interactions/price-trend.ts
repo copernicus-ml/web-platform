@@ -40,11 +40,6 @@ const updatePriceDateLine = (show: boolean, date?: string, xPos?: number) => {
   updateDateLine(indicatorGroup, indicatorDay, indicatorMonth, show, date, xPos);
 };
 
-const updatePriceValueLine = (show: boolean, displayValue?: string, yPos?: number) => {
-  const { indicatorValueGroup } = priceElementIds;
-  updateValueLine(indicatorValueGroup, show, displayValue, yPos);
-};
-
 // update stock display values (V, L, H, C, O)
 const updateDisplayValues = (StockPrice: StockPrice, priceChangePct: string) => {
   const { close, open, high, low, volume } = StockPrice;
@@ -69,34 +64,42 @@ const updateVolumeLegend = (StockPrice: StockPrice) => {
 
 const updatePriceTrendIndicators = ({
   prices,
-  pointerY,
+  pointerYPos,
   xIdx,
   x,
-  y,
+  priceY,
   onPricePlot = false,
 }: {
   prices: StockPrice[];
-  pointerY: number;
+  pointerYPos: number;
   xIdx: number;
   x: d3.ScaleBand<string>;
-  y: d3.ScaleLinear<number, number>;
+  priceY: d3.ScaleLinear<number, number>;
   onPricePlot: boolean;
 }) => {
-  const indicatorGroup = d3.select(`#${priceElementIds.indicatorGroup}`);
-  indicatorGroup.attr("opacity", 1);
   const { date, close } = prices[xIdx];
+  d3.select(`#${priceElementIds.indicatorGroup}`).attr("opacity", 1);
   d3.select(`#${priceElementIds.valuesPctRect}`).style(
     "background",
     close >= prices[0].close ? priceColors.up : priceColors.down,
   );
   const xPos = (x(date) ?? 0) + x.bandwidth() / 2;
-  const yPos = y(close) ?? 0;
+  const yPos = priceY(close) ?? 0;
   updateCirclePos(priceElementIds.indicatorPoint, duration, 0, yPos);
   updatePriceDateLine(true, date, xPos);
   updateDisplayValues(prices[xIdx], computePriceChange(prices.at(0)!.close, close));
   updateVolumeLegend(prices[xIdx]);
   if (onPricePlot) {
-    updatePriceValueLine(true, y.invert(pointerY).toFixed(2), pointerY);
+    const safePointerY = Math.max(
+      Math.min(pointerYPos, priceY.range()[0]),
+      priceY.range()[1],
+    );
+    updateValueLine(
+      priceElementIds.indicatorValueGroup,
+      true,
+      priceY.invert(safePointerY).toFixed(2),
+      safePointerY,
+    );
   }
 };
 
@@ -109,7 +112,7 @@ const resetPriceTrendIndicators = ({ prices }: { prices: StockPrice[] }) => {
     close >= prices[0].close ? priceColors.up : priceColors.down,
   );
   updatePriceDateLine(false);
-  updatePriceValueLine(false);
+  updateValueLine(priceElementIds.indicatorValueGroup, false);
   updateDisplayValues(lastestStock, computePriceChange(prices.at(0)!.close, close));
   updateVolumeLegend(lastestStock);
 };

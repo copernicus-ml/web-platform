@@ -1,5 +1,4 @@
 import * as d3 from "d3";
-import { useAtomValue } from "jotai";
 import type {
   BollingerBandsFeature,
   CCIFeature,
@@ -8,7 +7,6 @@ import type {
   MACDFeature,
   PriceMomentumFeature,
 } from "@/apis";
-import { plotConfigAtom } from "@/atoms/plot";
 import XAxis from "@/components/ui/XAxis";
 import YAxis from "@/components/ui/YAxis";
 import TrendLine from "@stocks/plot/StockTrendLine";
@@ -28,7 +26,7 @@ import KDJLowHigh from "@stocks/plot/kdj/KDJLowHigh";
 import CCITpPlot from "@stocks/plot/cci/CCITpPlot";
 import { stockRouteAPI } from "@/routes/stocks.$symbol";
 import type { PriceChartType } from "@/components/stocks/shared";
-import { getXTickNumber } from "@/lib/d3-utils";
+import { getXTickNumber, getYScale } from "@/lib/d3-utils";
 
 type StockDataPlotProps = {
   chartType: PriceChartType;
@@ -37,7 +35,6 @@ type StockDataPlotProps = {
 };
 
 export default function StockDataPlot({ chartType, width, height }: StockDataPlotProps) {
-  const plotConfig = useAtomValue(plotConfigAtom);
   const { prices, features } = stockRouteAPI.useLoaderData({
     select: (loaderData) => loaderData,
   });
@@ -61,23 +58,22 @@ export default function StockDataPlot({ chartType, width, height }: StockDataPlo
   const xLabels = prices
     .filter((_, i) => (prices.length - 1 - i) % xSteps == 0)
     .map((d) => d.date);
-  // y-axis mapper
-  const yMax = d3.max(prices, (d) => d.high) ?? 1;
-  const yMin = d3.min(prices, (d) => d.low) ?? 0;
-  const yPadding = (yMax - yMin) * 0.05 || 1;
-  const y = d3.scaleLinear(
-    [yMin - yPadding, yMax + yPadding],
-    [height - marginBottom, marginTop],
-  );
+  // price plot y-axis mapper
+  const priceValues = prices.reduce((acc, price) => {
+    acc.push(price.high);
+    acc.push(price.low);
+    return acc;
+  }, [] as number[]);
+  const y = getYScale(priceValues, height - marginBottom, marginTop);
 
   // controls hover-based indicators
   const onPointerMove = getHoverPlotFn({
     prices,
     features,
     featureGroup,
-    width,
-    referenceHeight: plotConfig.referenceHeight,
-    onPricePlot: true,
+    x,
+    priceY: y,
+    currPlot: "price",
   });
 
   const onPointerLeave = getLeavePlotFn({

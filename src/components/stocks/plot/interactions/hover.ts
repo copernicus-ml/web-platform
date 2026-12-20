@@ -15,6 +15,7 @@ import type {
   CCIFeature,
   VolatilityFeature,
 } from "@/apis";
+import { plotSizeConfig } from "@/lib/theme";
 import { updatePriceTrendIndicators, resetPriceTrendIndicators } from "./price-trend";
 import {
   updateFeatureTrendIndicators,
@@ -24,7 +25,6 @@ import {
   updatePriceMomentumIndicators,
   resetPriceMomentumIndicators,
 } from "@stocks/plot/interactions/price-momentum";
-import { plotSizeConfig } from "@/lib/theme";
 import {
   resetMarketActivityIndicators,
   updateMarketActivityIndicators,
@@ -55,56 +55,43 @@ const getHoverPlotFn = <G extends FeatureGroupOpt>({
   prices,
   features,
   featureGroup,
-  width,
-  referenceHeight,
-  onPricePlot = false,
+  x,
+  priceY,
+  featureY,
+  currPlot,
 }: {
   prices: StockPrice[] | undefined;
   features: FeatureByGroup[G][] | undefined;
   featureGroup: FeatureGroupOpt;
-  width: number;
-  referenceHeight: number;
-  onPricePlot?: boolean;
+  x: d3.ScaleBand<string>;
+  priceY: d3.ScaleLinear<number, number>;
+  featureY?: d3.ScaleLinear<number, number>;
+  currPlot: "price" | "feature";
 }) => {
   if (!prices) return;
-  const { marginBottom, marginTop, marginLeft, marginRight } = plotSizeConfig;
-  // x-axis mapper
-  const x = d3
-    .scaleBand(
-      prices.map((d) => d.date),
-      [marginLeft, width - marginRight],
-    )
-    .paddingInner(0.2);
-  // y-axis mapper
-  const yMax = d3.max(prices, (d) => d.high) ?? 1;
-  const yMin = d3.min(prices, (d) => d.low) ?? 0;
-  const yPadding = (yMax - yMin) * 0.05 || 1;
-  const y = d3.scaleLinear(
-    [yMin - yPadding, yMax + yPadding],
-    [referenceHeight - marginBottom, marginTop],
-  );
+  const { marginLeft } = plotSizeConfig;
 
   return (event: React.PointerEvent<SVGSVGElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const pointerX = event.clientX - rect.x - marginLeft;
-    const pointerY = Math.max(
-      Math.min(event.clientY - rect.y, y.range()[0]),
-      y.range()[1],
-    );
+    const pointerYPos = event.clientY - rect.y;
     let xIdx = Math.floor(pointerX / x.step());
     xIdx = Math.max(Math.min(xIdx, prices.length - 1), 0);
     updatePriceTrendIndicators({
       prices,
-      pointerY,
+      pointerYPos,
       xIdx,
       x,
-      y,
-      onPricePlot,
+      priceY,
+      onPricePlot: currPlot === "price",
     });
     updateFeatureTrendIndicators({
       prices,
       xIdx,
       x,
+      featureY,
+      pointerYPos,
+      onFeaturePlot: currPlot === "feature",
     });
     if (!features) return;
     switch (featureGroup) {
@@ -113,7 +100,7 @@ const getHoverPlotFn = <G extends FeatureGroupOpt>({
           xIdx,
           features: features as PriceMomentumFeature[],
           x,
-          y,
+          priceY,
         });
         break;
       case "volumemomentum":
@@ -137,22 +124,27 @@ const getHoverPlotFn = <G extends FeatureGroupOpt>({
         });
         break;
       case "macd":
-        updateMACDIndicators({ xIdx, features: features as MACDFeature[], x, y });
+        updateMACDIndicators({ xIdx, features: features as MACDFeature[], x, priceY });
         break;
       case "bollingerbands":
-        updateBBIndicators({ xIdx, features: features as BollingerBandsFeature[], x, y });
+        updateBBIndicators({
+          xIdx,
+          features: features as BollingerBandsFeature[],
+          x,
+          priceY,
+        });
         break;
       case "dema":
-        updateDEMAIndicators({ xIdx, features: features as DEMAFeature[], x, y });
+        updateDEMAIndicators({ xIdx, features: features as DEMAFeature[], x, priceY });
         break;
       case "rsi":
         updateRSIIndicators({ features: features as RSIFeature[], xIdx });
         break;
       case "kdj":
-        updateKDJIndicators({ features: features as KDJFeature[], xIdx, x, y });
+        updateKDJIndicators({ features: features as KDJFeature[], xIdx, x, priceY });
         break;
       case "cci":
-        updateCCIIndicators({ features: features as CCIFeature[], xIdx, x, y });
+        updateCCIIndicators({ features: features as CCIFeature[], xIdx, x, priceY });
         break;
     }
   };
