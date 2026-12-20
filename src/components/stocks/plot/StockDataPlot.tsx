@@ -77,14 +77,13 @@ export default function StockDataPlot({ chartType, width, height }: StockDataPlo
     featureGroup,
     width,
     referenceHeight: plotConfig.referenceHeight,
+    onPricePlot: true,
   });
 
   const onPointerLeave = getLeavePlotFn({
     prices,
     features,
     featureGroup,
-    width,
-    referenceHeight: plotConfig.referenceHeight,
   });
 
   const getFeaturesPlot = () => {

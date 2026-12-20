@@ -1,12 +1,13 @@
 import * as d3 from "d3";
 import { animationConfig, plotSizeConfig } from "@/lib/theme";
-import { digitToPercent, getMonthName, parseDate } from "@/lib/utils";
+import { digitToPercent } from "@/lib/utils";
 import {
   toggleElement,
   toggleLegend,
   updateCirclePos,
   updateTextValue,
 } from "@/lib/d3-utils";
+import { updateDateLine } from "@/components/ui/DateLine";
 
 export const modelPlotIDs = {
   indicatorGroup: "model-indicator-group",
@@ -54,7 +55,7 @@ export const getNavHoverFn = (
     );
     const date = dates[xIdx];
     const xPos = x(date)! + x.bandwidth() / 2;
-    updateDateLine(true, date, xPos);
+    updateModelDateLine(true, date, xPos);
     updateCirclePos(backtestIDs.navCircleID, duration, 0, navY(navValues[xIdx]));
     updateCirclePos(
       backtestIDs.drawdownCircleID,
@@ -72,7 +73,7 @@ export const getNavHoverFn = (
 
 export const getNavLeaveFn = (lastNavValue: number, lastDrawdownValue: number) => {
   return () => {
-    updateDateLine(false);
+    updateModelDateLine(false);
     updateTextValue(backtestIDs.navLegendTextID, lastNavValue.toFixed(2));
     updateTextValue(backtestIDs.drawdownLegendTextID, digitToPercent(lastDrawdownValue));
   };
@@ -94,7 +95,7 @@ export const getICHoverFn = (
     );
     const date = dates[xIdx];
     const xPos = x(date)! + x.bandwidth() / 2;
-    updateDateLine(true, date, xPos);
+    updateModelDateLine(true, date, xPos);
     updateTextValue(icIDs.icLegendTextID, icValues[xIdx].toFixed(2));
     updateTextValue(icIDs.rankICLegendTextID, rankICValues[xIdx].toFixed(2));
   };
@@ -102,7 +103,7 @@ export const getICHoverFn = (
 
 export const getICLeaveFn = (lastICValue: number, lastRankICValue: number) => {
   return () => {
-    updateDateLine(false);
+    updateModelDateLine(false);
     updateTextValue(icIDs.icLegendTextID, lastICValue.toFixed(2));
     updateTextValue(icIDs.rankICLegendTextID, lastRankICValue.toFixed(2));
   };
@@ -116,21 +117,7 @@ export const onLegendClick = (element: "ic" | "rankic") => {
 };
 
 // update the vertical date line
-const updateDateLine = (show: boolean, date?: string, xPos?: number) => {
-  const { duration } = animationConfig;
-  const { indicatorDateGroup, indicatorGroup, indicatorDay, indicatorMonth } =
-    modelPlotIDs;
-  d3.select(`#${indicatorGroup}`).attr("opacity", show ? 1 : 0);
-  if (!show || !date) return;
-  const dateElements = parseDate(date);
-  // update line position
-  d3.select(`#${indicatorGroup}`)
-    .transition()
-    .duration(duration)
-    .ease(d3.easeLinear)
-    .attr("transform", `translate(${xPos} 0)`);
-  // update date value
-  const dateGroup = d3.select(`#${indicatorDateGroup}`);
-  dateGroup.select(`#${indicatorDay}`).text(dateElements[2]);
-  dateGroup.select(`#${indicatorMonth}`).text(getMonthName(dateElements[1]));
+const updateModelDateLine = (show: boolean, date?: string, xPos?: number) => {
+  const { indicatorGroup, indicatorDay, indicatorMonth } = modelPlotIDs;
+  updateDateLine(indicatorGroup, indicatorDay, indicatorMonth, show, date, xPos);
 };

@@ -32,6 +32,8 @@ import CCICorePlot from "@stocks/plot/cci/CCICorePlot";
 import VolatilityFeaturesPlot from "@stocks/plot/volatility/VolatilityFeaturesPlot";
 import { stockRouteAPI } from "@/routes/stocks.$symbol";
 import { getXTickNumber } from "@/lib/d3-utils";
+import ValueLine from "@/components/ui/ValueLine";
+import { featureElementIds } from "./interactions/feature-trend";
 
 type StockFeaturePlotProps = {
   width: number;
@@ -77,8 +79,6 @@ export default function StockFeaturePlot({
     prices,
     features,
     featureGroup,
-    width,
-    referenceHeight,
   });
 
   const getFeaturePlot = () => {
@@ -204,6 +204,12 @@ export default function StockFeaturePlot({
       <XAxis labels={xLabels} x={x} xPos={0} yPos={height - marginBottom} />
       {getFeaturePlot()}
       <StockFeatureIndicators height={height} />
+      <ValueLine
+        yPos={0}
+        width={width}
+        groupID={featureElementIds.indicatorValueGroup}
+        value=""
+      />
     </svg>
   );
 }

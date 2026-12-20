@@ -57,12 +57,14 @@ const getHoverPlotFn = <G extends FeatureGroupOpt>({
   featureGroup,
   width,
   referenceHeight,
+  onPricePlot = false,
 }: {
   prices: StockPrice[] | undefined;
   features: FeatureByGroup[G][] | undefined;
   featureGroup: FeatureGroupOpt;
   width: number;
   referenceHeight: number;
+  onPricePlot?: boolean;
 }) => {
   if (!prices) return;
   const { marginBottom, marginTop, marginLeft, marginRight } = plotSizeConfig;
@@ -84,19 +86,20 @@ const getHoverPlotFn = <G extends FeatureGroupOpt>({
 
   return (event: React.PointerEvent<SVGSVGElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
-    const pointerPos = event.clientX - rect.x - marginLeft;
-    let xIdx = Math.floor(pointerPos / x.step());
+    const pointerX = event.clientX - rect.x - marginLeft;
+    const pointerY = Math.max(
+      Math.min(event.clientY - rect.y, y.range()[0]),
+      y.range()[1],
+    );
+    let xIdx = Math.floor(pointerX / x.step());
     xIdx = Math.max(Math.min(xIdx, prices.length - 1), 0);
     updatePriceTrendIndicators({
       prices,
-      pointerPos,
+      pointerY,
       xIdx,
-      width,
-      height: referenceHeight,
-      marginRight,
-      marginBottom,
       x,
       y,
+      onPricePlot,
     });
     updateFeatureTrendIndicators({
       prices,
@@ -159,27 +162,14 @@ const getLeavePlotFn = <G extends FeatureGroupOpt>({
   prices,
   features,
   featureGroup,
-  width,
-  referenceHeight,
 }: {
   prices: StockPrice[] | undefined;
   features: FeatureByGroup[G][] | undefined;
   featureGroup: FeatureGroupOpt;
-  width: number;
-  referenceHeight: number;
 }) => {
-  const { marginRight, marginBottom, marginTop } = plotSizeConfig;
   if (!prices) return;
-  // y-axis mapper
-  const yMax = d3.max(prices, (d) => d.high) ?? 1;
-  const yMin = d3.min(prices, (d) => d.low) ?? 0;
-  const yPadding = (yMax - yMin) * 0.05 || 1;
-  const y = d3.scaleLinear(
-    [yMin - yPadding, yMax + yPadding],
-    [referenceHeight - marginBottom, marginTop],
-  );
   return () => {
-    resetPriceTrendIndicators({ prices, width, marginRight, y });
+    resetPriceTrendIndicators({ prices });
     resetFeatureTrendIndicators();
     if (!features) return;
     switch (featureGroup) {
