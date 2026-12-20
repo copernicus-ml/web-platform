@@ -7,13 +7,15 @@ type StockFeatureIndicatorsProps = {
 
 export default function StockFeatureIndicators({ height }: StockFeatureIndicatorsProps) {
   return (
-    <g id={featureElementIds.indicatorGroup} opacity={0}>
-      <DateLine
-        height={height}
-        dateGroupId={featureElementIds.indicatorDateGroup}
-        dayId={featureElementIds.indicatorDay}
-        monthId={featureElementIds.indicatorMonth}
-      />
-    </g>
+    <>
+      <g id={featureElementIds.indicatorGroup} opacity={0}>
+        <DateLine
+          height={height}
+          dateGroupId={featureElementIds.indicatorDateGroup}
+          dayId={featureElementIds.indicatorDay}
+          monthId={featureElementIds.indicatorMonth}
+        />
+      </g>
+    </>
   );
 }

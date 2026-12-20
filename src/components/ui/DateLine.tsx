@@ -1,4 +1,6 @@
-import { plotSizeConfig, svgConfig } from "@/lib/theme";
+import * as d3 from "d3";
+import { animationConfig, plotSizeConfig, svgConfig } from "@/lib/theme";
+import { getMonthName, parseDate } from "@/lib/utils";
 
 type DateLineProps = {
   height: number;
@@ -17,7 +19,7 @@ export default function DateLine({ height, dateGroupId, dayId, monthId }: DateLi
         x2={0}
         y1={marginTop}
         y2={height - marginBottom}
-        strokeDasharray={"6 4"}
+        strokeDasharray={svgConfig.markStrokeDasharray}
         className="stroke-accent-500"
       />
       {/* Date indicators */}
@@ -53,3 +55,28 @@ export default function DateLine({ height, dateGroupId, dayId, monthId }: DateLi
     </>
   );
 }
+
+export const updateDateLine = (
+  indicatorGroupID: string,
+  dayGroupID: string,
+  monthGroupID: string,
+  show: boolean,
+  date?: string,
+  xPos?: number,
+) => {
+  const { duration } = animationConfig;
+  const group = d3.select(`#${indicatorGroupID}`);
+  if (group.empty()) return;
+  group.attr("opacity", show ? 1 : 0);
+  if (!show || !date) return;
+  const dateElements = parseDate(date);
+  // update line position
+  group
+    .transition()
+    .duration(duration)
+    .ease(d3.easeLinear)
+    .attr("transform", `translate(${xPos} 0)`);
+  // update date value
+  group.select(`#${dayGroupID}`).text(dateElements[2]);
+  group.select(`#${monthGroupID}`).text(getMonthName(dateElements[1]));
+};

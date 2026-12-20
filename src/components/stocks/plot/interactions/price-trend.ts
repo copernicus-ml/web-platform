@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import { parseVolume, computePriceChange, parseDate, getMonthName } from "@/lib/utils";
+import { parseVolume, computePriceChange } from "@/lib/utils";
 import type { StockPrice } from "@/apis";
 import { animationConfig, priceColors } from "@/lib/theme";
 import {
@@ -8,6 +8,8 @@ import {
   updateCirclePos,
   updateTextValue,
 } from "@/lib/d3-utils";
+import { updateDateLine } from "@/components/ui/DateLine";
+import { updateValueLine } from "@/components/ui/ValueLine";
 
 const priceElementIds = {
   indicatorGroup: "price-indicator-group",
@@ -15,6 +17,7 @@ const priceElementIds = {
   indicatorDateGroup: "price-indicator-date",
   indicatorDay: "price-indicator-day",
   indicatorMonth: "price-indicator-month",
+  indicatorValueGroup: "price-indicator-value-group",
   valuesOpen: "price-values-open",
   valuesClose: "price-values-close",
   valuesHigh: "price-values-high",
@@ -23,55 +26,23 @@ const priceElementIds = {
   valuesPctChange: "price-pct-change",
   valuesPctRect: "price-pct-rect",
   valuesCurrGroup: "price-curr-group",
-  valuesCurrRect: "price-curr-rect",
-  valuesCurrLine: "price-curr-line",
   valuesCurrVal: "price-curr-val",
   volumeBarGroup: "price-vol_group",
   volumeLegend: "price-vol-legend",
   volumeLegendValue: "price-vol-legend-val",
 };
 
+const { duration } = animationConfig;
+
 // update the vertical date line
-const updateDateLine = (show: boolean, date?: string, xPos?: number) => {
-  const { duration } = animationConfig;
-  const { indicatorDateGroup, indicatorGroup, indicatorDay, indicatorMonth } =
-    priceElementIds;
-  d3.select(`#${indicatorGroup}`).attr("opacity", show ? 1 : 0);
-  if (!show || !date) return;
-  const dateElements = parseDate(date);
-  // update line position
-  d3.select(`#${indicatorGroup}`)
-    .transition()
-    .duration(duration)
-    .ease(d3.easeLinear)
-    .attr("transform", `translate(${xPos} 0)`);
-  // update date value
-  const dateGroup = d3.select(`#${indicatorDateGroup}`);
-  dateGroup.select(`#${indicatorDay}`).text(dateElements[2]);
-  dateGroup.select(`#${indicatorMonth}`).text(getMonthName(dateElements[1]));
+const updatePriceDateLine = (show: boolean, date?: string, xPos?: number) => {
+  const { indicatorGroup, indicatorDay, indicatorMonth } = priceElementIds;
+  updateDateLine(indicatorGroup, indicatorDay, indicatorMonth, show, date, xPos);
 };
 
-// update hover tag's position, value, and color (tag on Y axis)
-const updateHoverValueTag = (
-  stock: StockPrice[],
-  xIdx: number,
-  y: d3.ScaleLinear<number, number>,
-) => {
-  const currClose = stock.at(xIdx)!["close"];
-  const beginClose = stock.at(0)!["close"];
-  const currPriceGroup = d3
-    .transition()
-    .duration(50)
-    .ease(d3.easeLinear)
-    .select(`#${priceElementIds.valuesCurrGroup}`)
-    .attr("transform", `translate(0 ${y(currClose)})`);
-  currPriceGroup
-    .select("rect")
-    .attr("fill", currClose >= beginClose ? priceColors.up : priceColors.down);
-  currPriceGroup
-    .select("line")
-    .attr("stroke", currClose >= beginClose ? priceColors.up : priceColors.down);
-  currPriceGroup.select("text").text(`${currClose.toFixed(2)}`);
+const updatePriceValueLine = (show: boolean, displayValue?: string, yPos?: number) => {
+  const { indicatorValueGroup } = priceElementIds;
+  updateValueLine(indicatorValueGroup, show, displayValue, yPos);
 };
 
 // update stock display values (V, L, H, C, O)
@@ -98,22 +69,20 @@ const updateVolumeLegend = (StockPrice: StockPrice) => {
 
 const updatePriceTrendIndicators = ({
   prices,
+  pointerY,
   xIdx,
   x,
   y,
+  onPricePlot = false,
 }: {
   prices: StockPrice[];
-  pointerPos: number;
+  pointerY: number;
   xIdx: number;
-  width: number;
-  height: number;
-  marginRight: number;
-  marginBottom: number;
   x: d3.ScaleBand<string>;
   y: d3.ScaleLinear<number, number>;
+  onPricePlot: boolean;
 }) => {
   const indicatorGroup = d3.select(`#${priceElementIds.indicatorGroup}`);
-  const { duration } = animationConfig;
   indicatorGroup.attr("opacity", 1);
   const { date, close } = prices[xIdx];
   d3.select(`#${priceElementIds.valuesPctRect}`).style(
@@ -123,21 +92,15 @@ const updatePriceTrendIndicators = ({
   const xPos = (x(date) ?? 0) + x.bandwidth() / 2;
   const yPos = y(close) ?? 0;
   updateCirclePos(priceElementIds.indicatorPoint, duration, 0, yPos);
-  updateDateLine(true, date, xPos);
+  updatePriceDateLine(true, date, xPos);
   updateDisplayValues(prices[xIdx], computePriceChange(prices.at(0)!.close, close));
-  updateHoverValueTag(prices, xIdx, y);
   updateVolumeLegend(prices[xIdx]);
+  if (onPricePlot) {
+    updatePriceValueLine(true, y.invert(pointerY).toFixed(2), pointerY);
+  }
 };
 
-const resetPriceTrendIndicators = ({
-  prices,
-  y,
-}: {
-  prices: StockPrice[];
-  width: number;
-  marginRight: number;
-  y: d3.ScaleLinear<number, number>;
-}) => {
+const resetPriceTrendIndicators = ({ prices }: { prices: StockPrice[] }) => {
   const lastestStock = prices.at(-1);
   if (!lastestStock) return;
   const { close } = lastestStock;
@@ -145,8 +108,8 @@ const resetPriceTrendIndicators = ({
     "background",
     close >= prices[0].close ? priceColors.up : priceColors.down,
   );
-  updateDateLine(false);
-  updateHoverValueTag(prices, -1, y);
+  updatePriceDateLine(false);
+  updatePriceValueLine(false);
   updateDisplayValues(lastestStock, computePriceChange(prices.at(0)!.close, close));
   updateVolumeLegend(lastestStock);
 };
