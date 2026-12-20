@@ -26,7 +26,7 @@ const updateIndicators = (
   feature: CCIFeature,
   hovering: boolean,
   x?: d3.ScaleBand<string>,
-  y?: d3.ScaleLinear<number, number>,
+  priceY?: d3.ScaleLinear<number, number>,
 ) => {
   const { duration } = animationConfig;
   [...cciTpFeatures, ...cciCoreFeatures].forEach((featureName) => {
@@ -35,12 +35,12 @@ const updateIndicators = (
       feature[featureName].toFixed(2),
     );
     updateCircleOpacity(getCircleID(cciIDPrefix, featureName), hovering);
-    if (x && y) {
+    if (x && priceY) {
       updateCirclePos(
         getCircleID(cciIDPrefix, featureName),
         duration,
         (x(feature.date) ?? 0) + x.bandwidth() / 2,
-        y(feature[featureName]),
+        priceY(feature[featureName]),
       );
     }
   });
@@ -50,16 +50,16 @@ const updateCCIIndicators = ({
   features,
   xIdx,
   x,
-  y,
+  priceY,
 }: {
   features: CCIFeature[];
   xIdx: number;
   x: d3.ScaleBand<string>;
-  y: d3.ScaleLinear<number, number>;
+  priceY: d3.ScaleLinear<number, number>;
 }) => {
   const currFeature = features.at(xIdx);
   if (!currFeature) return;
-  updateIndicators(currFeature, true, x, y);
+  updateIndicators(currFeature, true, x, priceY);
 };
 
 const resetCCIIndicators = ({ features }: { features: CCIFeature[] }) => {

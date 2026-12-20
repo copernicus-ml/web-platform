@@ -70,7 +70,7 @@ const updateIndicators = (
   feature: DEMAFeature,
   hovering: boolean,
   x?: d3.ScaleBand<string>,
-  y?: d3.ScaleLinear<number, number>,
+  priceY?: d3.ScaleLinear<number, number>,
 ) => {
   const { duration } = animationConfig;
   const featureNames = Object.keys(feature) as DEMANumericFeatureName[];
@@ -92,11 +92,12 @@ const updateIndicators = (
       feature[featureName].toFixed(2),
     );
     updateCircleOpacity(getCircleID(demaIDPrefix, featureName), hovering);
-    if (x && y) {
+    if (x && priceY) {
       const xPos = (x(feature.date) ?? 0) + x.bandwidth() / 2;
-      const yPos = y(feature[featureName]) ?? 0;
+      const yPos = priceY(feature[featureName]) ?? 0;
       // when the circle moves out of the plot boundary, hide it
-      const circleOpacity = yPos <= y.range()[0] && yPos >= y.range()[1] ? 1 : 0;
+      const circleOpacity =
+        yPos <= priceY.range()[0] && yPos >= priceY.range()[1] ? 1 : 0;
       updateCircleOpacity(
         getCircleID(demaIDPrefix, featureName),
         hovering,
@@ -113,15 +114,15 @@ const updateDEMAIndicators = ({
   features,
   xIdx,
   x,
-  y,
+  priceY,
 }: {
   features: DEMAFeature[];
   xIdx: number;
   x: d3.ScaleBand<string>;
-  y: d3.ScaleLinear<number, number>;
+  priceY: d3.ScaleLinear<number, number>;
 }) => {
   const currFeature = features[xIdx];
-  updateIndicators(currFeature, true, x, y);
+  updateIndicators(currFeature, true, x, priceY);
 };
 
 const resetDEMAIndicators = ({ features }: { features: DEMAFeature[] }) => {

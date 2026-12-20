@@ -54,8 +54,7 @@ export default function StockFeaturePlot({
   const demaPeriod = useAtomValue(demaPeriodAtom);
   const { features, prices } = stockRouteAPI.useLoaderData();
   if (!features) return <></>;
-
-  // experimental part
+  // get feature features y scale
   let y = undefined;
   let featureValues: number[] | undefined;
   if (featureGroup === "dema") {
@@ -78,6 +77,14 @@ export default function StockFeaturePlot({
     return <></>;
   }
 
+  // get price y scale
+  const priceValues = prices.reduce((acc, price) => {
+    acc.push(price.high);
+    acc.push(price.low);
+    return acc;
+  }, [] as number[]);
+  const priceY = getYScale(priceValues, referenceHeight - marginBottom, marginTop);
+
   const x = d3
     .scaleBand(
       features.map((d) => d.date),
@@ -96,8 +103,10 @@ export default function StockFeaturePlot({
     prices,
     features,
     featureGroup,
-    width,
-    referenceHeight,
+    x,
+    priceY,
+    featureY: y,
+    currPlot: "feature",
   });
   const onPointerLeave = getLeavePlotFn({
     prices,

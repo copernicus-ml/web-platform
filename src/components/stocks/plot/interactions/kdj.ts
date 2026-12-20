@@ -27,7 +27,7 @@ const updateIndicators = (
   feature: KDJFeature,
   hovering: boolean,
   x?: d3.ScaleBand<string>,
-  y?: d3.ScaleLinear<number, number>,
+  priceY?: d3.ScaleLinear<number, number>,
 ) => {
   const { duration } = animationConfig;
   [...kdjLowHighFeatures, ...kdjCoreFeatures].forEach((featureName) => {
@@ -36,12 +36,12 @@ const updateIndicators = (
       feature[featureName].toFixed(2),
     );
     updateCircleOpacity(getCircleID(kdjIDPrefix, featureName), hovering);
-    if (x && y) {
+    if (x && priceY) {
       updateCirclePos(
         getCircleID(kdjIDPrefix, featureName),
         duration,
         (x(feature.date) ?? 0) + x.bandwidth() / 2,
-        y(feature[featureName]),
+        priceY(feature[featureName]),
       );
     }
   });
@@ -51,16 +51,16 @@ const updateKDJIndicators = ({
   features,
   xIdx,
   x,
-  y,
+  priceY,
 }: {
   features: KDJFeature[];
   xIdx: number;
   x: d3.ScaleBand<string>;
-  y: d3.ScaleLinear<number, number>;
+  priceY: d3.ScaleLinear<number, number>;
 }) => {
   const currFeature = features.at(xIdx);
   if (!currFeature) return;
-  updateIndicators(currFeature, true, x, y);
+  updateIndicators(currFeature, true, x, priceY);
 };
 
 const resetKDJIndicators = ({ features }: { features: KDJFeature[] }) => {

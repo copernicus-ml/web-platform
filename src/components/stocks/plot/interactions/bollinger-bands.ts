@@ -36,7 +36,7 @@ const updateIndicators = (
   feature: BollingerBandsFeature,
   hovering: boolean,
   x?: d3.ScaleBand<string>,
-  y?: d3.ScaleLinear<number, number>,
+  priceY?: d3.ScaleLinear<number, number>,
 ) => {
   const { duration } = animationConfig;
   updateTextValue(
@@ -50,12 +50,12 @@ const updateIndicators = (
     );
   });
   updateCircleOpacity(getCirclesGroupID("bbMid"), hovering);
-  if (x && y) {
+  if (x && priceY) {
     updateCirclePos(
       getCircleID(bbIDPrefix, "bbMid"),
       duration,
       (x(feature.date) ?? 0) + x.bandwidth() / 2,
-      y(feature.bbMid),
+      priceY(feature.bbMid),
     );
   }
 };
@@ -64,14 +64,14 @@ const updateBBIndicators = ({
   features,
   xIdx,
   x,
-  y,
+  priceY,
 }: {
   features: BollingerBandsFeature[];
   xIdx: number;
   x: d3.ScaleBand<string>;
-  y: d3.ScaleLinear<number, number>;
+  priceY: d3.ScaleLinear<number, number>;
 }) => {
-  updateIndicators(features[xIdx], true, x, y);
+  updateIndicators(features[xIdx], true, x, priceY);
 };
 
 const resetBBIndicators = ({ features }: { features: BollingerBandsFeature[] }) => {

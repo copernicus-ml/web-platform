@@ -6,9 +6,10 @@ import {
   type FeatureGroupOpt,
   type StockPrice,
 } from "@/apis";
-import { updateDateLine } from "@/components/ui/DateLine";
-import { maBiasFeatures, returnFeatures, upDayRatioFeatures } from "./price-momentum";
 import { getFeatureValues } from "@/lib/d3-utils";
+import { updateDateLine } from "@/components/ui/DateLine";
+import { updateValueLine } from "@/components/ui/ValueLine";
+import { maBiasFeatures, returnFeatures, upDayRatioFeatures } from "./price-momentum";
 import { accelerationFeatures } from "./macd";
 import { getDEMAFeatureNamesByPeriod } from "./dema";
 import {
@@ -46,19 +47,38 @@ const updateFeatureTrendIndicators = ({
   prices,
   xIdx,
   x,
+  featureY,
+  pointerYPos,
+  onFeaturePlot,
 }: {
   prices: StockPrice[];
   xIdx: number;
   x: d3.ScaleBand<string>;
+  featureY?: d3.ScaleLinear<number, number>;
+  pointerYPos: number;
+  onFeaturePlot: boolean;
 }) => {
   d3.select(`#${featureElementIds.indicatorGroup}`).attr("opacity", 1);
   const { date } = prices[xIdx];
   const xPos = (x(date) ?? 0) + x.bandwidth() / 2;
   updateFeatureDateLine(true, date, xPos);
+  if (onFeaturePlot && featureY !== undefined) {
+    const safePointerY = Math.max(
+      Math.min(pointerYPos, featureY.range()[0]),
+      featureY.range()[1],
+    );
+    updateValueLine(
+      featureElementIds.indicatorValueGroup,
+      true,
+      featureY.invert(safePointerY).toFixed(2),
+      safePointerY,
+    );
+  }
 };
 
 const resetFeatureTrendIndicators = () => {
   updateFeatureDateLine(false);
+  updateValueLine(featureElementIds.indicatorValueGroup, false);
 };
 
 const getDEMAValues = (features: unknown, demaPeriod: string | undefined) => {

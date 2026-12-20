@@ -41,7 +41,7 @@ const updateIndicators = (
   feature: PriceMomentumFeature,
   hovering: boolean,
   x?: d3.ScaleBand<string>,
-  y?: d3.ScaleLinear<number, number>,
+  priceY?: d3.ScaleLinear<number, number>,
 ) => {
   const { duration } = animationConfig;
   maFeatures.forEach((featureName) => {
@@ -50,11 +50,11 @@ const updateIndicators = (
       getLegendValueID(pmIDPrefix, featureName),
       feature[featureName].toFixed(2),
     );
-    if (x && y) {
+    if (x && priceY) {
       // update circle visibility and position
       const xPos = (x(feature.date) ?? 0) + x.bandwidth() / 2;
-      const yPos = y(feature[featureName]) ?? 0;
-      const opacity = yPos <= y.range()[0] && yPos >= y.range()[1] ? 1 : 0;
+      const yPos = priceY(feature[featureName]) ?? 0;
+      const opacity = yPos <= priceY.range()[0] && yPos >= priceY.range()[1] ? 1 : 0;
       updateCirclePos(getCircleID(pmIDPrefix, featureName), duration, xPos, yPos);
       updateCircleOpacity(getCircleID(pmIDPrefix, featureName), hovering, opacity);
     } else {
@@ -77,15 +77,15 @@ const updatePriceMomentumIndicators = ({
   features,
   xIdx,
   x,
-  y,
+  priceY,
 }: {
   features: PriceMomentumFeature[];
   xIdx: number;
   x: d3.ScaleBand<string>;
-  y: d3.ScaleLinear<number, number>;
+  priceY: d3.ScaleLinear<number, number>;
 }) => {
   const currFeature = features[xIdx];
-  updateIndicators(currFeature, true, x, y);
+  updateIndicators(currFeature, true, x, priceY);
 };
 
 const resetPriceMomentumIndicators = ({

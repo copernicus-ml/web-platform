@@ -67,15 +67,15 @@ const updateMACDIndicators = ({
   features,
   xIdx,
   x,
-  y,
+  priceY,
 }: {
   features: MACDFeature[];
   xIdx: number;
   x: d3.ScaleBand<string>;
-  y: d3.ScaleLinear<number, number>;
+  priceY: d3.ScaleLinear<number, number>;
 }) => {
   const currFeature = features[xIdx];
-  updateIndicators(currFeature, true, x, y);
+  updateIndicators(currFeature, true, x, priceY);
 };
 
 const resetMACDIndicators = ({ features }: { features: MACDFeature[] }) => {
