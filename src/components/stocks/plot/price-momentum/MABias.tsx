@@ -1,20 +1,12 @@
 import YAxis from "@/components/ui/YAxis";
 import { maBiasFeatures, pmIDPrefix } from "@stocks/plot/interactions/price-momentum";
-import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
+import { getLineID, getPaths } from "@/lib/d3-utils";
 import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
 import type { SubplotProps } from "@/components/stocks/shared";
 
-export default function MABias({
-  features,
-  width,
-  height,
-  x,
-}: SubplotProps<"pricemomentum">) {
+export default function MABias({ features, width, x, y }: SubplotProps<"pricemomentum">) {
   const { markStrokeDasharray, markStrokeWidth, strokeWidth } = svgConfig;
-  const { marginTop, marginRight, marginBottom, marginLeft } = plotSizeConfig;
-
-  const values = getFeatureValues<"pricemomentum">(features, maBiasFeatures);
-  const y = getYScale(values, height - marginBottom, marginTop);
+  const { marginRight, marginLeft } = plotSizeConfig;
   const paths = getPaths<"pricemomentum">(features, maBiasFeatures, x, y);
   const legendLabels: string[] = [];
   maBiasFeatures.forEach((featureName) => {
@@ -51,13 +43,6 @@ export default function MABias({
         strokeWidth={markStrokeWidth}
         strokeDasharray={markStrokeDasharray}
       />
-      {/* <FeatureIndicators
-        featureNames={maBiasFeatures}
-        features={features}
-        valueFormatFn={digitToPercent}
-        labels={legendLabels}
-        toggleFn={toggleFeature}
-      /> */}
     </>
   );
 }

@@ -10,14 +10,14 @@ export default function BBFeaturePlot({
   features,
   subplotName,
   width,
-  height,
   x,
+  y,
 }: BBFeaturePlotProps) {
   const props: SubplotProps<"bollingerbands"> = {
     features,
     x,
+    y,
     width,
-    height,
   };
   if (!features) return <></>;
   switch (subplotName) {

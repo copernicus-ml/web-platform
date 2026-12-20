@@ -9,21 +9,12 @@ import { getLineID } from "@/lib/d3-utils";
 export default function BBWidth({
   features,
   width,
-  height,
   x,
+  y,
 }: SubplotProps<"bollingerbands">) {
-  let yMax = 0;
-  const { marginLeft, marginRight, marginTop, marginBottom } = plotSizeConfig;
+  const { marginLeft, marginRight } = plotSizeConfig;
   const { strokeDasharray, strokeWidth, markStrokeDasharray, markStrokeWidth } =
     svgConfig;
-  features.forEach((feature) => {
-    yMax = Math.max(yMax, feature[widthFeature] / 2);
-  });
-  const yPadding = yMax * 2 * 0.05 || 1;
-  const y = d3.scaleLinear(
-    [-yMax - yPadding, yMax + yPadding],
-    [height - marginBottom, marginTop],
-  );
   const area = d3
     .area<BollingerBandsFeature>()
     .x((feature) => (x(feature.date) ?? 0) + x.bandwidth() / 2)

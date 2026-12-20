@@ -11,14 +11,14 @@ export default function MarketFeaturePlot({
   features,
   subplotName,
   width,
-  height,
   x,
+  y,
 }: MarketFeature) {
   const props: SubplotProps<"marketactivity"> = {
     features,
     x,
+    y,
     width,
-    height,
   };
   if (!features) return <></>;
   switch (subplotName) {

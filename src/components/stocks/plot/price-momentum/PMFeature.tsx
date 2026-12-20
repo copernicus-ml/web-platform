@@ -10,15 +10,15 @@ type PMFeatureProps = {
 export default function PMFeature({
   features,
   width,
-  height,
   x,
+  y,
   subplotName,
 }: PMFeatureProps) {
   const props: SubplotProps<"pricemomentum"> = {
     features,
+    y,
     x,
     width,
-    height,
   };
 
   if (!features) return <></>;

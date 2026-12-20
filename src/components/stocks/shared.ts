@@ -6,8 +6,8 @@ export type PriceChartType = (typeof priceChartTypes)[number];
 export type SubplotProps<G extends FeatureGroupOpt> = {
   features: FeatureByGroup[G][];
   width: number;
-  height: number;
   x: d3.ScaleBand<string>;
+  y: d3.ScaleLinear<number, number>;
 };
 
 export type FeatureLegendProps<G extends FeatureGroupOpt> = {

@@ -1,22 +1,20 @@
 import YAxis from "@/components/ui/YAxis";
-import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
+import { getLineID, getPaths } from "@/lib/d3-utils";
 import {
   vmIDPrefix,
   volMARatioFeatures,
 } from "@stocks/plot/interactions/volume-momentum";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
+import { colorPalette, svgConfig } from "@/lib/theme";
 
 export default function VolMARatio({
   features,
   width,
-  height,
   x,
+  y,
 }: SubplotProps<"volumemomentum">) {
-  const { marginBottom, marginTop } = plotSizeConfig;
+  if (y === undefined) return <></>;
   const { strokeWidth, markStrokeDasharray, markStrokeWidth } = svgConfig;
-  const values = getFeatureValues<"volumemomentum">(features, volMARatioFeatures);
-  const y = getYScale(values, height - marginBottom, marginTop);
   const paths = getPaths<"volumemomentum">(features, volMARatioFeatures, x, y);
   return (
     <>

@@ -8,10 +8,10 @@ export default function VolatilityFeaturesPlot({
   features,
   subplotName,
   width,
-  height,
   x,
+  y,
 }: VolatilityFeaturesProps) {
-  const props: SubplotProps<"volatility"> = { features, width, height, x };
+  const props: SubplotProps<"volatility"> = { features, width, x, y };
   switch (subplotName) {
     case "logVolatility":
       return <VolatilityLog {...props} />;

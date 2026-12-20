@@ -8,10 +8,10 @@ export default function OBVFeaturePlot({
   subplotName,
   features,
   width,
-  height,
   x,
+  y,
 }: OBVFeaturePlotProps) {
-  const props: SubplotProps<"obv"> = { features, width, height, x };
+  const props: SubplotProps<"obv"> = { features, width, x, y };
   switch (subplotName) {
     case "pressure":
       return <OBVPressure {...props} />;

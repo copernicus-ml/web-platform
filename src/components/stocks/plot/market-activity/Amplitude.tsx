@@ -2,26 +2,17 @@ import {
   amplitudeFeatures,
   marketIDPrefix,
 } from "@stocks/plot/interactions/market-activity";
-import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
+import { colorPalette, svgConfig } from "@/lib/theme";
 import type { SubplotProps } from "@/components/stocks/shared";
 import YAxis from "@/components/ui/YAxis";
-import {
-  getBarGroupID,
-  getFeatureValues,
-  getLineID,
-  getPaths,
-  getYScale,
-} from "@/lib/d3-utils";
+import { getBarGroupID, getLineID, getPaths } from "@/lib/d3-utils";
 
 export default function Amplitude({
   features,
   x,
+  y,
   width,
-  height,
 }: SubplotProps<"marketactivity">) {
-  const { marginTop, marginBottom } = plotSizeConfig;
-  const values = getFeatureValues<"marketactivity">(features, amplitudeFeatures);
-  const y = getYScale(values, height - marginBottom, marginTop);
   const pathFeatures = amplitudeFeatures.filter(
     (featureName) => featureName !== "amplitude",
   );

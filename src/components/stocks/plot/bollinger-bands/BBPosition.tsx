@@ -1,20 +1,18 @@
 import { bbIDPrefix, positionFeature } from "@stocks/plot/interactions/bollinger-bands";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { colorPalette, plotSizeConfig, priceColors, svgConfig } from "@/lib/theme";
+import { colorPalette, priceColors, svgConfig } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
-import { getLineID, getPaths, getYScale } from "@/lib/d3-utils";
+import { getLineID, getPaths } from "@/lib/d3-utils";
 import ShadeRegion from "@/components/ui/ShadeRegion";
 
 export default function BBPosition({
   features,
   width,
-  height,
   x,
+  y,
 }: SubplotProps<"bollingerbands">) {
+  if (y === undefined) return <></>;
   const { strokeWidth } = svgConfig;
-  const { marginTop, marginBottom } = plotSizeConfig;
-  const values = features.map((feature) => feature[positionFeature]);
-  const y = getYScale(values, height - marginBottom, marginTop);
   const path = getPaths<"bollingerbands">(features, [positionFeature], x, y)[
     positionFeature
   ];

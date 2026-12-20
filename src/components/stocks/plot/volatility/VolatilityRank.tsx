@@ -1,21 +1,19 @@
 import YAxis from "@/components/ui/YAxis";
-import { getCircleID, getCirclesGroupID, getYScale } from "@/lib/d3-utils";
+import { getCircleID, getCirclesGroupID } from "@/lib/d3-utils";
 import {
   volatilityIDPrefix,
   volatilityRankFeature,
 } from "@stocks/plot/interactions/volatility";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { colorPalette, plotSizeConfig } from "@/lib/theme";
+import { colorPalette } from "@/lib/theme";
 
 export default function VolatilityRank({
   features,
   width,
-  height,
   x,
+  y,
 }: SubplotProps<"volatility">) {
-  const { marginBottom, marginTop } = plotSizeConfig;
-  const values = features.map((feature) => feature[volatilityRankFeature]);
-  const y = getYScale(values, height - marginBottom, marginTop);
+  if (y === undefined) return <></>;
   return (
     <>
       <YAxis y={y} width={width} />

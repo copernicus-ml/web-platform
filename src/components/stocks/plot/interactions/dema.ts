@@ -45,6 +45,14 @@ const getDEMAFeatureNamesByPeriod = (period: DEMAPeriodOpt): DEMANumericFeatureN
         "dema_20_60_dead",
         "dema_20_60_gold",
       ];
+    default:
+      return [
+        "dema_5_10_fast",
+        "dema_5_10_slow",
+        "dema_5_10_spread",
+        "dema_5_10_dead",
+        "dema_5_10_gold",
+      ];
   }
 };
 

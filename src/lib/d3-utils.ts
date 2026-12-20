@@ -80,6 +80,7 @@ const getYScale = (
   values: number[],
   low: number,
   high: number,
+  centralize?: boolean,
 ): d3.ScaleLinear<number, number> => {
   let [yMax, yMin] = [-Infinity, Infinity];
   values.forEach((value) => {
@@ -89,16 +90,27 @@ const getYScale = (
   const yPadding = (yMax - yMin) * 0.05 || 1;
   // this line avoids wrong y scale before the plot got a proper height
   const range = low >= high ? [low, high] : [0, 0];
-  const y = d3.scaleLinear([yMin - yPadding, yMax + yPadding], range);
-  return y;
+  if (centralize) {
+    yMax = yMax / 2;
+    const y = d3.scaleLinear([-yMax - yPadding, yMax + yPadding], range);
+    return y;
+  } else {
+    const y = d3.scaleLinear([yMin - yPadding, yMax + yPadding], range);
+    return y;
+  }
 };
 
 const getFeatureValues = <G extends FeatureGroupOpt>(
   features: FeatureByGroup[G][],
-  featureNames: readonly (keyof FeatureByGroup[G])[],
+  featureNames:
+    readonly (keyof FeatureByGroup[G])[] | Extract<keyof FeatureByGroup[G], string>,
 ) => {
+  const parsedFeatureNames =
+    typeof featureNames === "string" ? [featureNames] : featureNames;
   const featureValues = features.reduce((acc, feature) => {
-    featureNames.forEach((featureName) => acc.push(feature[featureName] as number));
+    parsedFeatureNames.forEach((featureName) => {
+      acc.push(feature[featureName] as number);
+    });
     return acc;
   }, [] as number[]);
   return featureValues;

@@ -1,21 +1,16 @@
 import { pmIDPrefix, returnFeatures } from "@stocks/plot/interactions/price-momentum";
-import { plotSizeConfig, priceColors } from "@/lib/theme";
+import { priceColors } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { getBarGroupID, getFeatureValues, getYScale } from "@/lib/d3-utils";
+import { getBarGroupID } from "@/lib/d3-utils";
 
 export default function Returns({
   features,
   x,
+  y,
   width,
-  height,
 }: SubplotProps<"pricemomentum">) {
-  const { marginTop, marginBottom } = plotSizeConfig;
-
-  const values = getFeatureValues<"pricemomentum">(features, returnFeatures);
-  const y = getYScale(values, height - marginBottom, marginTop);
   const opacities = [1.0, 0.6, 0.4];
-
   return (
     <g>
       <YAxis

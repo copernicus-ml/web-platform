@@ -1,16 +1,12 @@
 import YAxis from "@/components/ui/YAxis";
-import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
+import { getLineID, getPaths } from "@/lib/d3-utils";
 import { rsiFeatures, rsiIDPrefix } from "@stocks/plot/interactions/rsi";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { colorPalette, plotSizeConfig, priceColors, svgConfig } from "@/lib/theme";
+import { colorPalette, priceColors, svgConfig } from "@/lib/theme";
 import ShadeRegion from "@/components/ui/ShadeRegion";
 
-export default function RSIPlot({ features, x, width, height }: SubplotProps<"rsi">) {
+export default function RSIPlot({ features, x, y, width }: SubplotProps<"rsi">) {
   const { strokeWidth } = svgConfig;
-  const { marginTop, marginBottom } = plotSizeConfig;
-
-  const values = getFeatureValues<"rsi">(features, rsiFeatures);
-  const y = getYScale(values, height - marginBottom, marginTop);
   const paths = getPaths<"rsi">(features, rsiFeatures, x, y);
   return (
     <>
