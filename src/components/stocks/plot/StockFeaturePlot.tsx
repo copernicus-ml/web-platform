@@ -72,7 +72,11 @@ export default function StockFeaturePlot({
     const centralize = featureSubPlot === "width";
     y = getYScale(featureValues, height - marginBottom, marginTop, centralize);
   }
-  if (y === undefined) return <></>;
+  // there might be a delay in switching to the default subplot when
+  // changing the feature group, therefore at very short period y can be [NaN, Nan]
+  if (y === undefined || y.domain().includes(NaN)) {
+    return <></>;
+  }
 
   const x = d3
     .scaleBand(
