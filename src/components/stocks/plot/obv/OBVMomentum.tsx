@@ -1,13 +1,10 @@
 import YAxis from "@/components/ui/YAxis";
-import { getBarGroupID, getFeatureValues, getYScale } from "@/lib/d3-utils";
+import { getBarGroupID } from "@/lib/d3-utils";
 import { obvIDPrefix, obvMomentumFeatures } from "@stocks/plot/interactions/obv";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { plotSizeConfig, priceColors } from "@/lib/theme";
+import { priceColors } from "@/lib/theme";
 
-export default function OBVMomentum({ features, width, height, x }: SubplotProps<"obv">) {
-  const { marginTop, marginBottom } = plotSizeConfig;
-  const values = getFeatureValues<"obv">(features, obvMomentumFeatures);
-  const y = getYScale(values, height - marginBottom, marginTop);
+export default function OBVMomentum({ features, width, x, y }: SubplotProps<"obv">) {
   return (
     <>
       <YAxis y={y} width={width} />

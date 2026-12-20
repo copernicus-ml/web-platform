@@ -8,18 +8,16 @@ import type { SubplotProps } from "@/components/stocks/shared";
 import DEMASignals from "@stocks/plot/dema/DEMASignals";
 import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
-import { getLineID, getPaths, getYScale } from "@/lib/d3-utils";
+import { getLineID, getPaths } from "@/lib/d3-utils";
 
-export default function DEMASpread({ features, width, height, x }: SubplotProps<"dema">) {
-  const { marginLeft, marginRight, marginTop, marginBottom } = plotSizeConfig;
-  const { strokeWidth, markStrokeWidth, markStrokeDasharray } = svgConfig;
+export default function DEMASpread({ features, width, x, y }: SubplotProps<"dema">) {
   const demaPeriod = useAtomValue(demaPeriodAtom);
+  const { marginLeft, marginRight } = plotSizeConfig;
+  const { strokeWidth, markStrokeWidth, markStrokeDasharray } = svgConfig;
   const featureNames = getDEMAFeatureNamesByPeriod(demaPeriod);
   const spreadFeatureName = featureNames.filter((featureName) =>
     featureName.endsWith("spread"),
   )[0];
-  const values = features.map((feature) => feature[spreadFeatureName]);
-  const y = getYScale(values, height - marginBottom, marginTop);
   const path = getPaths<"dema">(features, [spreadFeatureName], x, y)[spreadFeatureName];
   if (!path) return <></>;
 

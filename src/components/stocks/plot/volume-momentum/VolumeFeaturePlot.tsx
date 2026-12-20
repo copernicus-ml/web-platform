@@ -8,11 +8,11 @@ type VolumeFeaturePlot = { subplotName: string } & SubplotProps<"volumemomentum"
 export default function VolumeFeaturePlot({
   features,
   x,
-  height,
+  y,
   width,
   subplotName,
 }: VolumeFeaturePlot) {
-  const props = { features, x, height, width };
+  const props = { features, x, y, width };
   switch (subplotName) {
     case "volumeBias":
       return <VolBias {...props} />;

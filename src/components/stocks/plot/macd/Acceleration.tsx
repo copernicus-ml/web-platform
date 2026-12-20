@@ -1,25 +1,11 @@
-import { colorPalette, plotSizeConfig, priceColors } from "@/lib/theme";
+import { colorPalette, priceColors } from "@/lib/theme";
 import { accelerationFeatures, macdIDPrefix } from "@stocks/plot/interactions/macd";
 import YAxis from "@/components/ui/YAxis";
 import type { SubplotProps } from "@/components/stocks/shared";
 import CrossoverSignals from "./CrossoverSignals";
-import {
-  getBarGroupID,
-  getFeatureValues,
-  getLineID,
-  getPaths,
-  getYScale,
-} from "@/lib/d3-utils";
+import { getBarGroupID, getLineID, getPaths } from "@/lib/d3-utils";
 
-export default function Acceleration({
-  features,
-  width,
-  height,
-  x,
-}: SubplotProps<"macd">) {
-  const { marginTop, marginBottom } = plotSizeConfig;
-  const values = getFeatureValues<"macd">(features, accelerationFeatures);
-  const y = getYScale(values, height - marginBottom, marginTop);
+export default function Acceleration({ features, width, x, y }: SubplotProps<"macd">) {
   const paths = getPaths<"macd">(
     features,
     accelerationFeatures.filter((featureName) => featureName != "hist"),

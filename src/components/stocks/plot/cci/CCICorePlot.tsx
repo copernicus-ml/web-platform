@@ -1,15 +1,12 @@
 import YAxis from "@/components/ui/YAxis";
 import { cciCoreFeatures, cciIDPrefix } from "@stocks/plot/interactions/cci";
-import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
+import { getLineID, getPaths } from "@/lib/d3-utils";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { colorPalette, plotSizeConfig, priceColors, svgConfig } from "@/lib/theme";
+import { colorPalette, priceColors, svgConfig } from "@/lib/theme";
 import ShadeRegion from "@/components/ui/ShadeRegion";
 
-export default function CCICorePlot({ features, x, width, height }: SubplotProps<"cci">) {
-  const { marginBottom, marginTop } = plotSizeConfig;
+export default function CCICorePlot({ features, x, width, y }: SubplotProps<"cci">) {
   const { strokeWidth } = svgConfig;
-  const values = getFeatureValues<"cci">(features, cciCoreFeatures);
-  const y = getYScale(values, height - marginBottom, marginTop);
   const paths = getPaths<"cci">(features, cciCoreFeatures, x, y);
   return (
     <>

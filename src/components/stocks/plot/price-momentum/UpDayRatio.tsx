@@ -2,16 +2,15 @@ import { upDayRatioFeatures, pmIDPrefix } from "@stocks/plot/interactions/price-
 import YAxis from "@/components/ui/YAxis";
 import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { getLineID, getPaths, getYScale } from "@/lib/d3-utils";
+import { getLineID, getPaths } from "@/lib/d3-utils";
 
 export default function UpDayRatio({
   features,
   width,
-  height,
   x,
+  y,
 }: SubplotProps<"pricemomentum">) {
-  const { marginTop, marginRight, marginBottom, marginLeft } = plotSizeConfig;
-  const y = getYScale([0.0, 1.0], height - marginBottom, marginTop);
+  const { marginRight, marginLeft } = plotSizeConfig;
   const paths = getPaths<"pricemomentum">(features, upDayRatioFeatures, x, y);
   const legendLabels: string[] = [];
   upDayRatioFeatures.forEach((featureName) => {

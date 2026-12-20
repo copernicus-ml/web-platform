@@ -1,16 +1,13 @@
 import YAxis from "@/components/ui/YAxis";
 import { digitToPercent } from "@/lib/utils";
-import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
+import { getLineID, getPaths } from "@/lib/d3-utils";
 import { obvIDPrefix, obvPressureFeatures } from "@stocks/plot/interactions/obv";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { colorPalette, plotSizeConfig, priceColors, svgConfig } from "@/lib/theme";
+import { colorPalette, priceColors, svgConfig } from "@/lib/theme";
 import ShadeRegion from "@/components/ui/ShadeRegion";
 
-export default function OBVPressure({ features, width, height, x }: SubplotProps<"obv">) {
-  const { marginTop, marginBottom } = plotSizeConfig;
+export default function OBVPressure({ features, width, x, y }: SubplotProps<"obv">) {
   const { strokeWidth, shadeOpacity } = svgConfig;
-  const values = getFeatureValues<"obv">(features, obvPressureFeatures);
-  const y = getYScale(values, height - marginBottom, marginTop);
   const paths = getPaths<"obv">(features, obvPressureFeatures, x, y);
   return (
     <>

@@ -3,12 +3,7 @@ import DEMASpread from "./DEMASpread";
 
 type DEMAFeaturePlotProps = {} & SubplotProps<"dema">;
 
-export default function DEMAFeaturePlot({
-  features,
-  width,
-  height,
-  x,
-}: DEMAFeaturePlotProps) {
-  const props = { features, width, height, x };
+export default function DEMAFeaturePlot({ features, width, x, y }: DEMAFeaturePlotProps) {
+  const props = { features, width, x, y };
   return <DEMASpread {...props} />;
 }

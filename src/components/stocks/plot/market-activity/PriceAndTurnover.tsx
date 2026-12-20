@@ -1,4 +1,3 @@
-import * as d3 from "d3";
 import { colorPalette, plotSizeConfig, svgConfig } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
 import { priceAndTurnoverFeatures } from "@stocks/plot/interactions/market-activity";
@@ -8,12 +7,11 @@ import { getCirclesGroupID } from "@/lib/d3-utils";
 export default function PriceAndTurnover({
   features,
   x,
+  y,
   width,
-  height,
 }: SubplotProps<"marketactivity">) {
   const { shadeOpacity } = svgConfig;
-  const { marginLeft, marginRight, marginTop, marginBottom } = plotSizeConfig;
-  const y = d3.scaleLinear([-0.05, 1.05], [height - marginBottom, marginTop]);
+  const { marginLeft, marginRight } = plotSizeConfig;
   return (
     <>
       <YAxis y={y} width={width} />

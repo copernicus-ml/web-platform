@@ -1,15 +1,12 @@
 import YAxis from "@/components/ui/YAxis";
-import { getFeatureValues, getLineID, getPaths, getYScale } from "@/lib/d3-utils";
+import { getLineID, getPaths } from "@/lib/d3-utils";
 import { kdjCoreFeatures, kdjIDPrefix } from "@stocks/plot/interactions/kdj";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { colorPalette, plotSizeConfig, priceColors, svgConfig } from "@/lib/theme";
+import { colorPalette, priceColors, svgConfig } from "@/lib/theme";
 import ShadeRegion from "@/components/ui/ShadeRegion";
 
-export default function KDJCorePlot({ features, width, height, x }: SubplotProps<"kdj">) {
-  const { marginTop, marginBottom } = plotSizeConfig;
+export default function KDJCorePlot({ features, width, x, y }: SubplotProps<"kdj">) {
   const { strokeWidth } = svgConfig;
-  const values = getFeatureValues<"kdj">(features, kdjCoreFeatures);
-  const y = getYScale(values, height - marginBottom, marginTop);
   const paths = getPaths<"kdj">(features, kdjCoreFeatures, x, y);
 
   return (

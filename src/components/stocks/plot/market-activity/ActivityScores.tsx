@@ -5,20 +5,15 @@ import {
 import { colorPalette, plotSizeConfig } from "@/lib/theme";
 import YAxis from "@/components/ui/YAxis";
 import type { SubplotProps } from "@/components/stocks/shared";
-import { getLineID, getPaths, getYScale } from "@/lib/d3-utils";
+import { getLineID, getPaths } from "@/lib/d3-utils";
 
 export default function ActivityScores({
   features,
   x,
+  y,
   width,
-  height,
 }: SubplotProps<"marketactivity">) {
-  const { marginLeft, marginRight, marginTop, marginBottom } = plotSizeConfig;
-  const values = features.reduce((acc, feature) => {
-    activityScoreFeatures.forEach((featureName) => acc.push(feature[featureName]));
-    return acc;
-  }, [] as number[]);
-  const y = getYScale(values, height - marginBottom, marginTop);
+  const { marginLeft, marginRight } = plotSizeConfig;
   const paths = getPaths<"marketactivity">(features, activityScoreFeatures, x, y);
 
   return (

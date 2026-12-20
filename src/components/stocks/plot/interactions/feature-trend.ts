@@ -1,6 +1,32 @@
 import * as d3 from "d3";
-import type { StockPrice } from "@/apis";
+import {
+  type DEMAFeature,
+  type DEMAPeriodOpt,
+  type FeatureByGroup,
+  type FeatureGroupOpt,
+  type StockPrice,
+} from "@/apis";
 import { updateDateLine } from "@/components/ui/DateLine";
+import { maBiasFeatures, returnFeatures, upDayRatioFeatures } from "./price-momentum";
+import { getFeatureValues } from "@/lib/d3-utils";
+import { accelerationFeatures } from "./macd";
+import { getDEMAFeatureNamesByPeriod } from "./dema";
+import {
+  volBiasFeatures,
+  volChangesFeatures,
+  volMARatioFeatures,
+} from "./volume-momentum";
+import { obvMomentumFeatures, obvPressureFeatures } from "./obv";
+import {
+  activityScoreFeatures,
+  amplitudeFeatures,
+  priceAndTurnoverFeatures,
+} from "./market-activity";
+import { volatilityLogFeature, volatilityRankFeature } from "./volatility";
+import { positionFeature, widthFeature } from "./bollinger-bands";
+import { rsiFeatures } from "./rsi";
+import { kdjCoreFeatures } from "./kdj";
+import { cciCoreFeatures } from "./cci";
 
 const featureElementIds = {
   indicatorGroup: "features-indicator-group",
@@ -33,6 +59,137 @@ const updateFeatureTrendIndicators = ({
 
 const resetFeatureTrendIndicators = () => {
   updateFeatureDateLine(false);
+};
+
+const getDEMAValues = (features: unknown, demaPeriod: string | undefined) => {
+  if (demaPeriod === undefined) return undefined;
+  const featureNames = getDEMAFeatureNamesByPeriod(demaPeriod as DEMAPeriodOpt);
+  const spreadFeatureName = featureNames.filter((featureName) =>
+    featureName.endsWith("spread"),
+  )[0];
+  const values = (features as DEMAFeature[]).map((feature) => feature[spreadFeatureName]);
+  return values;
+};
+
+const getFeatureFields = (subplotName: string) => {
+  switch (subplotName) {
+    // pricemomentum
+    case "maBias":
+      return maBiasFeatures;
+    case "return":
+      return returnFeatures;
+    case "upDayRatio":
+      return upDayRatioFeatures;
+    // macd
+    case "acceleration":
+      return accelerationFeatures;
+    //volume momentum
+    case "volumeBias":
+      return volBiasFeatures;
+    case "volumeChanges":
+      return volChangesFeatures;
+    case "volumeMARatio":
+      return volMARatioFeatures;
+    // obv
+    case "pressure":
+      return obvPressureFeatures;
+    case "momentum":
+      return obvMomentumFeatures;
+    // market activity
+    case "activityScores":
+      return activityScoreFeatures;
+    case "priceAndTurnover":
+      return priceAndTurnoverFeatures;
+    case "amplitude":
+      return amplitudeFeatures;
+    // volatility
+    case "logVolatility":
+      return volatilityLogFeature;
+    case "volatilityRank":
+      return volatilityRankFeature;
+    // bollinger bands
+    case "position":
+      return positionFeature;
+    case "width":
+      return widthFeature;
+    // rsi
+    case "rsi":
+      return rsiFeatures;
+    // kdj
+    case "kdj":
+      return kdjCoreFeatures;
+    // cci
+    case "cci":
+      return cciCoreFeatures;
+    default:
+      return undefined;
+  }
+};
+
+export const getValuesByFeatureGroup = (
+  features: unknown,
+  group: FeatureGroupOpt,
+  subplotName: string,
+  extraField?: string,
+) => {
+  const featureFields = getFeatureFields(subplotName);
+  if (featureFields === undefined && group !== "dema") return undefined;
+  switch (group) {
+    case "pricemomentum":
+      return getFeatureValues<"pricemomentum">(
+        features as FeatureByGroup["pricemomentum"][],
+        featureFields as readonly (keyof FeatureByGroup["pricemomentum"])[],
+      );
+    case "macd":
+      return getFeatureValues<"macd">(
+        features as FeatureByGroup["macd"][],
+        featureFields as readonly (keyof FeatureByGroup["macd"])[],
+      );
+    case "volumemomentum":
+      return getFeatureValues<"volumemomentum">(
+        features as FeatureByGroup["volumemomentum"][],
+        featureFields as readonly (keyof FeatureByGroup["volumemomentum"])[],
+      );
+    case "obv":
+      return getFeatureValues<"obv">(
+        features as FeatureByGroup["obv"][],
+        featureFields as readonly (keyof FeatureByGroup["obv"])[],
+      );
+    case "marketactivity":
+      return getFeatureValues<"marketactivity">(
+        features as FeatureByGroup["marketactivity"][],
+        featureFields as readonly (keyof FeatureByGroup["marketactivity"])[],
+      );
+    case "volatility":
+      return getFeatureValues<"volatility">(
+        features as FeatureByGroup["volatility"][],
+        featureFields as keyof FeatureByGroup["volatility"],
+      );
+    case "bollingerbands":
+      return getFeatureValues<"bollingerbands">(
+        features as FeatureByGroup["bollingerbands"][],
+        featureFields as keyof FeatureByGroup["bollingerbands"],
+      );
+    case "rsi":
+      return getFeatureValues<"rsi">(
+        features as FeatureByGroup["rsi"][],
+        featureFields as keyof FeatureByGroup["rsi"],
+      );
+    case "kdj":
+      return getFeatureValues<"kdj">(
+        features as FeatureByGroup["kdj"][],
+        featureFields as keyof FeatureByGroup["kdj"],
+      );
+    case "cci":
+      return getFeatureValues<"cci">(
+        features as FeatureByGroup["cci"][],
+        featureFields as keyof FeatureByGroup["cci"],
+      );
+    case "dema":
+      return getDEMAValues(features, extraField);
+    default:
+      return undefined;
+  }
 };
 
 export { featureElementIds, updateFeatureTrendIndicators, resetFeatureTrendIndicators };
