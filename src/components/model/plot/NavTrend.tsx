@@ -14,6 +14,7 @@ import DateLine from "@/components/ui/DateLine";
 import PlotLegend from "@/components/ui/PlotLegend";
 import { digitToPercent } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
+import ValueLine from "@/components/ui/ValueLine";
 
 const plotsRatio = 2 / 3;
 const plotsGap = 5;
@@ -38,7 +39,17 @@ export default function NavTrend({ width, height }: NavTrendProps) {
   // calculate plots' dimensions
   const { marginLeft, marginRight, marginBottom, marginTop } = plotSizeConfig;
 
-  const { strokeWidthThick, markStrokeDasharray, markStrokeWidth } = svgConfig;
+  const {
+    tagWidth,
+    tagHeight,
+    tagRightOffset,
+    rectCorner,
+    strokeWidthThick,
+    markStrokeDasharray,
+    dotDasharray,
+    markStrokeWidth,
+    strokeWidthThin,
+  } = svgConfig;
   const plotSplitY = (height - marginBottom) * plotsRatio;
   const navDomain = [marginTop, plotSplitY];
   const drawdownDomain = [plotSplitY + plotsGap, height - marginBottom];
@@ -51,8 +62,6 @@ export default function NavTrend({ width, height }: NavTrendProps) {
     navValues.push(d.nav);
     drawdownValues.push(d.drawdown);
   });
-
-  // create plot elements
 
   const numXTicks = getXTickNumber(width);
   const [x, xLabels] = getXScaleAndLabel(
@@ -160,6 +169,79 @@ export default function NavTrend({ width, height }: NavTrendProps) {
             className="stroke-background"
           />
         </g>
+        {/* last value lines */}
+        {navValues.length > 0 && (
+          <g transform={`translate(0, ${navY(navValues.at(-1)!)})`}>
+            <line
+              x1={tagWidth}
+              x2={width}
+              strokeDasharray={dotDasharray}
+              strokeWidth={strokeWidthThin}
+              className="stroke-blue"
+            />
+            <g
+              transform={`translate(${plotSizeConfig.yLabelAnchor - tagWidth + tagRightOffset}, 0)`}
+            >
+              <rect
+                x={0}
+                y={-tagHeight / 2}
+                width={tagWidth}
+                height={tagHeight}
+                rx={rectCorner}
+                className="fill-blue"
+                opacity={0.9}
+              />
+              <text
+                x={tagWidth / 2}
+                y={0}
+                dy={"0.33em"}
+                textAnchor="middle"
+                className="fill-background text-xs"
+              >
+                {navValues.at(-1)?.toFixed(2)}
+              </text>
+            </g>
+          </g>
+        )}
+        {drawdownValues.length > 0 && (
+          <g transform={`translate(0, ${drawdownY(drawdownValues.at(-1)!)})`}>
+            <line
+              x1={tagWidth}
+              x2={width}
+              strokeDasharray={dotDasharray}
+              strokeWidth={strokeWidthThin}
+              className="stroke-price-down"
+            />
+            <g
+              transform={`translate(${plotSizeConfig.yLabelAnchor - tagWidth + tagRightOffset}, 0)`}
+            >
+              <rect
+                x={0}
+                y={-tagHeight / 2}
+                width={tagWidth}
+                height={tagHeight}
+                rx={rectCorner}
+                className="fill-price-down"
+                opacity={0.9}
+              />
+              <text
+                x={tagWidth / 2}
+                y={0}
+                dy={"0.33em"}
+                textAnchor="middle"
+                className="fill-background text-xs"
+              >
+                {digitToPercent(drawdownValues.at(-1)!, 1)}
+              </text>
+            </g>
+          </g>
+        )}
+        <ValueLine
+          groupID={modelPlotIDs.indicatorValueGroup}
+          width={width}
+          value={""}
+          yPos={0}
+        />
       </svg>
       <div className="h-6 flex w-full items-center justify-center mb-1">
         <PlotLegend
