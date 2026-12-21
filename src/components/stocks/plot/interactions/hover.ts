@@ -55,6 +55,7 @@ const getHoverPlotFn = <G extends FeatureGroupOpt>({
   prices,
   features,
   featureGroup,
+  subplotName,
   x,
   priceY,
   featureY,
@@ -63,10 +64,11 @@ const getHoverPlotFn = <G extends FeatureGroupOpt>({
   prices: StockPrice[] | undefined;
   features: FeatureByGroup[G][] | undefined;
   featureGroup: FeatureGroupOpt;
+  subplotName?: string;
   x: d3.ScaleBand<string>;
   priceY: d3.ScaleLinear<number, number>;
-  featureY?: d3.ScaleLinear<number, number>;
   currPlot: "price" | "feature";
+  featureY?: d3.ScaleLinear<number, number>;
 }) => {
   if (!prices) return;
   const { marginLeft } = plotSizeConfig;
@@ -91,6 +93,7 @@ const getHoverPlotFn = <G extends FeatureGroupOpt>({
       x,
       featureY,
       pointerYPos,
+      subplotName,
       onFeaturePlot: currPlot === "feature",
     });
     if (!features) return;

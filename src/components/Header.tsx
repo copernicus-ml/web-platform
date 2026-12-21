@@ -46,7 +46,10 @@ export default function Header() {
   return (
     <div className="w-full flex items-center justify-center md:h-11 h-10 border-b border-frame border-dashed gap-3 px-4">
       {showLeftPanelControl && (
-        <button className={"lg:hidden block"} onClick={leftControlFn}>
+        <button
+          className={cn("block", path.startsWith("/model") ? "md:hidden" : "lg:hidden")}
+          onClick={leftControlFn}
+        >
           <Panel className={cn(styles.headerIcon, "rotate-180")} />
         </button>
       )}
