@@ -16,6 +16,7 @@ import {
 import DateLine from "@/components/ui/DateLine";
 import PlotLegend from "@/components/ui/PlotLegend";
 import { useTranslation } from "react-i18next";
+import ValueLine from "@/components/ui/ValueLine";
 
 const icOpacity = 0.6;
 const rankICOpacity = 0.8;
@@ -78,7 +79,7 @@ export default function IC({ width, height }: ICProps) {
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         className="cursor-crosshair flex-1 overflow-visible"
-        onPointerMove={getICHoverFn(x, dates, ic, rankIC)}
+        onPointerMove={getICHoverFn(x, y, dates, ic, rankIC)}
         onPointerLeave={getICLeaveFn(ic.at(-1)!, rankIC.at(-1)!)}
       >
         <XAxis labels={xLabels} x={x} xPos={0} yPos={height - marginBottom} />
@@ -117,6 +118,12 @@ export default function IC({ width, height }: ICProps) {
             monthId={modelPlotIDs.indicatorMonth}
           />
         </g>
+        <ValueLine
+          groupID={modelPlotIDs.indicatorValueGroup}
+          width={width}
+          value={""}
+          yPos={0}
+        />
       </svg>
       <div className="h-6 flex w-full items-center justify-center mb-1">
         <PlotLegend

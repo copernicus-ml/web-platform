@@ -8,12 +8,14 @@ import {
   updateTextValue,
 } from "@/lib/d3-utils";
 import { updateDateLine } from "@/components/ui/DateLine";
+import { updateValueLine } from "@/components/ui/ValueLine";
 
 export const modelPlotIDs = {
   indicatorGroup: "model-indicator-group",
   indicatorDateGroup: "model-indicator-date",
   indicatorDay: "model-indicator-day",
   indicatorMonth: "model-indicator-month",
+  indicatorValueGroup: "model-indicator-value-group",
 };
 
 export const backtestIDs = {
@@ -68,6 +70,14 @@ export const getNavHoverFn = (
       backtestIDs.drawdownLegendTextID,
       digitToPercent(drawdownValues[xIdx]),
     );
+
+    const pointerY = event.clientY - rect.y;
+    const boundedY = Math.min(Math.max(pointerY, navY.range()[1]), drawdownY.range()[0]);
+    let displayValue = navY.invert(boundedY).toFixed(2);
+    if (boundedY >= drawdownY.range()[1]) {
+      displayValue = digitToPercent(drawdownY.invert(boundedY), 1);
+    }
+    updateValueLine(modelPlotIDs.indicatorValueGroup, true, displayValue, boundedY);
   };
 };
 
@@ -76,11 +86,13 @@ export const getNavLeaveFn = (lastNavValue: number, lastDrawdownValue: number) =
     updateModelDateLine(false);
     updateTextValue(backtestIDs.navLegendTextID, lastNavValue.toFixed(2));
     updateTextValue(backtestIDs.drawdownLegendTextID, digitToPercent(lastDrawdownValue));
+    updateValueLine(modelPlotIDs.indicatorValueGroup, false);
   };
 };
 
 export const getICHoverFn = (
   x: d3.ScaleBand<string>,
+  y: d3.ScaleLinear<number, number>,
   dates: string[],
   icValues: number[],
   rankICValues: number[],
@@ -98,6 +110,11 @@ export const getICHoverFn = (
     updateModelDateLine(true, date, xPos);
     updateTextValue(icIDs.icLegendTextID, icValues[xIdx].toFixed(2));
     updateTextValue(icIDs.rankICLegendTextID, rankICValues[xIdx].toFixed(2));
+
+    const pointerY = event.clientY - rect.y;
+    const boundedY = Math.min(Math.max(pointerY, y.range()[1]), y.range()[0]);
+    const displayValue = y.invert(boundedY).toFixed(2);
+    updateValueLine(modelPlotIDs.indicatorValueGroup, true, displayValue, boundedY);
   };
 };
 
@@ -106,6 +123,7 @@ export const getICLeaveFn = (lastICValue: number, lastRankICValue: number) => {
     updateModelDateLine(false);
     updateTextValue(icIDs.icLegendTextID, lastICValue.toFixed(2));
     updateTextValue(icIDs.rankICLegendTextID, lastRankICValue.toFixed(2));
+    updateValueLine(modelPlotIDs.indicatorValueGroup, false);
   };
 };
 
