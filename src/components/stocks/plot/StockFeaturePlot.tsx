@@ -103,6 +103,7 @@ export default function StockFeaturePlot({
     prices,
     features,
     featureGroup,
+    subplotName: featureSubPlot,
     x,
     priceY,
     featureY: y,

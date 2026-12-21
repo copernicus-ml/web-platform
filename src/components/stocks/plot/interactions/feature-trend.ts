@@ -28,6 +28,7 @@ import { positionFeature, widthFeature } from "./bollinger-bands";
 import { rsiFeatures } from "./rsi";
 import { kdjCoreFeatures } from "./kdj";
 import { cciCoreFeatures } from "./cci";
+import { digitToPercent } from "@/lib/utils";
 
 const featureElementIds = {
   indicatorGroup: "features-indicator-group",
@@ -43,20 +44,23 @@ const updateFeatureDateLine = (show: boolean, date?: string, xPos?: number) => {
   updateDateLine(indicatorGroup, indicatorDay, indicatorMonth, show, date, xPos);
 };
 
+// update the horizontal value line
 const updateFeatureTrendIndicators = ({
   prices,
   xIdx,
   x,
   featureY,
+  subplotName,
   pointerYPos,
   onFeaturePlot,
 }: {
   prices: StockPrice[];
   xIdx: number;
   x: d3.ScaleBand<string>;
-  featureY?: d3.ScaleLinear<number, number>;
+  subplotName?: string;
   pointerYPos: number;
   onFeaturePlot: boolean;
+  featureY?: d3.ScaleLinear<number, number>;
 }) => {
   d3.select(`#${featureElementIds.indicatorGroup}`).attr("opacity", 1);
   const { date } = prices[xIdx];
@@ -70,7 +74,7 @@ const updateFeatureTrendIndicators = ({
     updateValueLine(
       featureElementIds.indicatorValueGroup,
       true,
-      featureY.invert(safePointerY).toFixed(2),
+      processValueLineText(subplotName, featureY.invert(safePointerY)),
       safePointerY,
     );
   }
@@ -79,6 +83,23 @@ const updateFeatureTrendIndicators = ({
 const resetFeatureTrendIndicators = () => {
   updateFeatureDateLine(false);
   updateValueLine(featureElementIds.indicatorValueGroup, false);
+};
+
+const processValueLineText = (subplotName: string | undefined, value: number) => {
+  switch (subplotName) {
+    case "maBias":
+    case "return":
+    case "upDayRatio":
+    case "volumeBias":
+    case "volumeChanges":
+    case "pressure":
+    case "amplitude":
+      return digitToPercent(value, 1);
+    case "spread":
+      return digitToPercent(value, 2);
+    default:
+      return value.toFixed(2);
+  }
 };
 
 const getDEMAValues = (features: unknown, demaPeriod: string | undefined) => {
