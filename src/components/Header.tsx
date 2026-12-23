@@ -64,7 +64,7 @@ export default function Header() {
               key={`header-${route.label}`}
               to={route.target}
               className={cn(
-                "px-2 md:px-3 rounded-sm hover:bg-background hover:cursor-pointer hover:text-primary",
+                "px-2 md:px-3 py-0.5 rounded-sm hover:bg-background hover:cursor-pointer hover:text-primary",
                 "transition-colors duration-100",
                 path.startsWith(route.target) && "font-bold text-primary",
               )}

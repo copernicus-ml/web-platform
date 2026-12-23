@@ -1,69 +1,16 @@
-import { marketrankRouteAPI } from "@/routes/market.rank";
-import MarketTable from "./MarketTable";
-import { Button, Content, Header, Section, Selections } from "../ui/Section";
-import { marketRankScopes, type MarketRankScope } from "@/apis";
-import { useTranslation } from "react-i18next";
+import { marketRankRouteAPI } from "@/routes/market.rank";
+import MarketCard from "@/components/market/MarketCard";
 
 export default function MarketRank() {
-  const { t } = useTranslation("market");
-
-  const rank = marketrankRouteAPI.useLoaderData({
-    select: (loaderData) => (loaderData ? loaderData.rank : undefined),
-  });
-  const navigate = marketrankRouteAPI.useNavigate();
-
-  const currScope = marketrankRouteAPI.useSearch({ select: (search) => search.scope });
-  const switchRankScope = (scope: MarketRankScope) => {
-    navigate({ to: ".", search: (previous) => ({ ...previous, scope }) });
-  };
-
-  let headers: string[] = [];
-  // the rank filed does not come from db,
-  // it is calculated based on the current conditions
-  if (currScope === "stockpct") {
-    headers = [
-      "rank",
-      "symbol",
-      "subIndustry",
-      "pct1d",
-      "pct5d",
-      "pct10d",
-      "pct20d",
-      "pct60d",
-    ];
-  }
-  if (currScope === "industrypct") {
-    headers = ["rank", "subIndustry", "pct1d", "pct5d", "pct10d", "pct20d", "pct60d"];
-  }
-
-  if (rank === undefined) {
-    return <></>;
-  }
-
+  const { industryRanks } = marketRankRouteAPI.useLoaderData();
   return (
-    <Section className="w-full h-full flex flex-col">
-      <Header>
-        <Selections>
-          {marketRankScopes.map((scope) => (
-            <Button
-              key={`market-rank-${scope}`}
-              active={scope === currScope}
-              className="min-w-32"
-              onClick={() => switchRankScope(scope)}
-            >
-              {t(`controls.${scope}`)}
-            </Button>
-          ))}
-        </Selections>
-      </Header>
-      <Content className="flex-1 w-full overflow-y-auto p-0">
-        <MarketTable
-          headers={headers}
-          rank={rank}
-          widerColumns={["subIndustry"]}
-          className="w-full flex-1 max-h-full"
+    <div className="w-full h-full flex flex-wrap divide-x divide-y">
+      {industryRanks.map((rankData) => (
+        <MarketCard
+          key={`market-rank-${rankData.subIndustry}`}
+          subIndustryData={rankData}
         />
-      </Content>
-    </Section>
+      ))}
+    </div>
   );
 }

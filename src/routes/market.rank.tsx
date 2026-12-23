@@ -1,17 +1,19 @@
-import { marketRankScopes, type IndustryPctChange, type StockPctChange } from "@/apis";
+import { rankMethods, rankPeriods } from "@/apis";
 import MarketRank from "@/components/market/MarketRank";
-import { industryPctChangeQuery, stockPctChangeQuery } from "@/queries/stock";
+import { industryRankQuery } from "@/queries/stock";
 import { handleLoaderError } from "@/router";
+
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
 import z from "zod";
 
 const RankSearchSchema = z.object({
-  scope: z.enum(marketRankScopes).catch("stockpct"),
+  method: z.enum(rankMethods).default("highest"),
+  rankkey: z.enum(rankPeriods).default("1day"),
 });
 
 export const Route = createFileRoute("/market/rank")({
   validateSearch: RankSearchSchema,
-  loaderDeps: ({ search }) => ({ scope: search.scope }),
+  loaderDeps: ({ search }) => ({ method: search.method, rankkey: search.rankkey }),
   component: MarketRankDashboard,
   loader: async ({ context, deps }) => {
     const token = await context.auth.getToken();
@@ -23,25 +25,18 @@ export const Route = createFileRoute("/market/rank")({
       });
     }
     try {
-      const scope = deps.scope;
-      let rank: StockPctChange[] | IndustryPctChange[] | undefined = undefined;
-      if (scope === "stockpct") {
-        const stockRanks = await context.queryClient.query(stockPctChangeQuery(token));
-        rank = stockRanks;
-      } else {
-        const industryRanks = await context.queryClient.query(
-          industryPctChangeQuery(token),
-        );
-        rank = industryRanks;
-      }
-      return { rank };
+      const { method, rankkey } = deps;
+      const industryRanks = await context.queryClient.query(
+        industryRankQuery(method, rankkey, token),
+      );
+      return { industryRanks };
     } catch (error) {
       throw handleLoaderError(context, error);
     }
   },
 });
 
-export const marketrankRouteAPI = getRouteApi("/market/rank");
+export const marketRankRouteAPI = getRouteApi("/market/rank");
 
 function MarketRankDashboard() {
   return <MarketRank />;

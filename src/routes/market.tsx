@@ -1,4 +1,3 @@
-import { marketRankScopes } from "@/apis";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/market")({
@@ -6,7 +5,7 @@ export const Route = createFileRoute("/market")({
     if (location.pathname.replaceAll("/", "") === "market") {
       throw redirect({
         to: "/market/rank",
-        search: { scope: marketRankScopes[0] },
+        search: { method: "highest", rankkey: "1day" },
       });
     }
   },
