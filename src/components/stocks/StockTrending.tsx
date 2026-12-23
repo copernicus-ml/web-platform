@@ -16,6 +16,8 @@ export default function StockTrending({ currSymbol, selectStock }: StockTrending
   const [dayRunnersList, setDayRunnersList] = useState<StockPctChange[]>([]);
   const { t } = useTranslation("stocks");
 
+  // SHOULD fix the following data-fetching process
+
   const getToken = useRouteContext({
     from: "__root__",
     select: (context) => context.auth.getToken,

@@ -5,12 +5,14 @@ import {
   getStockPrices,
   type DataWindowOpt,
   type FeatureGroupOpt,
-  getIndustryPctChange,
   getStockPctChange,
+  getSubIndustryRank,
+  type RankMethod,
+  type RankPeriod,
 } from "@/apis";
 import { queryOptions } from "@tanstack/react-query";
 
-const stockInfoQuery = (symbol: string, authToken: string) => {
+export const stockInfoQuery = (symbol: string, authToken: string) => {
   return queryOptions({
     queryKey: ["stock", symbol, "info"],
     queryFn: async ({ signal }) => {
@@ -20,7 +22,11 @@ const stockInfoQuery = (symbol: string, authToken: string) => {
   });
 };
 
-const stockPriceQuery = (symbol: string, window: DataWindowOpt, authToken: string) => {
+export const stockPriceQuery = (
+  symbol: string,
+  window: DataWindowOpt,
+  authToken: string,
+) => {
   return queryOptions({
     queryKey: ["stock", symbol, "prices", window],
     queryFn: async ({ signal }) => {
@@ -30,7 +36,7 @@ const stockPriceQuery = (symbol: string, window: DataWindowOpt, authToken: strin
   });
 };
 
-const stockFeatureQuery = (
+export const stockFeatureQuery = (
   symbol: string,
   window: DataWindowOpt,
   featureGroup: FeatureGroupOpt,
@@ -44,7 +50,7 @@ const stockFeatureQuery = (
   });
 };
 
-const stockListQuery = (authToken: string) => {
+export const stockListQuery = (authToken: string) => {
   return queryOptions({
     queryKey: ["stock", "list"],
     queryFn: ({ signal }) => getStockList(authToken, signal),
@@ -52,7 +58,7 @@ const stockListQuery = (authToken: string) => {
   });
 };
 
-const stockPctChangeQuery = (authToken: string) => {
+export const stockPctChangeQuery = (authToken: string) => {
   return queryOptions({
     queryKey: ["market", "stockpct"],
     queryFn: ({ signal }) => getStockPctChange(authToken, signal),
@@ -60,19 +66,14 @@ const stockPctChangeQuery = (authToken: string) => {
   });
 };
 
-const industryPctChangeQuery = (authToken: string) => {
+export const industryRankQuery = (
+  method: RankMethod,
+  rankKey: RankPeriod,
+  authToken: string,
+) => {
   return queryOptions({
-    queryKey: ["market", "industrypct"],
-    queryFn: ({ signal }) => getIndustryPctChange(authToken, signal),
+    queryKey: ["market", "industryrank", method, rankKey],
+    queryFn: ({ signal }) => getSubIndustryRank(authToken, method, rankKey, signal),
     staleTime: Infinity,
   });
-};
-
-export {
-  stockInfoQuery,
-  stockListQuery,
-  stockPriceQuery,
-  stockFeatureQuery,
-  stockPctChangeQuery,
-  industryPctChangeQuery,
 };

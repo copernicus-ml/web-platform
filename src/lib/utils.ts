@@ -48,12 +48,14 @@ const getMonthName = (monthStr: string): string => {
   return monthNames[monthIdx];
 };
 
-const digitToPercent = (value: number, digits?: number) => {
+const digitToPercent = (value: number, digits?: number, sign: boolean = false) => {
+  let signStr = "";
   let fixedDigits = 2;
   if (digits !== undefined) {
     fixedDigits = Math.min(2, Math.max(Math.round(digits), 0));
   }
-  return `${(value * 100).toFixed(fixedDigits)}%`;
+  if (sign && value > 0) signStr = "+";
+  return `${signStr}${(value * 100).toFixed(fixedDigits)}%`;
 };
 
 export { cn, parseDate, getMonthName, parseVolume, computePriceChange, digitToPercent };
