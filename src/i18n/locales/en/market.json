@@ -11,6 +11,14 @@
   },
   "controls": {
     "stockpct": "By Stocks",
-    "industrypct": "By Subindustries"
+    "industrypct": "By Subindustries",
+
+    "1day": "1D",
+    "5days": "5D",
+    "10days": "10D",
+    "20days": "20D",
+
+    "highest": "High to Low",
+    "lowest": "Low to High"
   }
 }
