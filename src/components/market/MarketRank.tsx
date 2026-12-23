@@ -11,13 +11,13 @@ export default function MarketRank() {
   const navigate = marketRankRouteAPI.useNavigate();
   return (
     <Section>
-      <Header className="gap-10">
-        <Selections className="border-x">
+      <Header className="sm:gap-10 justify-between sm:justify-end">
+        <Selections className="sm:border-x border-r">
           {rankMethods.map((methodOpt) => (
             <Button
               key={`market-method-${methodOpt}`}
               active={method === methodOpt}
-              className="min-w-24"
+              className="sm:min-w-24 min-w-18"
               onClick={() =>
                 navigate({ to: ".", search: (prev) => ({ ...prev, method: methodOpt }) })
               }
@@ -31,7 +31,7 @@ export default function MarketRank() {
             <Button
               key={`market-rankkey-${period}`}
               active={rankkey === period}
-              className="min-w-14"
+              className="sm:min-w-14 min-w-10"
               onClick={() =>
                 navigate({ to: ".", search: (prev) => ({ ...prev, rankkey: period }) })
               }
