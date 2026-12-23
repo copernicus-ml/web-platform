@@ -8,7 +8,7 @@ type MarketCardProps = {
 export default function MarketCard({ subIndustryData }: MarketCardProps) {
   const { subIndustry, pctChange, stocks } = subIndustryData;
   const upPercent =
-    stocks.filter((stockData) => stockData.pctChange).length / stocks.length;
+    stocks.filter((stockData) => stockData.pctChange >= 0).length / stocks.length;
   return (
     <div className="flex flex-col gap-1.5 py-2 md:w-[calc(25%)] xl:w-[calc(20%)] w-[calc(50%)]">
       <div className="px-4 space-y-1">
