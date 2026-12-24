@@ -1,5 +1,11 @@
 {
+  "ui": {
+    "tradingDate": "Trading Date",
+    "stockList": "Stock List"
+  },
   "table": {
+    "companyName": "Company Name",
+    "sector": "Sector",
     "symbol": "Ticker",
     "subIndustry": "Subindustry",
     "rank": "Rank",

@@ -1,10 +1,8 @@
 import { useEffect } from "react";
-import { useRouteContext } from "@tanstack/react-router";
 import { cn, digitToPercent } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
-import { useQuery } from "@tanstack/react-query";
-import { trendingStocksQuery } from "@/queries/stock";
 import { addFlashToast } from "../ui/FlashToast";
+import { useTrendingStocksQuery } from "@/queries/market_hooks";
 
 export type StockTrendingProps = {
   currSymbol: string;
@@ -13,11 +11,7 @@ export type StockTrendingProps = {
 
 export default function StockTrending({ currSymbol, selectStock }: StockTrendingProps) {
   const { t } = useTranslation("stocks");
-  const getToken = useRouteContext({
-    from: "__root__",
-    select: (context) => context.auth.getToken,
-  });
-  const { data, error } = useQuery(trendingStocksQuery(getToken));
+  const { data, error } = useTrendingStocksQuery();
 
   useEffect(() => {
     if (!error) return;

@@ -2,17 +2,17 @@ import type { SubIndustryWithStocks } from "@/apis";
 import { cn, digitToPercent } from "@/lib/utils";
 import { stockRouteAPI } from "@/routes/stocks.$symbol";
 
-type MarketCardProps = {
+type SubIndustryCardProps = {
   subIndustryData: SubIndustryWithStocks;
 };
 
-export default function MarketCard({ subIndustryData }: MarketCardProps) {
+export default function SubIndustryCard({ subIndustryData }: SubIndustryCardProps) {
   const navigate = stockRouteAPI.useNavigate();
   const { subIndustry, pctChange, stocks } = subIndustryData;
   const upPercent =
     stocks.filter((stockData) => stockData.pctChange >= 0).length / stocks.length;
   return (
-    <div className="flex flex-col gap-1.5 py-2 lg:min-w-[calc(19%)] md:min-w-[calc(30%)] min-w-[calc(45%)] border-b border-frame border-dashed">
+    <div className="flex flex-col gap-1.5 py-2 lg:min-w-[calc(19%)] md:min-w-[calc(30%)] min-w-[calc(45%)]">
       <div className="px-4 space-y-1">
         <h2 className="text-sm truncate font-semibold">{subIndustry}</h2>
         <h2

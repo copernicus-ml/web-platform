@@ -1,5 +1,11 @@
 {
+  "ui": {
+    "tradingDate": "交易日期",
+    "stockList": "股票列表"
+  },
   "table": {
+    "companyName": "公司名称",
+    "sector": "行业",
     "symbol": "代码",
     "subIndustry": "子行业",
     "rank": "排名",
