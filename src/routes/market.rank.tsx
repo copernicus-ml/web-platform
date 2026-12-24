@@ -1,6 +1,6 @@
 import { rankMethods, rankPeriods } from "@/apis";
 import MarketRank from "@/components/market/MarketRank";
-import { industryRankQuery } from "@/queries/stock";
+import { industryRankQuery, stockRanksQuery } from "@/queries/market";
 import { handleLoaderError } from "@/router";
 
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
@@ -26,10 +26,11 @@ export const Route = createFileRoute("/market/rank")({
     }
     try {
       const { method, rankkey } = deps;
-      const industryRanks = await context.queryClient.query(
-        industryRankQuery(method, rankkey, token),
-      );
-      return { industryRanks };
+      const [industryRanks, stockRanks] = await Promise.all([
+        context.queryClient.query(industryRankQuery(method, rankkey, token)),
+        context.queryClient.query(stockRanksQuery(method, rankkey, token)),
+      ]);
+      return { industryRanks, stockRanks };
     } catch (error) {
       throw handleLoaderError(context, error);
     }

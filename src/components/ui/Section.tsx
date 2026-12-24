@@ -20,8 +20,8 @@ function Header({ children, className, ...props }: HeaderProps) {
   );
 }
 
-type BodyProps = {} & React.ComponentPropsWithRef<"div">;
-function Content({ children, className, ref, ...props }: BodyProps) {
+type ContentProps = {} & React.ComponentPropsWithRef<"div">;
+function Content({ children, className, ref, ...props }: ContentProps) {
   return (
     <div className={cn("w-full", className)} {...props}>
       <div ref={ref} className="w-full h-full">
