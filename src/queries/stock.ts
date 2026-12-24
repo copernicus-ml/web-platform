@@ -5,10 +5,10 @@ import {
   getStockPrices,
   type DataWindowOpt,
   type FeatureGroupOpt,
-  getStockPctChange,
   getSubIndustryRank,
   type RankMethod,
   type RankPeriod,
+  getTrendingStocks,
 } from "@/apis";
 import { queryOptions } from "@tanstack/react-query";
 
@@ -58,10 +58,14 @@ export const stockListQuery = (authToken: string) => {
   });
 };
 
-export const stockPctChangeQuery = (authToken: string) => {
+export const trendingStocksQuery = (getToken: () => Promise<string | null>) => {
   return queryOptions({
-    queryKey: ["market", "stockpct"],
-    queryFn: ({ signal }) => getStockPctChange(authToken, signal),
+    queryKey: ["market", "stock-trending"],
+    queryFn: async ({ signal }) => {
+      const authToken = await getToken();
+      if (!authToken) throw "missing auth token";
+      return getTrendingStocks(authToken, signal);
+    },
     staleTime: Infinity,
   });
 };

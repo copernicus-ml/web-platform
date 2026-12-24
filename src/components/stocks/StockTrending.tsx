@@ -1,54 +1,33 @@
-import { stockPctChangeQuery } from "@/queries/stock";
-import { queryClient } from "@/router";
+import { useEffect } from "react";
 import { useRouteContext } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { addFlashToast } from "@/components/ui/FlashToast";
-import type { StockPctChange } from "@/apis";
 import { cn, digitToPercent } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
+import { trendingStocksQuery } from "@/queries/stock";
+import { addFlashToast } from "../ui/FlashToast";
 
-type StockTrendingProps = {
+export type StockTrendingProps = {
   currSymbol: string;
   selectStock: (symbol: string) => void;
 };
 
 export default function StockTrending({ currSymbol, selectStock }: StockTrendingProps) {
-  const [dayRunnersList, setDayRunnersList] = useState<StockPctChange[]>([]);
   const { t } = useTranslation("stocks");
-
-  // SHOULD fix the following data-fetching process
-
   const getToken = useRouteContext({
     from: "__root__",
     select: (context) => context.auth.getToken,
   });
-
-  const getDayRunners = async () => {
-    const token = await getToken();
-    if (!token) return;
-    try {
-      const runners = await queryClient.query(stockPctChangeQuery(token));
-      if (runners) {
-        const slicedRunners = runners
-          .sort((a, b) => b.pct1d - a.pct1d)
-          .slice(0, Math.min(runners.length, 10));
-        setDayRunnersList(slicedRunners);
-      }
-    } catch (error) {
-      addFlashToast({
-        title: "Failed to get stock day runners",
-        description: String(error),
-        type: "error",
-        timeout: 3000,
-      });
-    }
-  };
+  const { data, error } = useQuery(trendingStocksQuery(getToken));
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    getDayRunners();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (!error) return;
+    addFlashToast({
+      title: "Failed to get stock day runners",
+      description: String(error),
+      type: "error",
+      timeout: 3000,
+    });
+  }, [error]);
 
   return (
     <div className="flex flex-col flex-1 border-t border-frame border-dashed">
@@ -56,8 +35,9 @@ export default function StockTrending({ currSymbol, selectStock }: StockTrending
         {t("ui.trending")}
       </p>
       <div className="overflow-y-auto p-1 border-b border-dashed border-frame">
-        {dayRunnersList.length > 0 &&
-          dayRunnersList.map((runner) => (
+        {data &&
+          data.length > 0 &&
+          data.map((runner) => (
             <button
               key={`dayrunner-${runner.symbol}`}
               className={cn(
@@ -73,10 +53,10 @@ export default function StockTrending({ currSymbol, selectStock }: StockTrending
               <p
                 className={cn(
                   "font-semibold",
-                  runner.pct1d >= 0 ? "text-price-up" : "text-price-down",
+                  runner.pctChange >= 0 ? "text-price-up" : "text-price-down",
                 )}
               >
-                {digitToPercent(runner.pct1d)}
+                {digitToPercent(runner.pctChange, 2, true)}
               </p>
             </button>
           ))}
