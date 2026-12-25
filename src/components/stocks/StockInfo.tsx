@@ -1,7 +1,9 @@
 import { cn, digitToPercent } from "@/lib/utils";
 import { stockRouteAPI } from "@/routes/stocks.$symbol";
+import { useTranslation } from "react-i18next";
 
 export default function StockInfo() {
+  const { t } = useTranslation("industries");
   const data = stockRouteAPI.useLoaderData({ select: (loaderData) => loaderData.info });
   const isUp = data && data.pctChange >= 0;
   return (
@@ -35,8 +37,10 @@ export default function StockInfo() {
             </div>
             <div className="flex items-center gap-4 text-sm text-accent-500">
               <p className="xl:block hidden">{data.headquarters}</p>
-              <p>{data.sector}</p>
-              <p>{data.subIndustry}</p>
+              <p>{t(`sector.${data.sector}`, { defaultValue: data.sector })}</p>
+              <p>
+                {t(`subIndustry.${data.subIndustry}`, { defaultValue: data.subIndustry })}
+              </p>
             </div>
           </div>
         </div>
