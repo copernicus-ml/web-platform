@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import StockInfo from "./StockInfo";
+import i18n from "@/i18n/i18n";
 
 const mocks = vi.hoisted(() => ({
   useLoaderData: vi.fn(),
@@ -28,6 +29,10 @@ const stockInfo = {
 };
 
 describe("StockInfo", () => {
+  beforeAll(async () => {
+    await i18n.loadNamespaces("industries");
+  });
+
   beforeEach(() => {
     mocks.useLoaderData.mockImplementation(({ select }) => select({ info: stockInfo }));
   });

@@ -18,7 +18,8 @@ type StocksTableProps = {
 };
 
 export default function StocksTable({ stocks }: StocksTableProps) {
-  const { t } = useTranslation("market");
+  const { t } = useTranslation(["market", "industries"]);
+
   if (!stocks || stocks.length === 0) return <></>;
   return (
     <div className="h-full overflow-y-auto">
@@ -62,7 +63,12 @@ export default function StocksTable({ stocks }: StocksTableProps) {
                 >
                   {typeof record[field] === "number"
                     ? digitToPercent(record[field], 2, true)
-                    : record[field]}
+                    : field === "sector" || field === "subIndustry"
+                      ? t(`${field}.${record[field]}`, {
+                          ns: "industries",
+                          defaultValue: record[field],
+                        })
+                      : record[field]}
                 </td>
               ))}
             </TRow>

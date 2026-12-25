@@ -12,7 +12,7 @@ export default function MarketRank() {
   const navigate = marketRankRouteAPI.useNavigate();
   return (
     <div className="flex flex-col divide-y h-full">
-      <p className="text-sm py-1 px-4 text-center md:text-start">
+      <p className="text-sm py-1 px-4 text-start">
         {t("ui.tradingDate")}: {stockRanks.date}
       </p>
       <Section className="flex-1 flex flex-col">
@@ -59,7 +59,7 @@ export default function MarketRank() {
                 />
               ))}
             </div>
-            <Header className="justify-start h-6">
+            <Header className="justify-start min-h-6">
               <p className="px-4 text-sm">{t("ui.stockList")}</p>
             </Header>
             <div className="flex-2/3 pb-5">

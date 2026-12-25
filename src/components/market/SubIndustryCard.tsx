@@ -1,12 +1,14 @@
 import type { SubIndustryWithStocks } from "@/apis";
 import { cn, digitToPercent } from "@/lib/utils";
 import { stockRouteAPI } from "@/routes/stocks.$symbol";
+import { useTranslation } from "react-i18next";
 
 type SubIndustryCardProps = {
   subIndustryData: SubIndustryWithStocks;
 };
 
 export default function SubIndustryCard({ subIndustryData }: SubIndustryCardProps) {
+  const { t } = useTranslation("industries");
   const navigate = stockRouteAPI.useNavigate();
   const { subIndustry, pctChange, stocks } = subIndustryData;
   const upPercent =
@@ -14,7 +16,9 @@ export default function SubIndustryCard({ subIndustryData }: SubIndustryCardProp
   return (
     <div className="flex flex-col gap-1.5 py-2 lg:min-w-[calc(19%)] md:min-w-[calc(30%)] min-w-[calc(45%)]">
       <div className="px-4 space-y-1">
-        <h2 className="text-sm truncate font-semibold">{subIndustry}</h2>
+        <h2 className="text-sm truncate font-semibold">
+          {t(`subIndustry.${subIndustry}`, { defaultValue: subIndustry })}
+        </h2>
         <h2
           className={cn(
             "text-lg font-semibold",
@@ -36,7 +40,7 @@ export default function SubIndustryCard({ subIndustryData }: SubIndustryCardProp
         {stocks.map((stockData) => (
           <button
             key={`stock-card-${stockData.symbol}`}
-            className="hover:bg-accent-200 px-4 py-0.5 flex justify-between hover:cursor-pointer"
+            className="hover:bg-accent-200 px-4 py-0.5 flex justify-between hover:cursor-pointer min-h-auto"
             onClick={() =>
               navigate({
                 to: ".",
@@ -48,7 +52,7 @@ export default function SubIndustryCard({ subIndustryData }: SubIndustryCardProp
             <p className="truncate">{stockData.companyName}</p>
             <p
               className={cn(
-                "font-semibold",
+                "font-semibold min-w-auto",
                 stockData.pctChange < 0 ? "text-price-down" : "text-price-up",
               )}
             >
