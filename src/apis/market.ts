@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "@/lib/zod";
 import { DATA_URL, processResponse } from "./shared";
 
 // market pct changes
@@ -9,29 +9,31 @@ export type RankMethod = (typeof rankMethods)[number];
 export const rankPeriods = ["1day", "5days", "10days", "20days"] as const;
 export type RankPeriod = (typeof rankPeriods)[number];
 
-const StockPctRecord = z
-  .object({
+const StockPctRecord = z.pipe(
+  z.object({
     symbol: z.string(),
     company_name: z.string(),
     pct_change: z.float32(),
-  })
-  .transform(({ company_name, pct_change, ...input }) => ({
+  }),
+  z.transform(({ company_name, pct_change, ...input }) => ({
     companyName: company_name,
     pctChange: pct_change,
     ...input,
-  }));
+  })),
+);
 
-const SubIndustryWithStocksSchema = z
-  .object({
+const SubIndustryWithStocksSchema = z.pipe(
+  z.object({
     sub_industry: z.string(),
     pct_change: z.float32(),
     stocks: z.array(StockPctRecord),
-  })
-  .transform(({ sub_industry, pct_change, ...input }) => ({
+  }),
+  z.transform(({ sub_industry, pct_change, ...input }) => ({
     subIndustry: sub_industry,
     pctChange: pct_change,
     ...input,
-  }));
+  })),
+);
 export type SubIndustryWithStocks = z.infer<typeof SubIndustryWithStocksSchema>;
 const SubIndustryRanksResponseSchema = z.array(SubIndustryWithStocksSchema);
 type SubIndustryRanksResponse = z.infer<typeof SubIndustryRanksResponseSchema>;
@@ -39,8 +41,8 @@ type SubIndustryRanksResponse = z.infer<typeof SubIndustryRanksResponseSchema>;
 const TrendingStocksSchema = z.array(StockPctRecord);
 export type TrendingStocks = z.infer<typeof TrendingStocksSchema>;
 
-const StockRankRecordSchema = z
-  .object({
+const StockRankRecordSchema = z.pipe(
+  z.object({
     symbol: z.string(),
     company_name: z.string(),
     sector: z.string(),
@@ -49,8 +51,8 @@ const StockRankRecordSchema = z
     pct_5d: z.float32(),
     pct_10d: z.float32(),
     pct_20d: z.float32(),
-  })
-  .transform(
+  }),
+  z.transform(
     ({ pct_1d, pct_5d, pct_10d, pct_20d, company_name, sub_industry, ...input }) => ({
       companyName: company_name,
       subIndustry: sub_industry,
@@ -60,7 +62,8 @@ const StockRankRecordSchema = z
       pct20d: pct_20d,
       ...input,
     }),
-  );
+  ),
+);
 
 const StockRankResponseSchema = z.object({
   date: z.string(),

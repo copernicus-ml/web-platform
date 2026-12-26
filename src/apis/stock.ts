@@ -1,6 +1,6 @@
 import { DATA_URL, processResponse } from "@/apis/shared";
 import type { FeatureGroupOpt, DataWindowOpt } from "./schema";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import {
   dataWindowParam,
   featureGroupParam,

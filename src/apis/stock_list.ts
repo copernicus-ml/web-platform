@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "@/lib/zod";
 import { DATA_URL, processResponse } from "@/apis/shared";
 
 const StockListSchema = z.array(z.array(z.string()));

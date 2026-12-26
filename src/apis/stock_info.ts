@@ -1,8 +1,8 @@
-import z from "zod";
+import { z } from "@/lib/zod";
 import { DATA_URL, processResponse } from "@/apis/shared";
 
-const StockInfoSchema = z
-  .object({
+const StockInfoSchema = z.pipe(
+  z.object({
     symbol: z.string(),
     company_name: z.string(),
     sector: z.string(),
@@ -11,8 +11,8 @@ const StockInfoSchema = z
     founded: z.string(),
     price: z.float32(),
     pct_change: z.float32(),
-  })
-  .transform((input) => ({
+  }),
+  z.transform((input) => ({
     symbol: input.symbol,
     companyName: input.company_name,
     subIndustry: input.sub_industry,
@@ -21,7 +21,8 @@ const StockInfoSchema = z
     founded: input.founded,
     price: input.price,
     pctChange: input.pct_change,
-  }));
+  })),
+);
 type StockInfo = z.infer<typeof StockInfoSchema>;
 
 const getStockInfo = async (symbol: string, authToken: string, signal?: AbortSignal) => {

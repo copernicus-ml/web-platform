@@ -8,7 +8,7 @@ import clsx from "clsx";
 import Panel from "./icons/Panel";
 import { toggleFeatureSidebar } from "@stocks/FeatureGroupSidebar";
 import { toggleStockPicker } from "@stocks/StockPicker";
-import { toggleModelOutput } from "./model/ModelOutput";
+import { toggleModelOutput } from "@/components/model/ModelOutput";
 
 const routes = [
   { path: "model", label: "Model", target: "/model" },
