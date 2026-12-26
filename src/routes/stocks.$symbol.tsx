@@ -7,7 +7,7 @@ import {
   stockPriceQuery,
 } from "@/queries/stock";
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import PriceSection from "@/components/stocks/PriceSection";
 import FeaturesSection from "@/components/stocks/FeaturesSection";
 import FeatureGroupSidebar from "@/components/stocks/FeatureGroupSidebar";
@@ -16,8 +16,8 @@ import StockPicker from "@stocks/StockPicker";
 import { handleLoaderError } from "@/router";
 
 const searchSchema = z.object({
-  window: z.enum(dataWindows).catch("60D"),
-  group: z.enum(FeatureGroups).catch("pricemomentum"),
+  window: z.catch(z.enum(dataWindows), "60D"),
+  group: z.catch(z.enum(FeatureGroups), "pricemomentum"),
 });
 
 export type StockSearchSchema = z.infer<typeof searchSchema>;

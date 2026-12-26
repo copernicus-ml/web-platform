@@ -1,4 +1,4 @@
-import type z from "zod";
+import type { z } from "@/lib/zod";
 
 export type DataServiceError = {
   error: {
@@ -10,7 +10,7 @@ export const DATA_URL = import.meta.env.VITE_DATA_ENDPOINT;
 
 export const processResponse = async <T>(
   response: Response,
-  schema: z.ZodType<T>,
+  schema: z.ZodMiniType<T>,
 ): Promise<T> => {
   if (!response.ok) {
     const errorData = (await response.json()) as DataServiceError;

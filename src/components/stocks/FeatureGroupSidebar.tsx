@@ -2,8 +2,9 @@ import { FeatureGroups, type FeatureGroupOpt } from "@/apis";
 import FeatureGroupCard from "@/components/ui/FeatureGroupCard";
 import { cn } from "@/lib/utils";
 import { stockRouteAPI } from "@/routes/stocks.$symbol";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import ScrollableShades from "../ui/ScrollableShades";
 
 export const FEATURE_SIDEBAR_ID = "stocks-feature-sidebar";
 
@@ -19,10 +20,32 @@ const hideFeatureSidebar = () => {
   sidebar.dataset.visible = "false";
 };
 
+const metrics: Record<string, string[]> = {
+  pricemomentum: ["ma", "maBias", "return", "upDayRatio"],
+  macd: ["emaFast", "emaSlow", "diff", "dea", "hist", "gold", "dead"],
+  dema: ["demaFast", "demaSlow", "demaGold", "demaDead", "spread"],
+  volumemomentum: ["volume", "volumeBias", "volumeChanges", "volumeMARatio"],
+  obv: ["volume", "pressure", "momentum"],
+  marketactivity: [
+    "turnover",
+    "tradingActivityScore",
+    "lowLiquidityVolatilityScore",
+    "stagnantTurnoverScore",
+    "amplitude",
+    "amplitudeQuantile",
+    "turnoverQuantile",
+  ],
+  volatility: ["volume", "logVolatility", "volatilityRank"],
+  bollingerbands: ["bb", "mid", "bbPos", "bbWidth"],
+  rsi: ["volume", "rsi"],
+  kdj: ["kdjHigh9", "kdjLow9", "kdjK", "kdjD", "kdjJ"],
+  cci: ["tp", "tpSma", "cci", "cciMa5"],
+};
+
 export default function FeatureGroupSidebar() {
   const { t } = useTranslation("stocks");
-  const sidebarRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
+  const featureSelectorRef = useRef<HTMLDivElement>(null);
+  const glossaryRef = useRef<HTMLDivElement>(null);
   const featureGroup = stockRouteAPI.useSearch({
     select: (search) => search.group,
   });
@@ -35,49 +58,23 @@ export default function FeatureGroupSidebar() {
     });
   };
 
-  useEffect(() => {
-    if (!sidebarRef.current || !overlayRef.current) {
-      return;
-    }
-    const element = sidebarRef.current;
-    const overlay = overlayRef.current;
-    const checkScroll = () => {
-      const scrollHeight = element.scrollHeight;
-      const scrollTop = element.scrollTop;
-      const clientHeight = element.clientHeight;
-      const isTop = scrollTop === 0;
-      const isBottom = clientHeight + scrollTop >= scrollHeight * 0.95;
-      if (isTop && isBottom) overlay.setAttribute("data-pos", "none");
-      else if (isTop) overlay.setAttribute("data-pos", "top");
-      else if (isBottom) overlay.setAttribute("data-pos", "bottom");
-      else if (!isTop && !isBottom) overlay.setAttribute("data-pos", "between");
-    };
-    checkScroll();
-    element.addEventListener("scroll", checkScroll);
-    element.addEventListener("resize", checkScroll);
-    return () => {
-      element.removeEventListener("scroll", checkScroll);
-      element.removeEventListener("resize", checkScroll);
-    };
-  }, []);
-
   return (
     <>
       <div
         className={cn(
-          "absolute peer top-0 right-0 w-full h-full border-l border-dashed border-frame flex flex-col max-w-60 bg-background z-10",
+          "absolute peer top-0 right-0 w-full h-full border-l border-dashed border-frame flex flex-col max-w-60 bg-background z-10 divide-y",
           "transition-transform duration-100 translate-x-full",
           "data-[visible=true]:translate-x-0 data-[visible=true]:shadow-2xl",
           "md:static md:translate-x-0 md:border-none md:shadow-none md:data-[visible=true]:shadow-none",
         )}
         id={FEATURE_SIDEBAR_ID}
       >
-        <div className="h-8 flex justify-center items-center border-b border-frame bg-accent-100 border-dashed">
+        <div className="h-8 flex justify-center items-center bg-accent-100">
           <h2 className="text-sm">{t("ui.basicfeatures")}</h2>
         </div>
-        <div className="relative flex-1 overflow-hidden">
+        <div className="relative flex-2/3 overflow-hidden">
           <div
-            ref={sidebarRef}
+            ref={featureSelectorRef}
             className="h-full overflow-y-auto scrollbar-none divide-y"
           >
             {FeatureGroups.map((group) => (
@@ -89,15 +86,31 @@ export default function FeatureGroupSidebar() {
               />
             ))}
           </div>
+          <ScrollableShades targetRef={featureSelectorRef} />
+        </div>
+        <div className="h-8 flex justify-center items-center bg-accent-100">
+          <h2 className="text-sm">{t("ui.metricsGlossary")}</h2>
+        </div>
+        <div className="relative flex-1/3 overflow-hidden">
           <div
-            ref={overlayRef}
-            className={cn(
-              "absolute top-0 w-full h-full pointer-events-none opacity-70 rounded-md",
-              "data-[pos=top]:bg-[linear-gradient(transparent_0%,transparent_80%,background_100%)]",
-              "data-[pos=between]:bg-[linear-gradient(background_0%,transparent_20%,transparent_80%,background_100%)]",
-              "data-[pos=bottom]:bg-[linear-gradient(background_0%,transparent_20%,transparent_100%)]",
-            )}
-          />
+            className="h-full overflow-y-auto flex flex-col pt-1 pb-2 scrollbar-none"
+            ref={glossaryRef}
+          >
+            {(metrics[featureGroup] || []).map((metricName) => (
+              <div
+                key={`glossary-${metricName}`}
+                className="px-2.5 space-y-1 py-2.5 min-h-auto"
+              >
+                <p className="text-[calc(var(--text-xs)+1px)] text-accent-500 font-semibold">
+                  {t(`glossary.${metricName}`)}
+                </p>
+                <p className="text-xs text-accent-500 pl-1.5 border-l-2 border-accent-300">
+                  {t(`glossary.${metricName}-exp`)}
+                </p>
+              </div>
+            ))}
+          </div>
+          <ScrollableShades targetRef={glossaryRef} />
         </div>
       </div>
       {/* backdrop blur for sidebar on small screen */}

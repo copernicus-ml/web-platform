@@ -4,11 +4,11 @@ import { industryRankQuery, stockRanksQuery } from "@/queries/market";
 import { handleLoaderError } from "@/router";
 
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
-import z from "zod";
+import { z } from "@/lib/zod";
 
 const RankSearchSchema = z.object({
-  method: z.enum(rankMethods).default("highest"),
-  rankkey: z.enum(rankPeriods).default("1day"),
+  method: z._default(z.enum(rankMethods), "highest"),
+  rankkey: z._default(z.enum(rankPeriods), "1day"),
 });
 
 export const Route = createFileRoute("/market/rank")({

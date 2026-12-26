@@ -1,56 +1,58 @@
-import z from "zod";
+import { z } from "@/lib/zod";
 import { DATA_URL, processResponse } from "./shared";
 
 export const tradeHistoryWindows = ["30days", "60days", "120days", "all"] as const;
 export type TradeHistoryWindowOpt = (typeof tradeHistoryWindows)[number];
 
-const BacktestSummarySchema = z
-  .object({
+const BacktestSummarySchema = z.pipe(
+  z.object({
     mean_ic: z.float32(),
     mean_rank_ic: z.float32(),
     total_return: z.float32(),
     anualized_return: z.float32(),
     anualized_volatility: z.float32(),
     max_drawdown: z.float32(),
-  })
-  .transform((input) => ({
+  }),
+  z.transform((input) => ({
     meanIC: input.mean_ic,
     meanRankIC: input.mean_rank_ic,
     totalReturn: input.total_return,
     anualizedReturn: input.anualized_return,
     anualizedVolatility: input.anualized_volatility,
     maxDrawdown: input.max_drawdown,
-  }));
+  })),
+);
 
-const BacktestStrategySchema = z
-  .object({
+const BacktestStrategySchema = z.pipe(
+  z.object({
     top_k: z.int(),
     entry_offset: z.int(),
     exit_offset: z.int(),
     initial_cash: z.float32(),
     buy_cost: z.float32(),
     sell_cost: z.float32(),
-  })
-  .transform((input) => ({
+  }),
+  z.transform((input) => ({
     topK: input.top_k,
     entryOffset: input.entry_offset,
     exitOffset: input.exit_offset,
     initialCash: input.initial_cash,
     buyCost: input.buy_cost,
     sellCost: input.sell_cost,
-  }));
+  })),
+);
 
-const ModelInfoSchema = z
-  .object({
+const ModelInfoSchema = z.pipe(
+  z.object({
     experiment: z.string(),
     training_run_id: z.string(),
-    train_segment: z.array(z.string()).length(2),
-    validate_segment: z.array(z.string()).length(2),
-    backtest_segment: z.array(z.string()).length(2),
+    train_segment: z.array(z.string()).check(z.length(2)),
+    validate_segment: z.array(z.string()).check(z.length(2)),
+    backtest_segment: z.array(z.string()).check(z.length(2)),
     strategy: BacktestStrategySchema,
     summary: BacktestSummarySchema,
-  })
-  .transform((input) => ({
+  }),
+  z.transform((input) => ({
     experiment: input.experiment,
     trainRunID: input.training_run_id,
     trainSegment: input.train_segment,
@@ -58,7 +60,8 @@ const ModelInfoSchema = z
     backtestSegment: input.backtest_segment,
     strategy: input.strategy,
     summary: input.summary,
-  }));
+  })),
+);
 
 const BacktestRecordSchema = z.object({
   date: z.string(),
@@ -69,48 +72,51 @@ export type BacktestRecord = z.infer<typeof BacktestRecordSchema>;
 
 type ModelInfo = z.infer<typeof ModelInfoSchema>;
 
-const BacktestMetricsSchema = z
-  .object({
+const BacktestMetricsSchema = z.pipe(
+  z.object({
     date: z.string(),
     ic: z.float32(),
     rank_ic: z.float32(),
-  })
-  .transform(({ rank_ic, ...input }) => ({
+  }),
+  z.transform(({ rank_ic, ...input }) => ({
     rankIC: rank_ic,
     ...input,
-  }));
+  })),
+);
 export type BacktestMetrics = z.infer<typeof BacktestMetricsSchema>;
 
-const BacktestTradeRecordSchema = z
-  .object({
+const BacktestTradeRecordSchema = z.pipe(
+  z.object({
     date: z.string(),
     signal_date: z.string(),
     instrument: z.string(),
     side: z.string(),
     quantity: z.float32(),
     price: z.float32(),
-  })
-  .transform(({ signal_date, ...input }) => ({
+  }),
+  z.transform(({ signal_date, ...input }) => ({
     signalDate: signal_date,
     ...input,
-  }));
+  })),
+);
 
 type BacktestTradeRecord = z.infer<typeof BacktestTradeRecordSchema>;
 
-const PredictionSchema = z
-  .object({
+const PredictionSchema = z.pipe(
+  z.object({
     signal_date: z.string(),
     entry_date: z.string(),
     exit_date: z.string(),
     instrument: z.string(),
     score: z.float32(),
-  })
-  .transform(({ signal_date, entry_date, exit_date, ...input }) => ({
+  }),
+  z.transform(({ signal_date, entry_date, exit_date, ...input }) => ({
     signalDate: signal_date,
     entryDate: entry_date,
     exitDate: exit_date,
     ...input,
-  }));
+  })),
+);
 
 export type Prediction = z.infer<typeof PredictionSchema>;
 

@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "@/lib/zod";
 import { ModelTypeSchema } from "@/apis";
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
 import { backtestReportQuery, modelInfoQuery } from "@/queries/model";
@@ -9,7 +9,7 @@ import ModelOutput from "@/components/model/ModelOutput";
 import { handleLoaderError } from "@/router";
 
 const ModelSearchSchema = z.object({
-  type: ModelTypeSchema.catch("main"),
+  type: z.catch(ModelTypeSchema, "main"),
 });
 
 export const Route = createFileRoute("/model")({
