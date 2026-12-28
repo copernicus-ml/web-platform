@@ -1,6 +1,8 @@
 import { cn, digitToPercent } from "@/lib/utils";
+// import { useAddToWatchlistMutation } from "@/queries/user_hooks";
 import { stockRouteAPI } from "@/routes/stocks.$symbol";
 import { useTranslation } from "react-i18next";
+import BookmarkButton from "./BookmarkButton";
 
 export default function StockInfo() {
   const { t } = useTranslation("industries");
@@ -12,9 +14,12 @@ export default function StockInfo() {
         <div className="flex min-h-10 items-center px-4">
           <div className="flex flex-col py-2 md:items-center md:flex-row md:gap-9 md:py-0">
             <div className="flex gap-x-4 flex-wrap">
-              <div className="flex items-baseline gap-3">
-                <h2 className="font-semibold text-lg">{data.companyName}</h2>
-                <p className="text-sm">{data.symbol}</p>
+              <div className="flex items-center gap-2">
+                <BookmarkButton symbol={data.symbol} isUp={isUp} />
+                <div className="flex items-baseline gap-3">
+                  <h2 className="font-semibold text-lg">{data.companyName}</h2>
+                  <p className="text-sm">{data.symbol}</p>
+                </div>
               </div>
               <div className={"flex items-center gap-3"}>
                 <p
