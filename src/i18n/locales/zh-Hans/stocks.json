@@ -4,7 +4,11 @@
     "metricsGlossary": "指标术语表",
     "searchPlaceholder": "股票代码或公司名称",
     "noResult": "未找到结果",
-    "trending": "热门股票"
+    "trending": "热门股票",
+    "watchlist": "关注列表",
+    "watchlistEmpty": "关注列表为空",
+    "watchlistLimitTitle": "关注列表已达上限",
+    "watchlistLimitDesc": "最多可添加 {{limit}} 只股票到关注列表。"
   },
   "stocks": {
     "60D": "60日",

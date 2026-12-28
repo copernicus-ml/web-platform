@@ -19,7 +19,11 @@ vi.mock("@/routes/stocks.$symbol", () => ({
 }));
 
 vi.mock("@stocks/StockTrending", () => ({
-  default: () => <></>,
+  default: () => <p>trending</p>,
+}));
+
+vi.mock("@stocks/StockWatchlist", () => ({
+  default: () => <p>watchlist</p>,
 }));
 
 const stockList = [
