@@ -1,6 +1,6 @@
 import type { SubIndustryWithStocks } from "@/apis";
 import { cn, digitToPercent } from "@/lib/utils";
-import { stockRouteAPI } from "@/routes/stocks.$symbol";
+import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
 type SubIndustryCardProps = {
@@ -9,7 +9,7 @@ type SubIndustryCardProps = {
 
 export default function SubIndustryCard({ subIndustryData }: SubIndustryCardProps) {
   const { t } = useTranslation("industries");
-  const navigate = stockRouteAPI.useNavigate();
+  const navigate = useNavigate();
   const { subIndustry, pctChange, stocks } = subIndustryData;
   const upPercent =
     stocks.filter((stockData) => stockData.pctChange >= 0).length / stocks.length;
@@ -43,7 +43,7 @@ export default function SubIndustryCard({ subIndustryData }: SubIndustryCardProp
             className="hover:bg-accent-200 px-4 py-0.5 flex justify-between hover:cursor-pointer min-h-auto"
             onClick={() =>
               navigate({
-                to: ".",
+                to: "/stocks/$symbol",
                 params: { symbol: stockData.symbol },
                 search: { window: "60D", group: "pricemomentum" },
               })
