@@ -21,7 +21,7 @@ export default function StockWatchlist({ selectStock }: StockWatchlistProps) {
             <button
               key={`stock-watchlist-${item.symbol}`}
               className="w-full flex justify-between items-center text-sm py-1 px-2.5 font-semibold hover:bg-accent-100"
-              onClick={() => selectStock(item.symbol)}
+              onMouseDown={() => selectStock(item.symbol)}
             >
               <p>{item.symbol}</p>
               <p className={cn(item.pct >= 0 ? "text-price-up" : "text-price-down")}>
