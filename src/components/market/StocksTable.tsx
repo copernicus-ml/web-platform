@@ -2,6 +2,7 @@ import type { StockRankRecord } from "@/apis";
 import { Table, TBody, THead, TRow } from "../ui/Table";
 import { cn, digitToPercent } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "@tanstack/react-router";
 
 const tableFields = [
   "companyName",
@@ -19,6 +20,7 @@ type StocksTableProps = {
 
 export default function StocksTable({ stocks }: StocksTableProps) {
   const { t } = useTranslation(["market", "industries"]);
+  const navigate = useNavigate();
 
   if (!stocks || stocks.length === 0) return <></>;
   return (
@@ -44,7 +46,7 @@ export default function StocksTable({ stocks }: StocksTableProps) {
           {stocks.map((record, i) => (
             <TRow
               key={`trade-history-row-${i}`}
-              className="flex items-center text-center"
+              className="flex items-center text-center hover:bg-accent-100"
             >
               {tableFields.map((field) => (
                 <td
@@ -59,7 +61,17 @@ export default function StocksTable({ stocks }: StocksTableProps) {
                       (record[field] >= 0
                         ? "text-price-up font-semibold"
                         : "text-price-down font-semibold"),
+                    field === "companyName" &&
+                      "cursor-pointer hover:underline hover:font-semibold",
                   )}
+                  onClick={() => {
+                    if (field !== "companyName") return;
+                    navigate({
+                      to: "/stocks/$symbol",
+                      params: { symbol: record.symbol },
+                      search: { window: "60D", group: "pricemomentum" },
+                    });
+                  }}
                 >
                   {typeof record[field] === "number"
                     ? digitToPercent(record[field], 2, true)
