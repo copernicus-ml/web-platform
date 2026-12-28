@@ -23,7 +23,7 @@
   margin: 0 auto;
   box-sizing: border-box;
   width: 100%;
-  background-color: var(--color-background);
+  background-color: inherit;
   transform-origin: top center;
   top: 0;
   left: 0;

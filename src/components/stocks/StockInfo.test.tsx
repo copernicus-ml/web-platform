@@ -17,6 +17,10 @@ vi.mock("@/components/stocks/StockSelector", () => ({
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 
+vi.mock("@/components/stocks/BookmarkButton", () => ({
+  default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+}));
+
 const stockInfo = {
   symbol: "AAPL",
   companyName: "Apple Inc.",

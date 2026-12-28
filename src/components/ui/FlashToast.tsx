@@ -26,7 +26,7 @@ type ToastProps = {} & React.ComponentProps<"div">;
 
 export default function FlashToast({ children }: ToastProps) {
   return (
-    <Toast.Provider toastManager={flashToastManager}>
+    <Toast.Provider toastManager={flashToastManager} limit={1}>
       {children}
       <Toast.Portal>
         <Toast.Viewport className={toastStyles.Viewport}>
