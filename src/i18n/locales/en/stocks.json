@@ -4,7 +4,11 @@
     "metricsGlossary": "Metrics Glossary",
     "searchPlaceholder": "Symbol or company name",
     "noResult": "Unable to find any results",
-    "trending": "Trending"
+    "trending": "Trending",
+    "watchlist": "Watch List",
+    "watchlistEmpty": "The watch list is empty",
+    "watchlistLimitTitle": "Watchlist limit reached",
+    "watchlistLimitDesc": "You can save up to {{limit}} stocks to your watchlist."
   },
   "stocks": {
     "60D": "60D",

@@ -28,7 +28,7 @@ export default function StockTrending({ currSymbol, selectStock }: StockTrending
       <p className="text-center text-sm py-1 border-b border-dashed border-frame bg-accent-100">
         {t("ui.trending")}
       </p>
-      <div className="overflow-y-auto p-1 border-b border-dashed border-frame">
+      <div className="overflow-y-auto p-1">
         {data &&
           data.length > 0 &&
           data.map((runner) => (

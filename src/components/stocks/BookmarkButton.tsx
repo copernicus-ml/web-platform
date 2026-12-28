@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import Loader from "../icons/Loader";
 import { MAX_WATCHLIST_SIZE } from "@/apis/user";
 import { addFlashToast } from "../ui/FlashToast";
+import { useTranslation } from "react-i18next";
 
 type BookmarkButtonProps = {
   symbol: string;
@@ -15,6 +16,7 @@ type BookmarkButtonProps = {
 };
 
 export default function BookmarkButton({ symbol, isUp }: BookmarkButtonProps) {
+  const { t } = useTranslation("stocks");
   const { data: watchlistData, isFetching } = useGetUserWatchlistQuery();
   const { mutate: addMutate, isPending: addPending } = useAddToWatchlistMutation();
   const { mutate: removeMutate, isPending: removePending } =
@@ -26,8 +28,8 @@ export default function BookmarkButton({ symbol, isUp }: BookmarkButtonProps) {
   const addToWatchlist = (symbol: string) => {
     if (watchlistData && watchlistData.length >= MAX_WATCHLIST_SIZE) {
       addFlashToast({
-        title: "watchlist limit exceeded",
-        description: `You can save up to ${MAX_WATCHLIST_SIZE} to watchlist`,
+        title: t("ui.watchlistLimitTitle"),
+        description: t("ui.watchlistLimitDesc", { limit: MAX_WATCHLIST_SIZE }),
         type: "error",
       });
       return;

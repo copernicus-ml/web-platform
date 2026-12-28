@@ -4,6 +4,7 @@ import SearchIcon from "@/components/icons/SearchIcon";
 import { cn } from "@/lib/utils";
 import StockTrending from "@stocks/StockTrending";
 import { useTranslation } from "react-i18next";
+import StockWatchlist from "./StockWatchlist";
 
 export const STOCK_PICKER_ID = "stocks-picker";
 
@@ -106,6 +107,7 @@ export default function StockPicker() {
             )}
           </div>
         </div>
+        <StockWatchlist selectStock={selectStock} />
         <StockTrending currSymbol={currSymbol} selectStock={selectStock} />
       </div>
       <div
