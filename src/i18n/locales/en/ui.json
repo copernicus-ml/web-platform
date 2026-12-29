@@ -1,4 +1,8 @@
 {
   "language": "Language",
-  "signout": "Signout"
+  "signout": "Signout",
+  "theme": "Theme",
+  "dark": "Dark",
+  "light": "Light",
+  "system": "System"
 }

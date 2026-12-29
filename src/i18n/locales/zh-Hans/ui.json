@@ -1,4 +1,8 @@
 {
   "language": "语言设置",
-  "signout": "登出"
+  "signout": "登出",
+  "theme": "界面颜色",
+  "dark": "深色",
+  "light": "浅色",
+  "system": "系统"
 }
