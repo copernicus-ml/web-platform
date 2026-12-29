@@ -6,13 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Copernicus</title>
     <script type="module">
-      import { loadTheme, updateTheme, defaultTheme } from "/src/lib/storage.ts";
-      const currTheme = loadTheme();
-      if (currTheme === undefined) {
-        updateTheme(defaultTheme);
-      } else {
-        updateTheme(currTheme);
-      }
+      import {
+        loadTheme,
+        updateTheme,
+        defaultTheme,
+        setHTMLTheme,
+      } from "/src/lib/storage.ts";
+      let currTheme = loadTheme();
+      if (currTheme === undefined) currTheme = defaultTheme;
+      updateTheme(currTheme);
+      // add event listener to listen to system theme changes
+      const systemColorScheme = window.matchMedia("(prefers-color-scheme:dark)");
+      systemColorScheme.addEventListener("change", () => {
+        if (loadTheme() === "system") setHTMLTheme("system");
+      });
     </script>
   </head>
   <body class="w-full h-svh bg-background">
