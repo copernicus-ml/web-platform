@@ -1,14 +1,12 @@
-import { SignOutButton } from "@clerk/react";
-import ExitIcon from "./icons/ExitIcon";
 import { Link, useLocation } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
-import LanguageSelector from "@/components/LanguageSelector";
-import Languages from "@/components/icons/Languages";
 import clsx from "clsx";
 import Panel from "./icons/Panel";
 import { toggleFeatureSidebar } from "@stocks/FeatureGroupSidebar";
 import { toggleStockPicker } from "@stocks/StockPicker";
 import { toggleModelOutput } from "@/components/model/ModelOutput";
+import Settings from "@/components/Settings";
+import Options from "@/components/icons/Options";
 
 const routes = [
   { path: "model", label: "Model", target: "/model" },
@@ -74,12 +72,9 @@ export default function Header() {
           ))}
         </div>
         <div className="h-full flex items-center justify-end gap-3">
-          <LanguageSelector>
-            <Languages strokeWidth={1.5} className={styles.headerIcon} />
-          </LanguageSelector>
-          <SignOutButton>
-            <ExitIcon className={styles.headerIcon} strokeWidth={1.8} />
-          </SignOutButton>
+          <Settings>
+            <Options className={styles.headerIcon} strokeWidth={1.5} />
+          </Settings>
         </div>
       </div>
       {showRightPanelControl && (
