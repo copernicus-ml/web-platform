@@ -14,7 +14,12 @@ type MenuBodyProps = {
   align?: "start" | "center" | "end";
 } & React.ComponentProps<"div">;
 
-export const MenuBody = ({ side = "bottom", align = "end", children }: MenuBodyProps) => {
+export const MenuBody = ({
+  side = "bottom",
+  align = "end",
+  className,
+  children,
+}: MenuBodyProps) => {
   return (
     <Menu.Portal>
       <Menu.Positioner
@@ -29,6 +34,7 @@ export const MenuBody = ({ side = "bottom", align = "end", children }: MenuBodyP
             "data-starting-style:opacity-0 data-starting-style:scale-90",
             "data-ending-style:opacity-0 data-ending-style:scale-90",
             "shadow-xl",
+            className,
           )}
         >
           {children}
@@ -36,4 +42,12 @@ export const MenuBody = ({ side = "bottom", align = "end", children }: MenuBodyP
       </Menu.Positioner>
     </Menu.Portal>
   );
+};
+
+type MenuItemProps = {
+  closeOnClick?: boolean;
+} & React.ComponentProps<"div">;
+
+export const MenuItem = ({ children, ...props }: MenuItemProps) => {
+  return <Menu.Item {...props}>{children}</Menu.Item>;
 };
