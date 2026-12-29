@@ -26,7 +26,7 @@ export const MenuBody = ({
         side={side}
         align={align}
         alignOffset={-10}
-        className="outline-0 z-10"
+        className="outline-0 z-30"
       >
         <Menu.Popup
           className={cn(
