@@ -29,10 +29,6 @@
   }
 }
 
-/* .test {
-  @apply text-lg
-} */
-
 @media (width < 64rem) {
   :root {
     --text-xs: 11px;

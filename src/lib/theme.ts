@@ -1,18 +1,18 @@
-const priceColors = {
+export const priceColors = {
   up: "var(--color-price-up)",
   down: "var(--color-price-down)",
 };
 
-const colorPalette = [
+export const colorPalette = [
   "var(--color-purple)",
   "var(--color-yellow)",
   "var(--color-blue)",
   "var(--color-red)",
 ];
 
-const markColor = "var(--color-mark)";
+export const markColor = "var(--color-mark)";
 
-const animationConfig = {
+export const animationConfig = {
   duration: 30,
 };
 
@@ -24,7 +24,7 @@ export const plotSizeConfig = {
   yLabelAnchor: 40,
 };
 
-const svgConfig = {
+export const svgConfig = {
   strokeWidthThin: 1.0,
   strokeWidth: 1.3,
   strokeWidthThick: 1.7,
@@ -43,5 +43,3 @@ const svgConfig = {
   tagRightOffset: 10,
   tagHeight: 20,
 };
-
-export { markColor, priceColors, animationConfig, svgConfig, colorPalette };

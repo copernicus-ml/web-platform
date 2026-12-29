@@ -5,6 +5,15 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Copernicus</title>
+    <script type="module">
+      import { loadTheme, updateTheme, defaultTheme } from "/src/lib/storage.ts";
+      const currTheme = loadTheme();
+      if (currTheme === undefined) {
+        updateTheme(defaultTheme);
+      } else {
+        updateTheme(currTheme);
+      }
+    </script>
   </head>
   <body class="w-full h-svh bg-background">
     <div id="root" class="w-full h-full"></div>

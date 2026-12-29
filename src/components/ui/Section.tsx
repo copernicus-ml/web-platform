@@ -57,7 +57,7 @@ function Button({ active, children, className, ...props }: ButtonProps) {
       className={cn(
         "flex justify-center items-center min-w-8 cursor-pointer border-frame text-xs h-6",
         active
-          ? "text-background bg-black [&>svg]:stroke-background"
+          ? "text-background bg-primary [&>svg]:stroke-background"
           : "[&>svg]:stroke-primary hover:bg-accent-200 transition-colors duration-100",
         className,
       )}
